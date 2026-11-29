@@ -1,8 +1,6 @@
 package com.polycoffee.controllers.drink;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -13,7 +11,6 @@ import com.polycoffee.Entity.Drink;
 import com.polycoffee.Servlet.ControllerTestBase;
 import com.polycoffee.Servlet.DrinkServlet;
 import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.mockito.ArgumentCaptor;
