@@ -25,8 +25,8 @@ import java.util.Map;
  * Quản lý đồ uống (BR-11 đến BR-14).
  * <pre>
  *   GET  /manager/drinks?keyword=&amp;categoryId=&amp;status=&amp;page=   danh sách, tìm kiếm, phân trang
- *   GET  /manager/drinks/new | /edit?id=                        form
- *   POST /manager/drinks/save                                   thêm hoặc cập nhật (multipart, có ảnh)
+ *   GET  /manager/drinks/add | /edit?id=                        form
+ *   POST /manager/drinks/add | /edit                            thêm hoặc cập nhật (multipart, có ảnh)
  *   POST /manager/drinks/delete                                 xóa
  * </pre>
  */
@@ -37,6 +37,7 @@ public class DrinkServlet extends HttpServlet {
     static final String LIST = "/WEB-INF/views/manager/drink/list.jsp";
     static final String FORM = "/WEB-INF/views/manager/drink/form.jsp";
     static final int NAME_MAX = 100;
+    static final int DESCRIPTION_MAX = 500;
 
     private final DrinkDAO drinkDAO;
     private final CategoryDAO categoryDAO;
@@ -58,6 +59,7 @@ public class DrinkServlet extends HttpServlet {
             case "/":
                 list(req, resp);
                 break;
+            case "/add":
             case "/new":
                 Drink fresh = new Drink();
                 fresh.setAvailable(true);
@@ -80,8 +82,15 @@ public class DrinkServlet extends HttpServlet {
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         String path = req.getPathInfo() == null ? "" : req.getPathInfo();
         switch (path) {
+            case "/add":
+                save(req, resp, 0, false);
+                break;
+            case "/edit":
+                save(req, resp, ParamUtil.getInt(req, "id", 0), true);
+                break;
             case "/save":
-                save(req, resp);
+                int id = ParamUtil.getInt(req, "id", 0);
+                save(req, resp, id, id != 0);
                 break;
             case "/delete":
                 delete(req, resp);
@@ -134,11 +143,11 @@ public class DrinkServlet extends HttpServlet {
 
     // ------------------------------------------------------------------ lưu
 
-    private void save(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-        int id = ParamUtil.getInt(req, "id", 0);
+    private void save(HttpServletRequest req, HttpServletResponse resp, int id, boolean editing)
+            throws ServletException, IOException {
         Drink existing = null;
-        if (id != 0) {
-            existing = drinkDAO.findById(id);
+        if (editing) {
+            existing = id > 0 ? drinkDAO.findById(id) : null;
             if (existing == null) {
                 resp.sendError(HttpServletResponse.SC_NOT_FOUND, "Không tìm thấy đồ uống");
                 return;
@@ -148,6 +157,11 @@ public class DrinkServlet extends HttpServlet {
         Drink d = new Drink();
         d.setId(id);
         d.setName(ParamUtil.getString(req, "name", ""));
+        String description = req.getParameter("description");
+        if (description == null && existing != null) {
+            description = existing.getDescription();
+        }
+        d.setDescription(description == null ? null : description.trim());
         d.setCategoryId(ParamUtil.getInt(req, "categoryId", 0));
         d.setAvailable(ParamUtil.getBoolean(req, "available", false));
         d.setImage(existing == null ? null : existing.getImage());
@@ -160,6 +174,8 @@ public class DrinkServlet extends HttpServlet {
             error = "Tên đồ uống không được để trống";
         } else if (d.getName().length() > NAME_MAX) {
             error = "Tên đồ uống tối đa " + NAME_MAX + " ký tự";
+        } else if (d.getDescription() != null && d.getDescription().length() > DESCRIPTION_MAX) {
+            error = "Mô tả tối đa " + DESCRIPTION_MAX + " ký tự";
         } else if (!isNonNegativeInteger(priceText)) {
             error = "Đơn giá phải là số không âm";
         } else if (!isPercent(discountText)) {
@@ -187,16 +203,20 @@ public class DrinkServlet extends HttpServlet {
             d.setImage(newImage);
         }
 
-        if (id == 0) {
-            drinkDAO.create(d);
+        if (editing) {
+            updateDrink(d, oldImage, newImage);
         } else {
-            drinkDAO.update(d);
-            if (newImage != null) {
-                FileUtil.delete(getServletContext(), oldImage);
-            }
+            drinkDAO.create(d);
         }
         req.getSession().setAttribute("flashOk", "Đã lưu đồ uống");
         resp.sendRedirect(req.getContextPath() + "/manager/drinks");
+    }
+
+    private void updateDrink(Drink drink, String oldImage, String newImage) {
+        drinkDAO.update(drink);
+        if (newImage != null) {
+            FileUtil.delete(getServletContext(), oldImage);
+        }
     }
 
     private Part imagePart(HttpServletRequest req) throws IOException {

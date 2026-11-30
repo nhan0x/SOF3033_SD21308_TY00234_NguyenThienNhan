@@ -24,7 +24,6 @@ import java.io.IOException;
 public class CategoryServlet extends HttpServlet {
 
     static final String LIST = "/WEB-INF/views/manager/category/list.jsp";
-    static final String FORM = "/WEB-INF/views/manager/category/form.jsp";
     static final int NAME_MAX = 100;
 
     private final CategoryDAO dao;
@@ -43,12 +42,8 @@ public class CategoryServlet extends HttpServlet {
         switch (path) {
             case "":
             case "/":
-                req.setAttribute("categories", dao.findAll());
-                req.getRequestDispatcher(LIST).forward(req, resp);
-                break;
             case "/new":
-                req.setAttribute("category", new Category());
-                req.getRequestDispatcher(FORM).forward(req, resp);
+                showPage(req, resp, new Category(), null);
                 break;
             case "/edit":
                 Category c = dao.findById(ParamUtil.getInt(req, "id", 0));
@@ -56,8 +51,7 @@ public class CategoryServlet extends HttpServlet {
                     resp.sendError(HttpServletResponse.SC_NOT_FOUND, "Không tìm thấy loại đồ uống");
                     return;
                 }
-                req.setAttribute("category", c);
-                req.getRequestDispatcher(FORM).forward(req, resp);
+                showPage(req, resp, c, null);
                 break;
             default:
                 resp.sendError(HttpServletResponse.SC_NOT_FOUND);
@@ -78,6 +72,14 @@ public class CategoryServlet extends HttpServlet {
             default:
                 resp.sendError(HttpServletResponse.SC_NOT_FOUND);
         }
+    }
+
+    private void showPage(HttpServletRequest req, HttpServletResponse resp, Category category, String error)
+            throws ServletException, IOException {
+        req.setAttribute("categories", dao.findAll());
+        req.setAttribute("category", category);
+        req.setAttribute("error", error);
+        req.getRequestDispatcher(LIST).forward(req, resp);
     }
 
     private void delete(HttpServletRequest req, HttpServletResponse resp, String base) throws IOException {
@@ -103,9 +105,7 @@ public class CategoryServlet extends HttpServlet {
             error = "Tên loại đã tồn tại";
         }
         if (error != null) {
-            req.setAttribute("error", error);
-            req.setAttribute("category", c);
-            req.getRequestDispatcher(FORM).forward(req, resp);
+            showPage(req, resp, c, error);
             return;
         }
         if (c.getId() == 0) {

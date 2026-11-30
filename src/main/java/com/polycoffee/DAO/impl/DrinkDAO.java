@@ -13,7 +13,7 @@ public class DrinkDAO implements CrudDAO<Drink, Integer> {
     private static final RowMapper<Drink> MAPPER = rs -> new Drink(
             rs.getInt("id"), rs.getString("name"), rs.getString("image"),
             rs.getDouble("unit_price"), rs.getDouble("discount"),
-            rs.getBoolean("available"), rs.getInt("category_id"));
+            rs.getBoolean("available"), rs.getInt("category_id"), rs.getString("description"));
 
     @Override
     public List<Drink> findAll() {
@@ -41,19 +41,18 @@ public class DrinkDAO implements CrudDAO<Drink, Integer> {
         String like = keyword == null ? null : "%" + escapeLike(keyword) + "%";
         long total = JdbcUtil.count(
                 """
-                    SELECT COUNT(*) FROM drinks WHERE (? IS NULL OR name LIKE ?)
+                    SELECT COUNT(*) FROM drinks WHERE (? IS NULL OR name LIKE ? ESCAPE '!')
                     AND (? IS NULL OR category_id = ?) AND (? IS NULL OR available = ?)
                     """,
                 like, like, categoryId, categoryId, available, available);
         int current = Page.clamp(page, total, size);
-        List<Drink> items = JdbcUtil.query(
+        List<Drink> items = JdbcUtil.queryPage(
                 """
-                    SELECT * FROM drinks WHERE (? IS NULL OR name LIKE ?)
+                    SELECT * FROM drinks WHERE (? IS NULL OR name LIKE ? ESCAPE '!')
                     AND (? IS NULL OR category_id = ?) AND (? IS NULL OR available = ?)
-                    ORDER BY id LIMIT ? OFFSET ?
+                    ORDER BY id
                     """,
-                MAPPER, like, like, categoryId, categoryId, available, available,
-                size, Page.offset(current, size));
+                MAPPER, Page.offset(current, size), size, like, like, categoryId, categoryId, available, available);
         return new Page<>(items, current, size, total);
     }
 
@@ -61,16 +60,16 @@ public class DrinkDAO implements CrudDAO<Drink, Integer> {
     @Override
     public int create(Drink d) {
         return (int) JdbcUtil.insert(
-                "INSERT INTO drinks(name, image, unit_price, discount, available, category_id) VALUES (?,?,?,?,?,?)",
-                d.getName(), d.getImage(), d.getUnitPrice(), d.getDiscount(), d.isAvailable(), d.getCategoryId());
+                "INSERT INTO drinks(name, image, unit_price, discount, available, category_id, description) VALUES (?,?,?,?,?,?,?)",
+                d.getName(), d.getImage(), d.getUnitPrice(), d.getDiscount(), d.isAvailable(), d.getCategoryId(), d.getDescription());
     }
 
     @Override
     public int update(Drink d) {
         return JdbcUtil.update(
-                "UPDATE drinks SET name=?, image=?, unit_price=?, discount=?, available=?, category_id=? WHERE id=?",
+                "UPDATE drinks SET name=?, image=?, unit_price=?, discount=?, available=?, category_id=?, description=? WHERE id=?",
                 d.getName(), d.getImage(), d.getUnitPrice(), d.getDiscount(), d.isAvailable(),
-                d.getCategoryId(), d.getId());
+                d.getCategoryId(), d.getDescription(), d.getId());
     }
 
     @Override
@@ -85,6 +84,7 @@ public class DrinkDAO implements CrudDAO<Drink, Integer> {
 
     /** Thoát các ký tự đại diện của LIKE để "%" và "_" người dùng nhập được hiểu theo nghĩa đen. */
     private static String escapeLike(String s) {
-        return s.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_");
+        String escaped = s.replace("!", "!!").replace("%", "!%").replace("_", "!_");
+        return JdbcUtil.isSqlServer() ? escaped.replace("[", "![") : escaped;
     }
 }

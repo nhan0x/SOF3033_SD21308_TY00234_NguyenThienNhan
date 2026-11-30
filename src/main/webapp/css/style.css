@@ -99,9 +99,9 @@ tfoot td { font-weight: 700; background: var(--brand-soft); font-size: 1.02rem; 
 /* Form */
 .form { max-width: 480px; display: flex; flex-direction: column; gap: 10px; background: var(--surface); padding: 24px; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
 .form label { font-weight: 600; font-size: .92rem; }
-.form input[type=text], .form input[type=email], .form input[type=password], .form input[type=number], .form input[type=date], .form input[type=file], .form select {
+.form textarea, .form input[type=tel], .form input[type=text], .form input[type=email], .form input[type=password], .form input[type=number], .form input[type=date], .form input[type=file], .form select {
   font: inherit; padding: 10px 12px; border: 1px solid #d9ccbd; border-radius: var(--radius-sm); width: 100%; background: #fff; color: var(--text); transition: border-color .15s, box-shadow .15s; }
-.form input:focus, .form select:focus { outline: none; border-color: var(--accent); box-shadow: var(--ring); }
+.form textarea:focus, .form input:focus, .form select:focus { outline: none; border-color: var(--accent); box-shadow: var(--ring); }
 .form .check { display: flex; align-items: center; gap: 8px; font-weight: 500; }
 .form .check input { width: 18px; height: 18px; accent-color: var(--brand); }
 .form .hint { color: var(--muted); font-size: .85rem; margin-top: -6px; }
@@ -179,3 +179,40 @@ tfoot td { font-weight: 700; background: var(--brand-soft); font-size: 1.02rem; 
   * { transition: none !important; }
   .card:hover { transform: none; }
 }
+
+/* Giao diện quản lý */
+.manager-list-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; }
+.manager-list-heading h2 { margin: 0; }
+.manager-list-heading .manager-add { background: #387c55; border-color: #387c55; color: #fff; }
+.manager-table th { background: #f4f5f6; color: #24282c; text-transform: none; letter-spacing: normal; }
+.manager-table tbody tr:nth-child(odd) { background: #f2f2f2; }
+.manager-table .actions .btn { padding: 4px 9px; }
+.manager-table .manager-edit { background: #f9c548; border-color: #f9c548; color: #252525; }
+.manager-table .manager-delete { background: #bb3641; border-color: #bb3641; color: #fff; }
+.manager-form-panel { max-width: 640px; margin: 0 auto; border: 1px solid var(--line); border-radius: var(--radius-sm); overflow: hidden; background: #fff; }
+.manager-form-panel h2 { margin: 0; padding: 10px 16px; background: #f5f5f5; border-bottom: 1px solid var(--line); font-size: 1.05rem; }
+.manager-form-panel .form { max-width: none; padding: 16px; border: 0; border-radius: 0; box-shadow: none; }
+.manager-form-panel label span { color: #bb3641; }
+.manager-form-panel .msg { margin: 12px 16px 0; }
+.manager-form-panel .actions .btn { padding: 7px 12px; color: #fff; }
+.manager-form-panel .manager-save { background: #225ed2; border-color: #225ed2; }
+.manager-form-panel .manager-cancel { background: #666f77; border-color: #666f77; }
+
+/* Bán hàng tại quầy */
+.pos-layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(300px, 1fr); gap: 20px; align-items: start; }
+.pos-products { display: grid; grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 12px; }
+.pos-product, .pos-order { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm); }
+.pos-product { overflow: hidden; padding: 6px; }
+.pos-product img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 4px; }
+.pos-price { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 8px; margin: 8px 0; }
+.pos-product button { width: 100%; }
+.pos-order { padding: 14px; }
+.pos-order h2 { margin-top: 0; }
+.pos-order td, .pos-order th { padding: 6px; }
+.pos-order td button { padding: 2px 6px; }
+@media (max-width: 760px) {
+  .pos-layout { grid-template-columns: 1fr; }
+}
+
+.category-panel { max-width: none; margin-bottom: 18px; }
+.category-panel .manager-delete { background: #bb3641; border-color: #bb3641; }

@@ -53,7 +53,6 @@ public abstract class ControllerTestBase {
     protected static final String RAW_PASSWORD = "123456";
 
     protected static final String LOGIN_VIEW = AuthServlet.LOGIN_VIEW;
-    protected static final String CATEGORY_FORM = CategoryServlet.FORM;
     protected static final String DRINK_FORM = DrinkServlet.FORM;
     protected static final String STAFF_FORM = StaffServlet.FORM;
     protected static final String STATS_REVENUE_VIEW = StatsServlet.REVENUE;

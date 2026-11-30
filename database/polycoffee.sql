@@ -24,6 +24,7 @@ CREATE TABLE users (
     fullname  VARCHAR(100) NOT NULL,
     email     VARCHAR(100) NOT NULL UNIQUE,
     password  VARCHAR(100) NOT NULL,              -- SHA-256 dạng hex, 64 ký tự
+    phone     VARCHAR(30) NULL,
     manager   BOOLEAN NOT NULL DEFAULT FALSE,     -- 1: quản lý, 0: nhân viên
     enabled   BOOLEAN NOT NULL DEFAULT TRUE       -- 1: đang hoạt động, 0: bị khóa
 );
@@ -32,6 +33,7 @@ CREATE TABLE drinks (
     id           INT AUTO_INCREMENT PRIMARY KEY,
     name         VARCHAR(100) NOT NULL,
     image        VARCHAR(255) NULL,
+    description  VARCHAR(500) NULL,
     unit_price   DECIMAL(18,0) NOT NULL CHECK (unit_price >= 0),
     discount     DOUBLE NOT NULL DEFAULT 0 CHECK (discount BETWEEN 0 AND 1),
     available    BOOLEAN NOT NULL DEFAULT TRUE,   -- 1: đang bán, 0: ngừng bán

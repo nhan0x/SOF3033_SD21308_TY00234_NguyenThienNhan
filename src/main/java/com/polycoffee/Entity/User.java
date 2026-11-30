@@ -15,4 +15,9 @@ public class User {
     private String password;
     private boolean manager;
     private boolean enabled;
+    private String phone;
+
+    public User(int id, String fullname, String email, String password, boolean manager, boolean enabled) {
+        this(id, fullname, email, password, manager, enabled, null);
+    }
 }

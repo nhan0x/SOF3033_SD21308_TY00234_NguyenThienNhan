@@ -152,20 +152,20 @@
 
 ---
 
-## 7. PHIẾU BÁN HÀNG (8 CA) · Đặc tả Lab 7, chưa có code
+## 7. PHIẾU BÁN HÀNG (8 CA) · Slide 6 và Lab 7
 
-> Nhóm này chưa có trong code Lab 1–6. Giữ trong kế hoạch theo Q-3 (TEST_PLAN mục 9). Đưa ca vào vòng kiểm thử khi có code.
+> Chạy các ca dưới đây trên Tomcat với cơ sở dữ liệu mẫu riêng. Tiền kiểm thử sử dụng giá mẫu 25.000đ của Cà phê sữa.
 
 | Test Case ID | Chức năng | Mô tả ca kiểm thử | Loại | Các bước thực hiện | Dữ liệu kiểm thử | Kết quả mong đợi | BR / NFR | P · Kỹ thuật · Tầng | Trạng thái |
 | :---: | :---: | :--- | :---: | :--- | :--- | :--- | :---: | :---: | :---: |
-| **TC_SALE_01** | Tạo phiếu | Tạo phiếu mới | Positive | 1. Đăng nhập `staff1`<br>2. Tạo phiếu mới | `staff1` | Phiếu có `status = 0`, `user_id = 2`, không có dòng chi tiết | BR-25 | P2 · EP · Integ | Chưa chạy |
-| **TC_SALE_02** | Thêm đồ uống | Thêm đồ uống vào phiếu | Positive | 1. Mở phiếu mới<br>2. Thêm "Cà phê sữa", số lượng 3 | Đồ uống id 2, SL 3 | Dòng: đơn giá 25.000, thành tiền 75.000. Tổng phiếu 75.000 | BR-25, BR-22 | P2 · EP · Integ | Chưa chạy |
-| **TC_SALE_03** | Thêm đồ uống | Thêm trùng đồ uống thì cộng dồn | Positive | 1. Thêm tiếp "Cà phê sữa" SL 2 | SL 2 thêm | Không tạo dòng mới. SL = 5. Tổng 125.000 | BR-25 | P2 · BVA · Integ | Chưa chạy |
-| **TC_SALE_04** | Thêm đồ uống | Số lượng không hợp lệ bị từ chối | Negative | 1. Thêm với SL lần lượt `0`, `-1`, `abc`, để trống | SL như trên | Mỗi lần: "Số lượng phải là số nguyên dương". Không ghi vào `bill_details` | BR-25 | P2 · EP · Unit | Chưa chạy |
-| **TC_SALE_05** | Thanh toán | Thanh toán phiếu | Positive | 1. Thanh toán phiếu có tổng 125.000 | Phiếu từ TC_SALE_03 | `status = 1`, `checkout_at` có giá trị. Không sửa được nữa | BR-26 | P2 · ST · Integ | Chưa chạy |
-| **TC_SALE_06** 🔶 | Thanh toán | Gửi POST thêm đồ uống vào phiếu đã thanh toán | Negative | 1. Gửi POST thêm đồ uống vào phiếu đã thanh toán | Phiếu đã thanh toán | Bị từ chối. Tổng tiền không đổi | BR-26 | P2 · SEC · Unit | Chưa chạy |
-| **TC_SALE_07** | Ngừng bán | Không thêm đồ uống ngừng bán vào phiếu | Negative | 1. Thêm "Nước ép dưa hấu" vào phiếu đang xử lý | Đồ uống id 9 | Bị từ chối. Không tạo dòng | BR-27 | P2 · ST · Integ | Chưa chạy |
-| **TC_SALE_08** | Lịch sử | Nhân viên chỉ xem phiếu của mình | Positive | 1. Đăng nhập `staff1`<br>2. Mở danh sách phiếu của mình | `staff1` | Thấy hóa đơn 1, 2. Không thấy hóa đơn 3 | BR-28 | P2 · EP · Integ | Chưa chạy |
+| **TC_SALE_01** | Tạo phiếu | Tạo phiếu mới | Positive | 1. Đăng nhập `staff1`<br>2. Nhấn Thêm ở Cà phê sữa | `staff1` | Phiếu có `status = 0`, `user_id = 2`, có một dòng chi tiết với số lượng 1 | BR-25 | P2 · EP · Integ | Chưa chạy |
+| **TC_SALE_02** | Thêm đồ uống | Thêm đồ uống vào phiếu | Positive | 1. Mở POS chưa có phiếu<br>2. Nhấn Thêm ở Cà phê sữa | Đồ uống id 2 | Dòng có số lượng 1, thành tiền và tổng phiếu 25.000 | BR-25, BR-22 | P2 · EP · Integ | Chưa chạy |
+| **TC_SALE_03** | Thêm đồ uống | Thêm trùng đồ uống thì cộng dồn | Positive | 1. Nhấn Thêm lần nữa ở Cà phê sữa | Phiếu từ TC_SALE_02 | Cùng một dòng có số lượng 2. Tổng 50.000 | BR-25 | P2 · BVA · Integ | Chưa chạy |
+| **TC_SALE_04** | Chỉnh số lượng | Giảm từ 2 về 1 | Positive | 1. Nhấn nút giảm trong dòng đồ uống | Phiếu từ TC_SALE_03 | Số lượng còn 1. Tổng 25.000 | BR-25 | P2 · BVA · Integ | Chưa chạy |
+| **TC_SALE_05** | Thanh toán | Thanh toán phiếu | Positive | 1. Thanh toán phiếu có tổng 25.000 | Phiếu từ TC_SALE_04 | `status = 1`, `checkout_at` có giá trị. Không sửa được nữa | BR-26 | P2 · ST · Integ | Chưa chạy |
+| **TC_SALE_06** 🔶 | Thanh toán | Gửi POST thêm đồ uống vào phiếu đã thanh toán | Negative | 1. Gửi POST thêm đồ uống vào phiếu đã thanh toán | Phiếu đã thanh toán | Bị từ chối. Tổng tiền không đổi | BR-26 | P2 · SEC · Integ | Chưa chạy |
+| **TC_SALE_07** | Ngừng bán | Không thêm đồ uống ngừng bán vào phiếu | Negative | 1. Gửi POST thêm "Nước ép dưa hấu" từ màn bán hàng | Đồ uống id 9 | Bị từ chối. Không tạo dòng | BR-27 | P2 · ST · Integ | Chưa chạy |
+| **TC_SALE_08** | Lịch sử | Nhân viên chỉ xem phiếu của mình | Positive | 1. Đăng nhập `staff1`<br>2. Mở lịch sử<br>3. Đăng nhập `staff2`, mở URL phiếu của `staff1` | Hai tài khoản nhân viên | Lịch sử hiển thị phiếu của tài khoản hiện tại. Truy cập phiếu của tài khoản khác trả 404 | BR-28 | P2 · EP · Integ | Chưa chạy |
 
 ---
 

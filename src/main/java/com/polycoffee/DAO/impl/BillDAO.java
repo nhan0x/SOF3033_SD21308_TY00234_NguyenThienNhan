@@ -40,7 +40,7 @@ public class BillDAO {
 
     /** Tạo hóa đơn mới với thời điểm tạo là hiện tại, trả về id vừa sinh. */
     public long create(Bill b) {
-        return JdbcUtil.insert("INSERT INTO bills(user_id, created_at, status) VALUES (?, NOW(), ?)",
+        return JdbcUtil.insert("INSERT INTO bills(user_id, created_at, status) VALUES (?, CURRENT_TIMESTAMP, ?)",
                 b.getUserId(), b.getStatus());
     }
 
@@ -60,6 +60,16 @@ public class BillDAO {
         return JdbcUtil.count("SELECT COUNT(*) FROM bills");
     }
 
+    /** Lịch sử phiếu của nhân viên, kể cả phiếu đang xử lý hoặc đã hủy. */
+    public Page<Bill> findByUserId(int userId, int page, int size) {
+        long total = JdbcUtil.count("SELECT COUNT(*) FROM bills WHERE user_id = ?", userId);
+        int current = Page.clamp(page, total, size);
+        List<Bill> items = JdbcUtil.queryPage(
+                "SELECT * FROM bills WHERE user_id = ? ORDER BY created_at DESC, id DESC",
+                MAPPER, Page.offset(current, size), size, userId);
+        return new Page<>(items, current, size, total);
+    }
+
     /**
      * Danh sách hóa đơn mới nhất trước, có tên nhân viên và tổng tiền (BR-21).
      * Số trang vượt quá được đưa về trang cuối.
@@ -67,16 +77,16 @@ public class BillDAO {
     public Page<BillSummary> findSummaries(int page, int size) {
         long total = count();
         int current = Page.clamp(page, total, size);
-        List<BillSummary> items = JdbcUtil.query(
+        List<BillSummary> items = JdbcUtil.queryPage(
                 """
                     SELECT b.id, u.fullname, b.created_at, b.checkout_at, b.status,
-                    IFNULL(SUM(bd.quantity * bd.unit_price * (1 - bd.discount)), 0) AS total
+                    COALESCE(SUM(bd.quantity * bd.unit_price * (1 - bd.discount)), 0) AS total
                     FROM bills b JOIN users u ON u.id = b.user_id
                     LEFT JOIN bill_details bd ON bd.bill_id = b.id
                     GROUP BY b.id, u.fullname, b.created_at, b.checkout_at, b.status
-                    ORDER BY b.created_at DESC, b.id DESC LIMIT ? OFFSET ?
+                    ORDER BY b.created_at DESC, b.id DESC
                     """,
-                SUMMARY_MAPPER, size, Page.offset(current, size));
+                SUMMARY_MAPPER, Page.offset(current, size), size);
         return new Page<>(items, current, size, total);
     }
 
@@ -85,7 +95,7 @@ public class BillDAO {
         return JdbcUtil.queryOne(
                 """
                     SELECT b.id, u.fullname, b.created_at, b.checkout_at, b.status,
-                    IFNULL(SUM(bd.quantity * bd.unit_price * (1 - bd.discount)), 0) AS total
+                    COALESCE(SUM(bd.quantity * bd.unit_price * (1 - bd.discount)), 0) AS total
                     FROM bills b JOIN users u ON u.id = b.user_id
                     LEFT JOIN bill_details bd ON bd.bill_id = b.id
                     WHERE b.id = ?
@@ -108,16 +118,20 @@ public class BillDAO {
      * Ngày {@code to} được tính hết ngày (BR-30).
      */
     public List<RevenuePoint> revenueByDay(LocalDate from, LocalDate to) {
+        RowMapper<RevenuePoint> mapper =
+                rs -> new RevenuePoint(rs.getString("bill_day"), rs.getDouble("revenue"));
+        if (JdbcUtil.isSqlServer()) {
+            return JdbcUtil.query("EXEC dbo.PolyCoffeeRevenueByDay ?, ?", mapper, from, to.plusDays(1));
+        }
         return JdbcUtil.query(
                 """
-                    SELECT DATE_FORMAT(b.checkout_at, '%Y-%m-%d') AS bill_day,
+                    SELECT CAST(b.checkout_at AS DATE) AS bill_day,
                     SUM(bd.quantity * bd.unit_price * (1 - bd.discount)) AS revenue
                     FROM bills b JOIN bill_details bd ON bd.bill_id = b.id
                     WHERE b.status = 1 AND b.checkout_at >= ? AND b.checkout_at < ?
-                    GROUP BY DATE_FORMAT(b.checkout_at, '%Y-%m-%d') ORDER BY bill_day
+                    GROUP BY CAST(b.checkout_at AS DATE) ORDER BY bill_day
                     """,
-                rs -> new RevenuePoint(rs.getString("bill_day"), rs.getDouble("revenue")),
-                from, to.plusDays(1));
+                mapper, from, to.plusDays(1));
     }
 
     /**
@@ -125,16 +139,20 @@ public class BillDAO {
      * Chỉ tính hóa đơn đã thanh toán trong khoảng ngày (BR-29).
      */
     public List<TopDrink> topDrinks(LocalDate from, LocalDate to, int limit) {
-        return JdbcUtil.query(
+        RowMapper<TopDrink> mapper =
+                rs -> new TopDrink(rs.getString("name"), rs.getLong("qty"), rs.getDouble("revenue"));
+        if (JdbcUtil.isSqlServer()) {
+            return JdbcUtil.query("EXEC dbo.PolyCoffeeTopDrinks ?, ?, ?", mapper, from, to.plusDays(1), limit);
+        }
+        return JdbcUtil.queryPage(
                 """
                     SELECT d.name, SUM(bd.quantity) AS qty,
                     SUM(bd.quantity * bd.unit_price * (1 - bd.discount)) AS revenue
                     FROM bills b JOIN bill_details bd ON bd.bill_id = b.id
                     JOIN drinks d ON d.id = bd.drink_id
                     WHERE b.status = 1 AND b.checkout_at >= ? AND b.checkout_at < ?
-                    GROUP BY d.id, d.name ORDER BY qty DESC, revenue DESC, d.id LIMIT ?
+                    GROUP BY d.id, d.name ORDER BY qty DESC, revenue DESC, d.id
                     """,
-                rs -> new TopDrink(rs.getString("name"), rs.getLong("qty"), rs.getDouble("revenue")),
-                from, to.plusDays(1), limit);
+                mapper, 0, limit, from, to.plusDays(1));
     }
 }

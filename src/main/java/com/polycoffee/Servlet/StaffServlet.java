@@ -4,6 +4,7 @@ import com.polycoffee.DAO.impl.UserDAO;
 import com.polycoffee.Entity.User;
 import com.polycoffee.Util.AuthUtil;
 import com.polycoffee.Util.MailUtil;
+import com.polycoffee.Util.Page;
 import com.polycoffee.Util.ParamUtil;
 import com.polycoffee.Util.PasswordUtil;
 import jakarta.servlet.ServletException;
@@ -12,6 +13,9 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
+import java.util.Locale;
 import java.util.regex.Pattern;
 
 /**
@@ -33,6 +37,7 @@ public class StaffServlet extends HttpServlet {
     static final int PASSWORD_MIN = 6;
     static final int NAME_MAX = 100;
     static final int EMAIL_MAX = 100;
+    static final int PHONE_MAX = 30;
     static final int NEW_PASSWORD_LENGTH = 8;
 
     private final UserDAO dao;
@@ -51,8 +56,7 @@ public class StaffServlet extends HttpServlet {
         switch (path) {
             case "":
             case "/":
-                req.setAttribute("users", dao.findAll());
-                req.getRequestDispatcher(LIST).forward(req, resp);
+                list(req, resp);
                 break;
             case "/new":
                 User fresh = new User();
@@ -93,18 +97,46 @@ public class StaffServlet extends HttpServlet {
         }
     }
 
+    private void list(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+        String fullname = ParamUtil.getString(req, "fullname", "");
+        String email = ParamUtil.getString(req, "email", "");
+        String status = ParamUtil.getString(req, "status", "");
+        Boolean enabled = switch (status) {
+            case "1" -> true;
+            case "0" -> false;
+            default -> null;
+        };
+        if (enabled == null) {
+            status = "";
+        }
+
+        int page = ParamUtil.getInt(req, "page", 1);
+        req.setAttribute("pg", dao.search(fullname.toLowerCase(Locale.ROOT), email.toLowerCase(Locale.ROOT),
+                enabled, page, Page.SIZE));
+        req.setAttribute("fullname", fullname);
+        req.setAttribute("email", email);
+        req.setAttribute("status", status);
+        req.setAttribute("pagerBase", req.getContextPath() + "/manager/staff?fullname="
+                + URLEncoder.encode(fullname, StandardCharsets.UTF_8)
+                + "&email=" + URLEncoder.encode(email, StandardCharsets.UTF_8) + "&status=" + status + "&");
+        req.getRequestDispatcher(LIST).forward(req, resp);
+    }
+
     private void save(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         User u = new User();
         u.setId(ParamUtil.getInt(req, "id", 0));
         u.setFullname(ParamUtil.getString(req, "fullname", ""));
         u.setEmail(ParamUtil.getString(req, "email", ""));
+        u.setPhone(ParamUtil.getString(req, "phone", ""));
         u.setManager(ParamUtil.getBoolean(req, "manager", false));
         u.setEnabled(ParamUtil.getBoolean(req, "enabled", false));
         boolean isNew = u.getId() == 0;
         String password = req.getParameter("password") == null ? "" : req.getParameter("password");
 
         String error = null;
-        if (u.getFullname().isEmpty()) {
+        if (u.getPhone().length() > PHONE_MAX) {
+            error = "Số điện thoại tối đa " + PHONE_MAX + " ký tự";
+        } else if (u.getFullname().isEmpty()) {
             error = "Họ tên không được để trống";
         } else if (u.getFullname().length() > NAME_MAX) {
             error = "Họ tên tối đa " + NAME_MAX + " ký tự";

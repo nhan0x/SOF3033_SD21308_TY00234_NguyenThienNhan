@@ -14,6 +14,7 @@
 <nav class="nav">
   <a class="brand" href="${ctx}/home">☕ PolyCoffee</a>
   <c:if test="${not empty sessionScope.authUser}">
+    <a href="${ctx}/employee/pos" class="${fn:contains(uri, '/employee/pos') ? 'active' : ''}">Bán hàng</a>
     <c:if test="${sessionScope.authUser.manager}">
       <a href="${ctx}/manager/categories" class="${fn:contains(uri, '/manager/categories') ? 'active' : ''}">Loại đồ uống</a>
       <a href="${ctx}/manager/drinks" class="${fn:contains(uri, '/manager/drinks') ? 'active' : ''}">Đồ uống</a>

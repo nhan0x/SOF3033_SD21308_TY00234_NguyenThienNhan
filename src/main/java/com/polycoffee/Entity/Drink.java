@@ -16,6 +16,12 @@ public class Drink {
     private double discount;
     private boolean available;
     private int categoryId;
+    private String description;
+
+    public Drink(int id, String name, String image, double unitPrice, double discount,
+            boolean available, int categoryId) {
+        this(id, name, image, unitPrice, discount, available, categoryId, null);
+    }
 
     /** Giá sau giảm giá. */
     public double getFinalPrice() {
