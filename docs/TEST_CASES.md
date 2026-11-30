@@ -2,16 +2,17 @@
 
 > Sinh từ [TEST_PLAN.md](TEST_PLAN.md) và [SPECIFICATIONS.md](SPECIFICATIONS.md) (bản 4.0). Mỗi ca truy vết về mã **BR-xx** hoặc **NFR-xx** trong đặc tả. Kết quả mong đợi lấy từ quy tắc đặc tả và code Lab 4–6.
 
-* **Dự án:** PolyCoffee · **Môi trường:** JDK 17, Tomcat 9, MySQL 8, DB test `polycoffee_test` · **Số ca:** 91
+* **Dự án:** PolyCoffee · **Môi trường:** JDK 17, Tomcat 11, SQL Server, DB test `polycoffee_test` · **Số ca:** 91
 * **Ngày thiết kế:** 21/11/2026 · **Trạng thái ban đầu:** *Chưa chạy*.
 * **Cập nhật 25/11/2026:** 36 ca tầng **Unit** đã có mã kiểm thử tự động trong `src/test/java/com/polycoffee/controllers/<nhóm>/TC_xxx_ControllerTest.java` và đều **Pass** (`mvn test`: 68 lần chạy, 0 lỗi). 55 ca còn lại (Integ, Manual, Tĩnh, Phiếu bán hàng) vẫn *Chưa chạy*.
+* **Cập nhật 30/11/2026:** đồng bộ môi trường theo mã nguồn hiện tại (Tomcat 11, SQL Server). `mvn test` hiện 69 lần chạy, 0 lỗi, 1 bị bỏ qua là `Week3EmployeeUiTest` (Selenium, chỉ chạy khi thêm `-Dpolycoffee.ui=true`). Selenium POM Tuần 3 chưa gắn mã TC nào vì chỉ kiểm tra luồng tạo, sửa, xóa nhân viên (liên quan nhóm TC_STF).
 
 ## CÁCH ĐỌC BẢNG
 
 | Cột | Ý nghĩa |
 | :--- | :--- |
 | **BR / NFR** | Quy tắc đặc tả mà ca kiểm tra |
-| **P · Kỹ thuật · Tầng** | **P1** bắt buộc đạt. **P2** hồi quy. **P3** chấp nhận rủi ro. **Kỹ thuật:** `EP` phân vùng tương đương, `BVA` giá trị biên, `EG` đoán lỗi, `SEC` an toàn, `ST` chuyển trạng thái. **Tầng:** `Unit` (Servlet/Filter với DAO mock), `Integ` (DAO với MySQL test), `Manual` (trình duyệt), `Tĩnh` (tìm trong mã nguồn) |
+| **P · Kỹ thuật · Tầng** | **P1** bắt buộc đạt. **P2** hồi quy. **P3** chấp nhận rủi ro. **Kỹ thuật:** `EP` phân vùng tương đương, `BVA` giá trị biên, `EG` đoán lỗi, `SEC` an toàn, `ST` chuyển trạng thái. **Tầng:** `Unit` (Servlet/Filter với DAO mock), `Integ` (DAO với SQL Server test), `Manual` (trình duyệt), `Tĩnh` (tìm trong mã nguồn) |
 | **🔶** | Giả thuyết lỗi: ca nhằm xác nhận rủi ro R-xx hoặc điểm chưa chốt Q-x trong TEST_PLAN mục 9. Kết quả khác mong đợi thì ghi nhận là lỗi thật |
 | **Dữ liệu mẫu** | Ký hiệu dữ liệu nền trong SPECIFICATIONS mục 3.2. Các ca viết theo dữ liệu này |
 
@@ -191,8 +192,8 @@
 | :---: | :---: | :--- | :---: | :--- | :--- | :--- | :---: | :---: | :---: |
 | **TC_NFR_01** | Bảo mật | Chuỗi injection trong ô tìm đồ uống | Negative | 1. Tìm `' OR 1=1 --` | Chuỗi injection | 0 kết quả. Bảng `drinks` không đổi | NFR-01 | P1 · SEC · Integ | Chưa chạy |
 | **TC_NFR_02** | Bảo mật | Chuỗi script trong tên loại được hiển thị như văn bản | Negative | 1. Thêm loại `<script>document.title='x'</script>`<br>2. Mở danh sách loại | Chuỗi script | Hiển thị đúng chuỗi như chữ. Tiêu đề trang không đổi. Không chạy script | NFR-07 | P1 · SEC · Manual | Chưa chạy |
-| **TC_NFR_03** | Lỗi CSDL | Khi CSDL tắt, trang lỗi không lộ thông tin nhạy cảm | Negative | 1. Tắt MySQL<br>2. Mở `/manager/drinks`<br>3. Xem nội dung trang lỗi | Không có | Trang lỗi chung. Không có mật khẩu, không có chuỗi kết nối. 🔶 Q-5: đặc tả chưa quy định nội dung trang lỗi | NFR-03 | P2 · SEC · Manual | Chưa chạy |
-| **TC_NFR_04** | Lỗi CSDL | DAO ném lỗi, không nuốt lỗi | Negative | 1. Tắt MySQL<br>2. Gọi `DrinkDAO.findAll()` | Không có | Ném `RuntimeException`. Không trả về danh sách rỗng âm thầm | NFR-03 | P1 · EG · Integ | Chưa chạy |
+| **TC_NFR_03** | Lỗi CSDL | Khi CSDL tắt, trang lỗi không lộ thông tin nhạy cảm | Negative | 1. Tắt SQL Server<br>2. Mở `/manager/drinks`<br>3. Xem nội dung trang lỗi | Không có | Trang lỗi chung. Không có mật khẩu, không có chuỗi kết nối. 🔶 Q-5: đặc tả chưa quy định nội dung trang lỗi | NFR-03 | P2 · SEC · Manual | Chưa chạy |
+| **TC_NFR_04** | Lỗi CSDL | DAO ném lỗi, không nuốt lỗi | Negative | 1. Tắt SQL Server<br>2. Gọi `DrinkDAO.findAll()` | Không có | Ném `RuntimeException`. Không trả về danh sách rỗng âm thầm | NFR-03 | P1 · EG · Integ | Chưa chạy |
 | **TC_NFR_05** | Giao diện | Bảng đồ uống không tràn ngang ở 375px | Positive | 1. Đặt cửa sổ 375px<br>2. Mở `/manager/drinks` | Dữ liệu mẫu | Không có thanh cuộn ngang. Chữ đọc được | NFR-05 | P2 · EP · Manual | Chưa chạy |
 | **TC_NFR_06** | Mã hóa | Tiếng Việt có dấu được lưu và hiển thị đúng | Positive | 1. Thêm loại `Cà phê sữa đá`<br>2. Đọc lại trong DB<br>3. Xem trên trang | `Cà phê sữa đá` | Trong DB và trên trang đều đúng dấu. Không có lỗi "?" | Quy ước §2.3 | P2 · EP · Integ | Chưa chạy |
 | **TC_NFR_07** | Post-Redirect-Get | Tải lại trang sau khi lưu không gửi lại form | Positive | 1. Thêm loại mới, lưu<br>2. Tải lại trang | Loại `Tạm2` | Không hỏi gửi lại form. Không tạo thêm dòng | NFR-06 | P2 · ST · Manual | Chưa chạy |
@@ -224,4 +225,4 @@
 | Tĩnh | 2 | 2 | 1 | Tĩnh |
 | **Tổng** | **91** | **65** | **6** | |
 
-> **Kết quả:** 36 ca Unit Pass, 55 ca chưa chạy. Ca Integ cần MySQL `polycoffee_test`, ca Manual cần trình duyệt, ca Tĩnh cần quét mã nguồn. Ca phiếu bán hàng (mục 7) chờ quyết định Q-3.
+> **Kết quả:** 36 ca Unit Pass, 55 ca chưa chạy. Ca Integ cần SQL Server `polycoffee_test`, ca Manual cần trình duyệt, ca Tĩnh cần quét mã nguồn. Ca phiếu bán hàng (mục 7) chờ quyết định Q-3.

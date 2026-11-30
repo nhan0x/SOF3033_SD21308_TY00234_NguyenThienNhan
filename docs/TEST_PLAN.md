@@ -4,9 +4,9 @@
 
 | Mục | Giá trị |
 | :--- | :--- |
-| Dự án | PolyCoffee: website quản lý quán cà phê (Java Servlet/JSP, JDBC, MySQL 8, Tomcat 9) |
+| Dự án | PolyCoffee: website quản lý quán cà phê (Java Servlet/JSP, JDBC, SQL Server, Tomcat 11) |
 | Người phụ trách | Nguyễn Thiện Nhân · TY00234 · SD21308 (`nhan0x`) |
-| Phiên bản | 4.0 (21/11/2026). Đi theo đặc tả 4.0. Thay thế bản 3.0 viết cho app console |
+| Phiên bản | 4.1 (30/11/2026). Dựa trên đặc tả 4.0, cập nhật theo mã nguồn hiện tại: Tomcat 11 (`jakarta`), SQL Server. Thay thế bản 3.0 viết cho app console |
 
 ---
 
@@ -39,11 +39,11 @@ Kế hoạch đi theo các tầng của lộ trình 6 tuần. Mỗi tầng dùng
 | Tầng | Công cụ | Đối tượng | Ghi chú |
 | :--- | :--- | :--- | :--- |
 | Unit: Servlet | JUnit 5 + Mockito | Servlet và Filter (`AuthFilter`, `Utf8Filter`, `CategoryServlet`, `DrinkServlet`, `StaffServlet`, `BillManageServlet`, `StatsServlet`) | Mock DAO và request/response. Dùng `@ParameterizedTest` cho bảng validate, `assertThrows` cho lỗi, `@Timeout` cho mọi ca |
-| Integration: DAO | JUnit 5 + MySQL 8 thật (DB `polycoffee_test`) | Các DAO (`UserDAO`, `CategoryDAO`, `DrinkDAO`, `BillDAO`, `BillDetailDAO`) | Không mock DAO. Mỗi ca bắt đầu từ dữ liệu mẫu được nạp lại |
-| Hệ thống: trình duyệt | Thủ công (giai đoạn đầu), sau đó Selenium POM | Luồng đầu cuối theo vai trò khách, nhân viên, quản lý | Selenium được thêm ở tuần 3–4 theo lộ trình |
+| Integration: DAO | JUnit 5 + SQL Server thật (DB `polycoffee_test`). Chưa thực hiện | Các DAO (`UserDAO`, `CategoryDAO`, `DrinkDAO`, `BillDAO`, `BillDetailDAO`) | Không mock DAO. Mỗi ca bắt đầu từ dữ liệu mẫu được nạp lại |
+| Hệ thống: trình duyệt | Thủ công (giai đoạn đầu), sau đó Selenium POM | Luồng đầu cuối theo vai trò khách, nhân viên, quản lý | Selenium POM đã có (`ui/pages/`: `LoginPage`, `RegisterPage`, `CrudPage`), chạy bằng `-Dpolycoffee.ui=true`. Xem `docs/SELENIUM_WEEK_3.md` |
 | Tĩnh | Tìm kiếm trong mã nguồn, `git log` | Mật khẩu cứng (NFR-04, R-02), tham số SQL nối chuỗi | Tự động hóa bằng script `grep` nếu cần |
 
-> **Lưu ý về mock:** Lab 4–6 đặt `JdbcUtil` ở dạng tĩnh, gọi `DriverManager` trực tiếp. Vì vậy DAO được kiểm thử trên MySQL thật, không mock. Servlet được kiểm thử bằng mock DAO.
+> **Lưu ý về mock:** Lab 4–6 đặt `JdbcUtil` ở dạng tĩnh, gọi `DriverManager` trực tiếp. Vì vậy DAO được kiểm thử trên SQL Server thật, không mock. Servlet được kiểm thử bằng mock DAO.
 
 ## 4. MÔI TRƯỜNG
 
@@ -51,8 +51,8 @@ Kế hoạch đi theo các tầng của lộ trình 6 tuần. Mỗi tầng dùng
 | :--- | :--- |
 | JDK | 17 (theo `pom.xml`). Đặc tả ghi Java 8+, xem R-07 về `javax` và `jakarta` |
 | Maven | 3.6+. Lệnh: `mvn clean test` |
-| Tomcat | 9.x, cho chạy thủ công và Selenium |
-| MySQL | 8, cục bộ, cổng 3306 |
+| Tomcat | 11 (chạy được trên 10.1 trở lên), dùng `jakarta.servlet`. Cho chạy thủ công và Selenium |
+| SQL Server | 2012 trở lên, cục bộ, cổng 1433. Script tạo CSDL: `database/polycoffee-sqlserver.sql` |
 | Cơ sở dữ liệu | `polycoffee` (dữ liệu thật) và `polycoffee_test` (chỉ dùng cho test). **Cấu hình test phải trỏ tới `polycoffee_test`** |
 | Tài khoản test | Dùng tài khoản trong dữ liệu mẫu, mật khẩu `123456`. Không dùng `root` cho ca test |
 | Trình duyệt | Chrome bản mới nhất, máy tính và giả lập điện thoại 375px |
@@ -110,8 +110,8 @@ Tổng: **91 ca**, trong đó 65 ca P1 và 6 ca 🔶. Danh sách đầy đủ �
 | Rủi ro hoặc điểm chưa chốt | Cách xử lý trong kế hoạch |
 | :--- | :--- |
 | Test ghi vào dữ liệu thật vì cấu hình trỏ `polycoffee` | Tách cấu hình test sang `polycoffee_test`. Ca tĩnh kiểm tra điều này |
-| Ràng buộc DDL chưa chạy thử trên MySQL thật (đặc tả mục 3.2) | Chạy DDL trước. Ca ràng buộc chỉ kết luận sau khi DDL chạy được |
-| **Q-1: `javax` (Tomcat 9) hay `jakarta` (Tomcat 11)?** | Kế hoạch theo đặc tả (`javax`, Tomcat 9). Nếu đổi, cập nhật mục 4 và chạy lại toàn bộ |
+| Ràng buộc DDL: đặc tả mục 3.2 viết cho MySQL, code hiện chạy SQL Server | Dùng `database/polycoffee-sqlserver.sql` làm chuẩn. Ca ràng buộc chỉ kết luận sau khi script chạy được trên CSDL test |
+| **Q-1: `javax` (Tomcat 9) hay `jakarta` (Tomcat 11)?** | **Đã chốt: `jakarta`, Tomcat 11**, theo `pom.xml` (`jakarta.servlet` 6.1). Đặc tả 4.0 mục 2 và R-07 còn ghi `javax`, cần cập nhật riêng |
 | **Q-2: Hủy hóa đơn đã thanh toán (BR-24, R-05)** | Ca TC_BILL_09 kiểm theo hành vi của Lab 6 và ghi nhận là 🔶. Nếu quy tắc đổi, cập nhật đặc tả trước |
 | **Q-3: Phiếu bán hàng (BR-25 đến BR-28) có thuộc phạm vi không?** | Giữ ca trong kế hoạch, ghi chú "chưa có code". Nếu không đưa vào phạm vi thì bỏ nhóm này khỏi báo cáo |
 | **Q-4: Cắt khoảng trắng đầu cuối khi nhập tên** | Ca TC_CAT_02 giả định tên toàn khoảng trắng bị coi là rỗng. Cần xác nhận `ParamUtil` có cắt khoảng trắng hay không |
@@ -128,9 +128,9 @@ Lịch chia theo tuần của lộ trình SOF309 (xem `HUONG_DAN_CHI_TIET_6_TUAN
 | :--- | :--- | :--- |
 | Tuần 1 (đặc tả và test plan) | Hoàn thiện SPECIFICATIONS 4.0, TEST_PLAN, TEST_CASES. Chốt Q-1 đến Q-5 | Ba file tài liệu đã nộp |
 | Tuần 2 (Y3) | Unit test cho Servlet và Filter bằng JUnit 5 và Mockito. Bảng validate dùng `@ParameterizedTest`. Ca lỗi dùng `assertThrows` | `mvn test` đạt. Thư mục `src/test/java/.../controllers/` |
-| Tuần 3 (Y4 phần 1) | Integration test cho DAO trên `polycoffee_test`. Page Object cho đăng nhập, loại, đồ uống, hóa đơn | Test DAO đạt. Thư mục `ui/pages/` |
+| Tuần 3 (Y4 phần 1) | Selenium Page Object Model: `LoginPage`, `RegisterPage`, `CrudPage` và kịch bản quản lý nhân viên (tạo, sửa, xóa). **Đã xong.** Integration test DAO chưa làm, dời sang sau | Thư mục `ui/pages/`, `Week3EmployeeUiTest` |
 | Tuần 4 (Y4 phần 2) | TestNG: nhóm `smoke` và `regression`, `@DataProvider` cho bảng đăng nhập, chụp ảnh khi lỗi | `testng.xml`, thư mục `screenshots/` |
 | Tuần 5 (Y5) | GitHub Actions chạy `smoke` với Chrome headless. Đưa báo cáo lên Artifacts | Tab Actions xanh |
 | Tuần 6 (Y6) | Đối chiếu lại ca kiểm thử với đặc tả. Cập nhật cột Trạng thái | Kết quả cuối |
 
-> Lịch này phụ thuộc việc code `src/main` được hoàn thiện. Các ca trong TEST_CASES chưa thể chạy trên repo hiện tại, vì repo hiện chỉ có app console.
+> Mã `src/main` đã là web đầy đủ (Servlet, DAO, JSP). Tiến độ thực tế: Tuần 2 xong 36 ca Unit, Tuần 3 xong Selenium POM. Các tầng Integration DAO, Manual và Tĩnh chưa chạy.

@@ -36,9 +36,7 @@ Phân bổ ca theo nhóm (trích TEST_PLAN mục 7): đăng nhập/phân quyền
 - **Chốt phạm vi phiếu bán hàng (Q-3):** nhóm BR-25 đến BR-28 là đặc tả của Lab 7–8, lúc viết chưa có code. Giữ trong kế hoạch và đánh dấu "chưa có code" ở TEST_CASES thay vì bỏ, để khi làm `PosServlet` thì có sẵn ca.
 - **Giữ nguyên các ca 🔶:** các ca giả thuyết lỗi (như hủy hóa đơn đã thanh toán, R-05) ghi theo hành vi thật của code. Nếu kết quả khác mong đợi thì ghi là lỗi thật, không sửa mong đợi cho khớp.
 - **Cập nhật 25/11/2026:** sau khi viết Unit Test Tuần 2 (xem `02_junit_script_ai.md`), cập nhật đầu `TEST_CASES.md`: 36 ca tầng Unit đã có mã test tự động và Pass. 55 ca còn lại vẫn "Chưa chạy". Q-4 (cắt khoảng trắng khi nhập tên) được xác nhận bằng TC_CAT_02: `ParamUtil.getString` có cắt.
-- **Chỗ tài liệu chưa đồng bộ với code (cần sửa trước khi bảo vệ):**
-  - `TEST_PLAN.md`/`TEST_CASES.md` còn ghi **Tomcat 9, `javax`** (Q-1), trong khi `pom.xml` dùng `jakarta.servlet` và README/nhật ký chạy **Tomcat 11**. Cần chốt Q-1 theo hướng Tomcat 11 và sửa mục 4, mục 9.
-  - Lịch mục 10 ghi Tuần 3 là "Integration test cho DAO", còn thực tế Tuần 3 làm Selenium POM (xem `03_selenium_pom_ai.md`). Integration DAO chưa làm.
-  - Ghi chú cuối mục 10 ("repo hiện chỉ có app console") đã lỗi thời vì `src/main` đã có web đầy đủ.
+- **Đồng bộ tài liệu với code (30/11/2026):** `TEST_PLAN.md` (nâng lên bản 4.1) và `TEST_CASES.md` ban đầu ghi **Tomcat 9, `javax`, MySQL 8**, trong khi code thật dùng **Tomcat 11, `jakarta`, SQL Server**. Đã sửa: môi trường, tầng Integration, Q-1 (chốt `jakarta`/Tomcat 11), lịch Tuần 3 (thực tế làm Selenium POM, Integration DAO dời lại) và bỏ ghi chú "repo chỉ có app console".
+- **Còn lệch (chưa sửa):** `SPECIFICATIONS.md` 4.0 vẫn viết cho MySQL và `javax` (mục 2, mục 3.2 DDL, R-07, R-09). Cần cập nhật riêng nếu muốn đặc tả khớp code.
 - **Điều AI làm tốt / cần kiểm tra lại:** AI tính sẵn số tiền từ dữ liệu mẫu, nhưng sinh viên phải tự cộng lại ít nhất vài ca (hóa đơn, doanh thu, top bán chạy) trước khi tin, vì sai một dòng dữ liệu mẫu sẽ lệch cả chuỗi ca.
 - **Việc sinh viên cần tự làm trước khi bảo vệ:** giải thích được vì sao có 91 ca, vì sao chia P1/P2/P3, và một ca 🔶 bất kỳ kiểm tra rủi ro nào.
