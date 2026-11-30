@@ -1,4 +1,4 @@
-package com.polycoffee.DAO;
+package com.polycoffee.DAO.impl;
 
 import com.polycoffee.Entity.User;
 import com.polycoffee.Util.JdbcUtil;

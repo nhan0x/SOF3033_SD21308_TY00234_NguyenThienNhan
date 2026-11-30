@@ -2,7 +2,7 @@ package com.polycoffee.controllers.stats;
 
 import static org.mockito.Mockito.verify;
 
-import com.polycoffee.DAO.BillDAO;
+import com.polycoffee.DAO.impl.BillDAO;
 import com.polycoffee.Servlet.ControllerTestBase;
 import com.polycoffee.Servlet.StatsServlet;
 import java.time.LocalDate;

@@ -1,6 +1,6 @@
 package com.polycoffee.Servlet;
 
-import com.polycoffee.DAO.UserDAO;
+import com.polycoffee.DAO.impl.UserDAO;
 import com.polycoffee.Entity.User;
 import com.polycoffee.Util.AuthUtil;
 import com.polycoffee.Util.MailUtil;

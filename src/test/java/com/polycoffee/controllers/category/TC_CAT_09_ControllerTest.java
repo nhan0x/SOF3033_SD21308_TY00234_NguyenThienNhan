@@ -3,7 +3,7 @@ package com.polycoffee.controllers.category;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
-import com.polycoffee.DAO.CategoryDAO;
+import com.polycoffee.DAO.impl.CategoryDAO;
 import com.polycoffee.Servlet.CategoryServlet;
 import com.polycoffee.Servlet.ControllerTestBase;
 import jakarta.servlet.http.HttpServletResponse;

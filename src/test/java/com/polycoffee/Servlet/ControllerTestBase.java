@@ -6,11 +6,11 @@ import static org.mockito.Mockito.lenient;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 
-import com.polycoffee.DAO.BillDAO;
-import com.polycoffee.DAO.BillDetailDAO;
-import com.polycoffee.DAO.CategoryDAO;
-import com.polycoffee.DAO.DrinkDAO;
-import com.polycoffee.DAO.UserDAO;
+import com.polycoffee.DAO.impl.BillDAO;
+import com.polycoffee.DAO.impl.BillDetailDAO;
+import com.polycoffee.DAO.impl.CategoryDAO;
+import com.polycoffee.DAO.impl.DrinkDAO;
+import com.polycoffee.DAO.impl.UserDAO;
 import com.polycoffee.Entity.User;
 import com.polycoffee.Util.AuthUtil;
 import com.polycoffee.Util.PasswordUtil;

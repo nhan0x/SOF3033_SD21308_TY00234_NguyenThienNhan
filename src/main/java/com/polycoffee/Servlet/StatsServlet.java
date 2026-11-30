@@ -1,6 +1,6 @@
 package com.polycoffee.Servlet;
 
-import com.polycoffee.DAO.BillDAO;
+import com.polycoffee.DAO.impl.BillDAO;
 import com.polycoffee.Dto.RevenuePoint;
 import com.polycoffee.Util.ParamUtil;
 import jakarta.servlet.ServletException;

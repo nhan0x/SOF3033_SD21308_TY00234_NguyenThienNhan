@@ -1,6 +1,6 @@
 package com.polycoffee;
 
-import com.polycoffee.DAO.CategoryDAO;
+import com.polycoffee.DAO.impl.CategoryDAO;
 import com.polycoffee.Entity.Category;
 import java.util.List;
 

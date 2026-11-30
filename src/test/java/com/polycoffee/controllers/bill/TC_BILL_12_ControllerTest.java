@@ -3,8 +3,8 @@ package com.polycoffee.controllers.bill;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
-import com.polycoffee.DAO.BillDAO;
-import com.polycoffee.DAO.BillDetailDAO;
+import com.polycoffee.DAO.impl.BillDAO;
+import com.polycoffee.DAO.impl.BillDetailDAO;
 import com.polycoffee.Servlet.BillManageServlet;
 import com.polycoffee.Servlet.ControllerTestBase;
 import jakarta.servlet.http.HttpServletResponse;

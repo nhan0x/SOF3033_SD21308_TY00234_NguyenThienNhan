@@ -1,4 +1,4 @@
-package com.polycoffee.DAO;
+package com.polycoffee.DAO.impl;
 
 import com.polycoffee.Dto.BillLine;
 import com.polycoffee.Entity.BillDetail;

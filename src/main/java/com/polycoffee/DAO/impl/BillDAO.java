@@ -1,4 +1,4 @@
-package com.polycoffee.DAO;
+package com.polycoffee.DAO.impl;
 
 import com.polycoffee.Dto.BillSummary;
 import com.polycoffee.Dto.RevenuePoint;

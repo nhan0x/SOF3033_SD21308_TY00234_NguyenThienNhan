@@ -7,7 +7,7 @@ import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
-import com.polycoffee.DAO.UserDAO;
+import com.polycoffee.DAO.impl.UserDAO;
 import com.polycoffee.Entity.User;
 import com.polycoffee.Servlet.AuthServlet;
 import com.polycoffee.Servlet.ControllerTestBase;

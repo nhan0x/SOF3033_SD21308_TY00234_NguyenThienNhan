@@ -1,6 +1,6 @@
 package com.polycoffee.Servlet;
 
-import com.polycoffee.DAO.CategoryDAO;
+import com.polycoffee.DAO.impl.CategoryDAO;
 import com.polycoffee.Entity.Category;
 import com.polycoffee.Util.ParamUtil;
 import jakarta.servlet.ServletException;

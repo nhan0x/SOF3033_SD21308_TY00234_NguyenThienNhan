@@ -4,8 +4,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
-import com.polycoffee.DAO.CategoryDAO;
-import com.polycoffee.DAO.DrinkDAO;
+import com.polycoffee.DAO.impl.CategoryDAO;
+import com.polycoffee.DAO.impl.DrinkDAO;
 import com.polycoffee.Entity.Category;
 import com.polycoffee.Entity.Drink;
 import com.polycoffee.Servlet.ControllerTestBase;

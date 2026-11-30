@@ -1,7 +1,7 @@
 package com.polycoffee.Servlet;
 
-import com.polycoffee.DAO.CategoryDAO;
-import com.polycoffee.DAO.DrinkDAO;
+import com.polycoffee.DAO.impl.CategoryDAO;
+import com.polycoffee.DAO.impl.DrinkDAO;
 import com.polycoffee.Entity.Category;
 import com.polycoffee.Entity.Drink;
 import com.polycoffee.Util.FileUtil;

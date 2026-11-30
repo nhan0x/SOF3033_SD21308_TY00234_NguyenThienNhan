@@ -4,7 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.when;
 
-import com.polycoffee.DAO.UserDAO;
+import com.polycoffee.DAO.impl.UserDAO;
 import com.polycoffee.Servlet.AuthServlet;
 import com.polycoffee.Servlet.ControllerTestBase;
 import org.junit.jupiter.api.DisplayName;

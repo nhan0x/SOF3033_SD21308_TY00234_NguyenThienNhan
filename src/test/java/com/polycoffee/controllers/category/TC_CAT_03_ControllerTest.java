@@ -3,7 +3,7 @@ package com.polycoffee.controllers.category;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.Mockito.verify;
 
-import com.polycoffee.DAO.CategoryDAO;
+import com.polycoffee.DAO.impl.CategoryDAO;
 import com.polycoffee.Entity.Category;
 import com.polycoffee.Servlet.CategoryServlet;
 import com.polycoffee.Servlet.ControllerTestBase;

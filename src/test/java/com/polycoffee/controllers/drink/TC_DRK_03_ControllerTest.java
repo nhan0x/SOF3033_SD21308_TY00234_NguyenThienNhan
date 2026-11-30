@@ -4,8 +4,8 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 
-import com.polycoffee.DAO.CategoryDAO;
-import com.polycoffee.DAO.DrinkDAO;
+import com.polycoffee.DAO.impl.CategoryDAO;
+import com.polycoffee.DAO.impl.DrinkDAO;
 import com.polycoffee.Entity.Drink;
 import com.polycoffee.Servlet.ControllerTestBase;
 import com.polycoffee.Servlet.DrinkServlet;

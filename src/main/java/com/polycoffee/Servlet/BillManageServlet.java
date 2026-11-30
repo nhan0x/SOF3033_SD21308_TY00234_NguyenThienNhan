@@ -1,7 +1,7 @@
 package com.polycoffee.Servlet;
 
-import com.polycoffee.DAO.BillDAO;
-import com.polycoffee.DAO.BillDetailDAO;
+import com.polycoffee.DAO.impl.BillDAO;
+import com.polycoffee.DAO.impl.BillDetailDAO;
 import com.polycoffee.Dto.BillSummary;
 import com.polycoffee.Util.Page;
 import com.polycoffee.Util.ParamUtil;
