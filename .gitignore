@@ -4,6 +4,7 @@
 .LSOverride
 Thumbs.db
 *.tmp
+~$*
 *.log
 .dist/
 
@@ -23,7 +24,6 @@ bin/
 
 # Private / Lecturer materials (Không đưa lên Git của SV)
 *.pdf
-*.docx
 *.pptx
 *.xlsx
 Note.md
