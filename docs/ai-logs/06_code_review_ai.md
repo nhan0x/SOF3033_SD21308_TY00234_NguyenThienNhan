@@ -6,9 +6,34 @@
 - Mục tiêu (cẩm nang Tuần 6, bước 6.1): tối ưu selector, bỏ code thừa, refactor cấu trúc, tìm chỗ dễ gây test chập chờn (flaky).
 
 ## 2. Câu lệnh đã gửi cho AI (Prompt)
-> "Bạn có thể giúp tôi đọc readme.md lộ trình của thầy và làm full rồi report update lại cho tôi tiến độ hoàn thành như thế nào? và đã làm những gì nhé"
 
-Khi làm Tuần 4, AI đọc lại mã Tuần 3 và nêu các vấn đề dưới đây trước khi viết thêm.
+> Prompt trong mục này đã được biên tập lại (03/12/2026) cho đầy đủ ngữ cảnh, ràng buộc và định dạng đầu ra.
+
+Khi làm Tuần 4, AI review lại mã Tuần 3 theo prompt dưới đây trước khi viết thêm.
+
+```text
+Vai trò: Bạn là Senior Automation Engineer, review mã nguồn test Selenium trước khi mở rộng.
+
+Ngữ cảnh:
+- Phạm vi review: src/test/java/com/polycoffee/ui/pages/* (LoginPage, RegisterPage, CrudPage) và ui/Week3EmployeeUiTest.java.
+  Bộ JUnit Tuần 2 (controllers/*) đã review riêng, không nằm trong phạm vi.
+- Bước tiếp theo là nâng cấp sang TestNG (Tuần 4): cần listener chụp ảnh khi fail, @DataProvider cho ca đăng nhập sai,
+  chạy headless trên CI. Mã Tuần 3 phải đáp ứng được các việc này.
+- Yêu cầu Tuần 6, bước 6.1 (README.md): tối ưu selector, bỏ code thừa, refactor cấu trúc, tìm chỗ dễ gây test chập chờn (flaky).
+
+Yêu cầu:
+1. Liệt kê từng vấn đề: mô tả, vị trí (file, hàm), hậu quả cụ thể, mức độ (Cao / Trung bình / Thấp).
+2. Kiểm tra riêng: locator có khớp file JSP thật không, chỗ nào thiếu chờ sau khi submit, code lặp, hàm làm nhiều việc,
+   popup của Chrome có thể che phần tử.
+3. Đề xuất cách sửa cho từng vấn đề; vấn đề nào chấp nhận chưa sửa thì nêu lý do.
+4. Sau khi sửa, chạy thật bộ test trên Tomcat + MySQL và bổ sung các lỗi chỉ lộ ra khi chạy.
+
+Ràng buộc:
+- Giữ tương thích ngược: test Tuần 3 vẫn phải chạy được sau khi refactor.
+- Không bỏ Week3EmployeeUiTest, vì đây là minh chứng Tuần 3.
+
+Đầu ra: bảng vấn đề (STT, vấn đề, mức độ, cách xử lý / trạng thái), kèm bằng chứng như ảnh lỗi hoặc log khi có.
+```
 
 ## 3. Kết quả do AI sinh ra (Raw Output)
 

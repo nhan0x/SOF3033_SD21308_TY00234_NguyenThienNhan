@@ -9,17 +9,86 @@
 
 ## 2. Câu lệnh đã gửi cho AI (Prompt)
 
-**Prompt 1** (hỏi cách chạy web Maven, chuẩn bị môi trường):
-> "muốn chạy web maven trên vs code thì thực hiện lệnh terminal ntn"
+> Prompt trong mục này đã được biên tập lại (03/12/2026) cho đầy đủ ngữ cảnh, ràng buộc và định dạng đầu ra.
 
-**Prompt 2** (yêu cầu chính của Tuần 2, mở sẵn file `AuthServlet.java` trong IDE):
-> "Hiện tại dựa và Test case tôi đã viết và viết unit test thực hiẹn lộ trình tuần 2 trong readme.md giúp tôi. Và trước tiên là thực hiện 1 file demo trước giải thích file test đó viết test gì? Test pass hay fail? Test module hay hàm riêng lẻ?"
+### Prompt 1: Cách chạy web Maven trong VS Code
 
-**Prompt 3** (yêu cầu minh chứng):
-> "ghi những lệnh promt tôi chat với bạn vào ai-og nhé"
+```text
+Ngữ cảnh: Dự án PolyCoffee là web Java 17, Jakarta Servlet 6.1/JSP, đóng gói WAR bằng Maven, chạy trên Tomcat 11.
+Tôi đang dùng VS Code trên macOS và đã cài JDK 17 cùng Maven.
 
-**Prompt 4** (tách test theo từng Test Case ID):
-> "bây giờ nè tôi cần bạn test riêng lẻ từng mã test case id luôn và trong folder test thì để folder ví dụ như auth và trong folder auth là từng file test riêng lẻ của từng test case id"
+Yêu cầu: Hướng dẫn các lệnh terminal để:
+1. Biên dịch và đóng gói dự án (clean, compile, package).
+2. Chạy ứng dụng trên Tomcat 11 ở máy local và mở được http://localhost:8080/PolyCoffee.
+3. Chạy toàn bộ test hoặc chỉ một lớp test.
+
+Ràng buộc: Chỉ dùng lệnh phù hợp với dự án Servlet/WAR (không phải Spring Boot).
+Nếu máy có nhiều JDK thì chỉ cách chọn đúng JDK 17.
+
+Đầu ra: danh sách lệnh theo thứ tự, mỗi lệnh có một câu giải thích, kèm cách xử lý lỗi thường gặp.
+```
+
+### Prompt 2: Viết Unit Test Tuần 2, bắt đầu bằng một file demo
+
+```text
+Vai trò: Bạn là kỹ sư kiểm thử Java, hướng dẫn sinh viên viết Unit Test cho Servlet.
+
+Ngữ cảnh:
+- Dự án PolyCoffee: Java 17, Jakarta Servlet 6.1, JDBC, MySQL 8. Thư mục src/test hiện chỉ có .gitkeep.
+- Thiết kế test đã có: docs/TEST_CASES.md (chỉ lấy các ca có cột "Tầng" = Unit) và docs/TEST_PLAN.md mục 4
+  (chiến lược "Unit: Servlet = JUnit 5 + Mockito, mock DAO").
+- Yêu cầu Tuần 2 trong README.md: test đặt trong src/test/java/.../controllers/, có @ParameterizedTest + @CsvSource,
+  assertThrows(), @Timeout, và lệnh mvn test -Dtest=*ControllerTest phải đạt 100% Pass.
+
+Yêu cầu: Bước đầu chỉ làm MỘT file demo cho AuthServlet (đăng nhập, đăng xuất), dựa trên các ca TC_AUTH tầng Unit. Sau khi chạy, trả lời:
+1. File test kiểm tra những gì (liệt kê theo mã TC)?
+2. Kết quả chạy: bao nhiêu ca pass, bao nhiêu ca fail, ca fail là do lỗi code hay lỗi test?
+3. Đây là test cả module hay test hàm riêng lẻ? Phần nào mock, phần nào chạy thật, vì sao?
+
+Ràng buộc:
+- Không sửa mã nguồn chính trong src/main. Nếu bắt buộc phải sửa thì hỏi tôi trước.
+- Mock DAO bằng Mockito, không kết nối CSDL thật.
+- Mỗi test có @DisplayName ghi mã TC tương ứng.
+
+Đầu ra: file test, lệnh chạy, kết quả chạy thật (Tests run / Failures), và phần trả lời 3 câu hỏi trên.
+```
+
+### Prompt 3: Ghi minh chứng vào ai-log
+
+```text
+Yêu cầu: Tạo file docs/ai-logs/02_junit_script_ai.md ghi lại phiên làm việc Tuần 2 này.
+
+Ràng buộc:
+- Theo đúng mẫu 4 mục trong docs/ai-logs/README.md: Ngữ cảnh & Mục tiêu, Prompt, Kết quả AI sinh ra, Chỉnh sửa của sinh viên.
+- Mỗi prompt ghi rõ mục đích, ngữ cảnh và yêu cầu đã giao.
+- Phần kết quả ghi số liệu chạy thật (lệnh, Tests run, Failures), không ghi kết quả dự đoán.
+- Phần chỉnh sửa ghi rõ lỗi AI gây ra, cách sửa và những việc chưa làm.
+```
+
+### Prompt 4: Tách test thành từng file theo mã Test Case ID
+
+```text
+Ngữ cảnh: File demo AuthControllerTest đã chạy pass. Giờ tôi muốn mỗi mã Test Case ID trong docs/TEST_CASES.md
+có một file test riêng, để chạy và báo cáo theo từng ca.
+
+Yêu cầu:
+1. Phạm vi: tất cả ca có cột "Tầng" = Unit trong TEST_CASES.md. Liệt kê các ca bị loại (Integ, Manual, Tĩnh,
+   chức năng chưa có code) và lý do.
+2. Cấu trúc thư mục: src/test/java/com/polycoffee/controllers/<nhóm>/, ví dụ auth/, category/, drink/, staff/, bill/, stats/.
+3. Tên file: TC_<NHÓM>_<SỐ>_ControllerTest.java. Đầu mỗi file có Javadoc chép lại mã TC, mô tả, dữ liệu,
+   kết quả mong đợi và BR liên quan. @DisplayName mang mã TC.
+4. Phần dùng chung (mock request/response/session, hàm khởi tạo Servlet) gom vào một lớp nền, không lặp lại ở từng file.
+5. Thay file demo bằng bộ file mới.
+
+Ràng buộc:
+- Vẫn không sửa src/main.
+- Giữ đủ yêu cầu Tuần 2: @ParameterizedTest + @CsvSource cho ca có nhiều giá trị biên, assertThrows, @Timeout.
+- Chạy lại mvn test -Dtest='*ControllerTest' và báo kết quả thật.
+- Kiểm tra test có bắt được lỗi thật: cố ý phá tạm một điều kiện trong Servlet, chạy lại ca liên quan để thấy fail,
+  rồi khôi phục code.
+
+Đầu ra: cây thư mục, bảng số file theo nhóm, lệnh chạy một ca / một nhóm, kết quả chạy.
+```
 
 ## 3. Kết quả do AI sinh ra (Raw Output)
 

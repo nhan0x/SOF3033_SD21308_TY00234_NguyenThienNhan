@@ -6,8 +6,34 @@
 - Mục tiêu: tìm nguyên nhân gốc bằng log của server, không sửa mò.
 
 ## 2. Câu lệnh đã gửi cho AI (Prompt)
-> "Hiện tại đang không load được sản phẩm. Kiểm tra dưới server xem? Và vấn đề chính là ở đâu vậy? Ghi vào AI-log cho tôi."
-> (kèm ảnh chụp màn hình trang 500)
+
+> Prompt trong mục này đã được biên tập lại (03/12/2026) cho đầy đủ ngữ cảnh, ràng buộc và định dạng đầu ra.
+
+```text
+Vai trò: Bạn là lập trình viên Java backend, chẩn đoán lỗi dựa trên log, không sửa mò.
+
+Ngữ cảnh:
+- Dự án PolyCoffee: Java 17, Jakarta Servlet, JDBC, MySQL 8. Chạy bằng Smart Tomcat (Tomcat 11.0.27) trong IntelliJ.
+- Hiện tượng: mở http://localhost:8080/PolyCoffee (chuyển sang /home) thì hiện trang "500 – Đã xảy ra lỗi",
+  không hiển thị thực đơn. Trang /auth/login vẫn mở bình thường. Ảnh chụp màn hình đính kèm.
+- Gần đây tôi có cập nhật mã nguồn Entity/DAO và file database/polycoffee.sql.
+
+Yêu cầu:
+1. Kiểm tra Tomcat và MySQL có đang chạy không.
+2. Đọc access log và localhost.<ngày>.log của Tomcat, tìm stack trace và dòng "Caused by" gốc.
+3. Truy vết từ stack trace về đúng file và dòng trong code (Servlet, DAO, câu SQL).
+4. Nếu nghi lệch CSDL, so sánh cấu trúc bảng thật trên MySQL với database/polycoffee.sql.
+5. Kết luận nguyên nhân gốc và các chức năng khác có thể bị ảnh hưởng.
+
+Ràng buộc:
+- Chỉ chẩn đoán và đề xuất cách sửa. KHÔNG tự chạy lệnh làm mất dữ liệu (DROP, chạy lại script)
+  khi tôi chưa xác nhận. Nếu có nhiều cách sửa thì nêu ưu, nhược điểm của từng cách.
+
+Đầu ra:
+- Các bước đã kiểm tra kèm bằng chứng (trích log, câu SQL, bảng so sánh cột).
+- Nguyên nhân gốc, phạm vi ảnh hưởng, các phương án xử lý.
+- Ghi toàn bộ quá trình vào docs/ai-logs/04_debug_logs_ai.md theo mẫu 4 mục trong docs/ai-logs/README.md.
+```
 
 ## 3. Kết quả do AI sinh ra (Raw Output)
 

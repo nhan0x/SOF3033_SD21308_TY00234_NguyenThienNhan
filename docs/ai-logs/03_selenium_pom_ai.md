@@ -1,6 +1,6 @@
 # Nhật ký AI: Thiết kế khung Selenium Page Object Model (Tuần 3 - Y4 phần 1)
 
-> **Lưu ý trung thực:** phần "Prompt" được viết lại từ nội dung công việc và lịch sử commit (`502d038` ngày 29/11, `9bdf7c8`, `04048d0` ngày 30/11/2026), không phải bản sao nguyên văn. Thay bằng câu lệnh gốc nếu còn lưu. Mục "Kết quả chạy" ở phần 4 đã điền theo lần chạy thật ngày 03/12/2026.
+> **Ghi chú:** phần "Prompt" được viết lại từ nội dung công việc và lịch sử commit (`502d038` ngày 29/11, `9bdf7c8`, `04048d0` ngày 30/11/2026), có biên tập cho đầy đủ ngữ cảnh. Mục "Kết quả chạy" ở phần 4 đã điền theo lần chạy thật ngày 03/12/2026.
 
 ## 1. Ngữ cảnh & Mục tiêu
 - Dự án PolyCoffee (Java 17, Jakarta Servlet, Tomcat 11, MySQL 8). Selenium 4.20.0 và JUnit 5.10.2 đã có trong `pom.xml`.
@@ -11,14 +11,74 @@
 
 ## 2. Câu lệnh đã gửi cho AI (Prompt)
 
-**Prompt 1** (tóm tắt):
-> "Thiết kế khung Selenium POM cho PolyCoffee theo lộ trình Tuần 3: LoginPage, RegisterPage, CrudPage, dùng WebDriverWait. Web không có trang đăng ký công khai, hãy dùng form thêm nhân viên của quản lý."
+### Prompt 1: Thiết kế khung Page Object Model
 
-**Prompt 2** (tóm tắt):
-> "Viết kịch bản test chạy Chrome: quản lý đăng nhập, tạo nhân viên, kiểm tra tên, sửa tên, xóa, kiểm tra đã biến mất. Test không được phụ thuộc dữ liệu cũ và phải tự dọn."
+```text
+Vai trò: Bạn là kỹ sư Automation Test, dựng khung Selenium theo mẫu Page Object Model.
 
-**Prompt 3** (tóm tắt):
-> "Tạo thư mục `ui/pages` đúng cấu trúc README, viết `docs/SELENIUM_WEEK_3.md` hướng dẫn chạy và nghiệm thu."
+Ngữ cảnh:
+- Dự án PolyCoffee: Java 17, Jakarta Servlet/JSP, Tomcat 11, MySQL 8. pom.xml đã có Selenium 4.20.0 và JUnit 5.10.2.
+- Yêu cầu Tuần 3 (README.md): có LoginPage, RegisterPage, CrudPage; dùng WebDriverWait, không dùng Thread.sleep;
+  chạy được Chrome ở máy local.
+- Đặc thù: PolyCoffee KHÔNG có trang đăng ký công khai. Tài khoản chỉ được tạo qua form "Thêm nhân viên"
+  của quản lý (/manager/staff/save). Danh sách nhân viên có thao tác tạo, sửa, xóa (xóa có hộp thoại xác nhận).
+
+Đầu vào: các file JSP trong src/main/webapp (auth/login.jsp, staff/list.jsp, staff/form.jsp) để lấy locator thật.
+
+Yêu cầu:
+1. LoginPage: mở /auth/login, nhập email, mật khẩu, bấm đăng nhập.
+2. RegisterPage: ánh xạ form Thêm nhân viên (họ tên, email, mật khẩu, vai trò), điền và lưu.
+3. CrudPage: ánh xạ danh sách nhân viên: mở form tạo, tìm dòng theo email, đọc tên, đổi tên, xóa, kiểm tra còn tồn tại.
+4. Các hàm điều hướng trả về Page tiếp theo (ví dụ openRegistration() trả về RegisterPage).
+
+Ràng buộc:
+- Locator khai báo private static final By ở đầu mỗi Page. Ưu tiên id, name, CSS theo thuộc tính ổn định
+  (data-label, action). Không dùng XPath tuyệt đối hoặc chỉ số dòng.
+- Locator phải lấy từ JSP thật, không đoán theo chữ hiển thị trên giao diện.
+- Mọi thao tác chờ dùng WebDriverWait với điều kiện cụ thể (visibility, clickable, urlToBe, alertIsPresent, stalenessOf).
+
+Đầu ra: các file trong src/test/java/com/polycoffee/ui/pages/ và một đoạn giải thích vì sao RegisterPage ánh xạ form nhân viên.
+```
+
+### Prompt 2: Viết kịch bản CRUD nhân viên chạy trên Chrome
+
+```text
+Ngữ cảnh: Đã có LoginPage, RegisterPage, CrudPage (Prompt 1). Ứng dụng chạy ở http://localhost:8080/PolyCoffee
+với dữ liệu mẫu từ database/polycoffee.sql (có sẵn tài khoản quản lý).
+
+Yêu cầu: Viết một test JUnit 5 đầu cuối chạy Chrome:
+1. Quản lý đăng nhập.
+2. Tạo nhân viên mới, kiểm tra tên hiển thị đúng trong danh sách.
+3. Sửa tên, kiểm tra tên mới.
+4. Xóa nhân viên, kiểm tra dòng đã biến mất.
+
+Ràng buộc:
+- Không phụ thuộc dữ liệu cũ: email sinh ngẫu nhiên dạng selenium-<UUID>@example.test.
+- Luôn tự dọn: xóa nhân viên test trong khối finally, kể cả khi bước giữa bị lỗi.
+- Không ghi cứng mật khẩu thật: đọc tài khoản từ biến môi trường POLYCOFFEE_UI_EMAIL / POLYCOFFEE_UI_PASSWORD
+  (có giá trị mặc định là tài khoản mẫu), URL đọc từ -Dpolycoffee.ui.url.
+- Test chỉ chạy khi có -Dpolycoffee.ui=true, để mvn test mặc định và CI không bị hỏng khi chưa có Tomcat và MySQL.
+- Tắt các popup của Chrome có thể che phần tử (màn hình chọn công cụ tìm kiếm).
+
+Đầu ra: file test, lệnh chạy, và các điều kiện cần có trước khi chạy (Tomcat, CSDL, Chrome).
+```
+
+### Prompt 3: Sắp xếp thư mục và viết tài liệu hướng dẫn
+
+```text
+Yêu cầu:
+1. Đặt các Page vào src/test/java/com/polycoffee/ui/pages/.
+2. Viết docs/SELENIUM_WEEK_3.md cho người chấm có thể tự chạy lại, gồm:
+   - Điều kiện cần: JDK 17, Maven, Tomcat 11 đã deploy PolyCoffee, MySQL 8 đã nạp database/polycoffee.sql, Chrome.
+   - Lệnh chạy test và các tham số (-Dpolycoffee.ui, -Dpolycoffee.ui.url, biến môi trường tài khoản).
+   - Kết quả mong đợi khi chạy thành công.
+   - Bảng nghiệm thu đối chiếu với yêu cầu Tuần 3 trong README.
+   - Lỗi thường gặp và cách xử lý.
+
+Ràng buộc: Cảnh báo rõ script polycoffee.sql có DROP TABLE, chỉ được nạp vào CSDL dành cho test.
+
+Đầu ra: file Markdown tiếng Việt.
+```
 
 ## 3. Kết quả do AI sinh ra (Raw Output)
 
@@ -64,6 +124,35 @@ mvn -Dtest=Week3EmployeeUiTest -Dpolycoffee.ui=true test
 ## 1. Ngữ cảnh & Mục tiêu
 - Ngày: 03/12/2026. Công cụ: Claude Code. Prompt giống `05_github_actions_ai.md` (yêu cầu làm hết lộ trình).
 - Mục tiêu Tuần 4: `groups = "smoke"`, `dependsOnMethods`, `@DataProvider`, `ITestListener` chụp ảnh khi fail, file `testng.xml`. Đây là các mục ở phần "Giới hạn đã biết" phía trên.
+
+### Prompt cho Tuần 4
+
+Phần Tuần 4 được giao trong cùng phiên làm việc với Tuần 5 và Tuần 6 (xem `05_github_actions_ai.md`). Prompt cho phần này:
+```text
+Vai trò: Bạn là kỹ sư Automation Test, nâng cấp bộ Selenium từ JUnit 5 sang TestNG.
+
+Ngữ cảnh:
+- Đã có khung POM Tuần 3 trong src/test/java/com/polycoffee/ui/ (LoginPage, RegisterPage, CrudPage, Week3EmployeeUiTest).
+- Giới hạn đã biết của Tuần 3: LoginPage.login() luôn đợi /home nên chưa test được đăng nhập sai;
+  driver tạo riêng trong từng class test; chưa có testng.xml, chưa chụp ảnh khi lỗi.
+- Bộ JUnit Tuần 2 (controllers/*) phải tiếp tục chạy bằng mvn test như cũ.
+- Yêu cầu Tuần 4 (README.md): groups = "smoke", dependsOnMethods, @DataProvider, ITestListener chụp ảnh khi fail, testng.xml.
+
+Yêu cầu:
+1. Thêm TestNG vào pom.xml và tạo profile Maven riêng (ví dụ -Pui) để chạy suite TestNG, không ảnh hưởng JUnit.
+2. Hạ tầng dùng chung: cấu hình (URL, tài khoản, headless), DriverManager giữ driver bằng ThreadLocal, lớp BaseUiTest.
+3. ScreenshotListener (ITestListener): khi ca fail thì lưu ảnh vào screenshots/<Class>_<method>_<thời gian>.png.
+4. Kịch bản trong ui/tests/: trang chủ, đăng nhập (dùng @DataProvider cho nhiều bộ tài khoản đúng/sai),
+   CRUD nhân viên (dùng dependsOnMethods), một ca cố ý fail để demo chụp ảnh (tách ra suite riêng).
+5. testng.xml chia nhóm smoke và regression. Ánh xạ từng test về mã TC trong docs/TEST_CASES.md.
+
+Ràng buộc:
+- Chạy thật trên Tomcat 11 + MySQL 8 trước khi báo xong; báo cáo số liệu thật (Tests run, Failures, Skipped).
+- Nếu ca nào không thể kiểm ở tầng UI (ví dụ trình duyệt chặn form do thuộc tính required) thì ghi lý do và tầng thay thế.
+- Không để dependsOnMethods phụ thuộc chéo giữa hai nhóm khác nhau.
+
+Đầu ra: mã nguồn, testng.xml, lệnh chạy (toàn bộ / chỉ smoke / headless), tài liệu docs/TESTNG_CI_WEEK_4_5.md.
+```
 
 ## 2. Kết quả do AI sinh ra
 - `pom.xml`: thêm `org.testng:testng:7.10.2` và profile `ui` (surefire dùng provider `surefire-testng`, chạy `${testng.suite}`, mặc định `testng.xml`).

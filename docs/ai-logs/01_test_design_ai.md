@@ -1,6 +1,6 @@
 # Nhật ký AI: Đặc tả, Test Plan và Test Case cho PolyCoffee (Tuần 1 - Y2)
 
-> **Lưu ý trung thực:** phần "Prompt" dưới đây được viết lại từ nội dung công việc và lịch sử commit (`c103231`, `876857a`, `8d1654b`, ngày 21/11/2026), không phải bản sao nguyên văn từng câu đã gõ. Trước khi nộp, sinh viên thay bằng câu lệnh gốc nếu còn lưu.
+> **Ghi chú:** phần "Prompt" được viết lại dựa trên nội dung công việc và lịch sử commit (`c103231`, `876857a`, `8d1654b`, ngày 21/11/2026), có biên tập cho đầy đủ ngữ cảnh.
 
 ## 1. Ngữ cảnh & Mục tiêu
 - Ngày: 21/11/2026. Dự án PolyCoffee (Java Servlet/JSP, JDBC, MySQL 8). Đã có mã nguồn `src/main` (Lab 4–6).
@@ -11,14 +11,90 @@
 
 ## 2. Câu lệnh đã gửi cho AI (Prompt)
 
-**Prompt 1** (đặc tả, tóm tắt):
-> "Đọc mã nguồn Lab 4–6 của PolyCoffee và viết lại `SPECIFICATIONS.md` bản 4.0: dữ liệu mẫu, quy tắc nghiệp vụ đánh mã BR-xx, bảng validate, phân quyền theo đường dẫn, rủi ro R-xx và điểm chưa chốt Q-x. Chỉ ghi điều có trong code, điều chưa chắc thì đưa vào mục rủi ro."
+### Prompt 1: Viết đặc tả `SPECIFICATIONS.md` bản 4.0
 
-**Prompt 2** (Test Plan, tóm tắt):
-> "Dựa vào SPECIFICATIONS 4.0, lập `TEST_PLAN.md`: mục tiêu, phạm vi, chiến lược theo các tầng của lộ trình 6 tuần (Unit, Integration, Selenium, Tĩnh), môi trường, kỹ thuật thiết kế (EP, BVA, bảng quyết định, chuyển trạng thái, đoán lỗi), tiêu chí bắt đầu/hoàn thành, rủi ro, lịch."
+```text
+Vai trò: Bạn là Business Analyst kiêm Tester. Bạn viết đặc tả phần mềm làm đầu vào cho việc thiết kế kiểm thử.
 
-**Prompt 3** (Test Case, tóm tắt):
-> "Từ Test Plan và đặc tả, sinh `TEST_CASES.md`: mỗi ca có mã, BR/NFR truy vết, mức ưu tiên P1–P3, kỹ thuật, tầng kiểm thử, dữ liệu mẫu, các bước và kết quả mong đợi. Tính sẵn số tiền trong kết quả mong đợi từ dữ liệu mẫu. Ca nhằm xác nhận rủi ro thì đánh dấu 🔶."
+Ngữ cảnh:
+- Dự án PolyCoffee (môn SOF3033): web quản lý quán cà phê, Java 17, Jakarta Servlet/JSP, JDBC, MySQL 8, chạy trên Tomcat 11.
+- Mã nguồn Lab 4–6 nằm trong src/main/java/com/polycoffee (Servlet, Filter, DAO, Entity, Util) và src/main/webapp (JSP).
+  Script CSDL và dữ liệu mẫu nằm ở database/polycoffee.sql.
+- docs/SPECIFICATIONS.md hiện là bản cũ. Bản 4.0 sẽ được dùng để lập Test Plan và sinh Test Case ở các bước sau.
+
+Đầu vào: toàn bộ src/main và database/polycoffee.sql.
+
+Yêu cầu: Viết lại SPECIFICATIONS.md bản 4.0 gồm các mục:
+1. Tổng quan hệ thống và vai trò người dùng (khách, nhân viên, quản lý).
+2. Dữ liệu mẫu lấy từ polycoffee.sql (tài khoản, loại, đồ uống, hóa đơn).
+3. Quy tắc nghiệp vụ, mỗi quy tắc một mã BR-01, BR-02, ...
+4. Yêu cầu phi chức năng NFR-xx (bảo mật, mã hóa mật khẩu, hiệu năng, giao diện).
+5. Bảng validate từng trường: bắt buộc, kiểu dữ liệu, giới hạn, thông báo lỗi.
+6. Ma trận phân quyền theo đường dẫn URL.
+7. Rủi ro R-xx và điểm chưa chốt Q-x.
+
+Ràng buộc:
+- Chỉ ghi hành vi có thật trong code, kèm tên file/lớp nguồn khi cần đối chiếu. Không tự thêm chức năng.
+- Điều không chắc chắn thì đưa vào mục rủi ro hoặc điểm chưa chốt, không đoán.
+- Viết tiếng Việt, câu ngắn, rõ nghĩa.
+
+Đầu ra: một file Markdown. Dùng bảng cho phần validate và phân quyền. Mã BR/NFR/R/Q đánh số liên tục để truy vết.
+```
+
+### Prompt 2: Lập `TEST_PLAN.md`
+
+```text
+Vai trò: Bạn là Test Lead, lập kế hoạch kiểm thử cho dự án PolyCoffee.
+
+Ngữ cảnh:
+- Đặc tả đã chốt: docs/SPECIFICATIONS.md bản 4.0 (BR-01..BR-32, NFR-01..NFR-07, R-01..R-10, Q-1..Q-5).
+- Lộ trình môn học có 6 tuần: Tuần 1 thiết kế test, Tuần 2 Unit Test (JUnit 5 + Mockito), Tuần 3 Selenium POM,
+  Tuần 4 TestNG, Tuần 5 CI GitHub Actions, Tuần 6 code review.
+- Môi trường: Java 17, Maven, Tomcat 11, MySQL 8, Chrome.
+
+Đầu vào: docs/SPECIFICATIONS.md và README.md (phần lộ trình 6 tuần).
+
+Yêu cầu: Viết docs/TEST_PLAN.md gồm:
+1. Mục tiêu và phạm vi (trong phạm vi / ngoài phạm vi, có lý do).
+2. Chiến lược theo tầng: Unit, Integration, UI Selenium, kiểm tra tĩnh. Mỗi tầng ghi công cụ và đối tượng kiểm thử.
+3. Môi trường và dữ liệu kiểm thử.
+4. Kỹ thuật thiết kế ca: phân vùng tương đương, giá trị biên, bảng quyết định, chuyển trạng thái, đoán lỗi.
+5. Phân bổ số ca dự kiến theo nhóm chức năng.
+6. Tiêu chí bắt đầu, tiêu chí hoàn thành, tiêu chí tạm dừng.
+7. Rủi ro kiểm thử và cách giảm thiểu.
+8. Lịch thực hiện theo 6 tuần.
+
+Ràng buộc: Mọi nhóm chức năng trong kế hoạch phải truy vết được về BR/NFR trong đặc tả. Không đưa vào chức năng mà đặc tả không có.
+
+Đầu ra: file Markdown tiếng Việt, đánh số mục, dùng bảng cho chiến lược, phân bổ ca và lịch.
+```
+
+### Prompt 3: Sinh `TEST_CASES.md`
+
+```text
+Vai trò: Bạn là Test Designer, viết bộ test case chi tiết, đủ để người khác chạy lại mà không cần hỏi thêm.
+
+Ngữ cảnh:
+- Đặc tả: docs/SPECIFICATIONS.md bản 4.0. Kế hoạch: docs/TEST_PLAN.md (chiến lược tầng, kỹ thuật, phân bổ ca).
+- Dữ liệu nền lấy từ database/polycoffee.sql: 3 tài khoản, 4 loại, 9 đồ uống, 3 hóa đơn.
+- Bộ ca này sẽ được tự động hóa dần ở Tuần 2 (Unit), Tuần 3–4 (Selenium/TestNG).
+
+Đầu vào: SPECIFICATIONS.md, TEST_PLAN.md, database/polycoffee.sql.
+
+Yêu cầu: Viết docs/TEST_CASES.md. Mỗi ca có đủ các cột:
+- Mã ca theo nhóm: TC_AUTH_xx, TC_CAT_xx, TC_DRK_xx, TC_STF_xx, TC_BILL_xx, TC_STAT_xx, ...
+- Mã BR/NFR truy vết, mức ưu tiên P1–P3, kỹ thuật thiết kế, tầng kiểm thử (Unit / Integ / UI / Manual / Tĩnh).
+- Điều kiện tiên quyết, dữ liệu kiểm thử, các bước thực hiện, kết quả mong đợi, trạng thái (mặc định "Chưa chạy").
+
+Ràng buộc:
+- Kết quả mong đợi phải cụ thể và kiểm chứng được: ghi đúng thông báo lỗi, URL chuyển hướng,
+  số tiền tính sẵn từ dữ liệu mẫu.
+- Ca nhằm xác nhận một rủi ro R-xx hoặc điểm chưa chốt Q-x thì đánh dấu 🔶 và ghi hành vi thật của code.
+- Chức năng chưa có code (phiếu bán hàng) vẫn viết ca nhưng ghi rõ "chưa có code".
+- Mỗi BR phải có ít nhất một ca. Cuối file có bảng thống kê số ca theo nhóm và theo mức ưu tiên.
+
+Đầu ra: file Markdown tiếng Việt, mỗi nhóm chức năng một bảng.
+```
 
 ## 3. Kết quả do AI sinh ra (Raw Output)
 

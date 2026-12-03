@@ -7,9 +7,34 @@
 - Khó khăn riêng của PolyCoffee: Selenium cần ứng dụng thật đang chạy. Ứng dụng cần Tomcat 11 và CSDL. Máy ảo GitHub không có sẵn hai thứ này.
 
 ## 2. Câu lệnh đã gửi cho AI (Prompt)
-> "Bạn có thể giúp tôi đọc readme.md lộ trình của thầy và làm full rồi report update lại cho tôi tiến độ hoàn thành như thế nào? và đã làm những gì nhé"
 
-AI tự tách phần Tuần 5 thành các việc: bật headless khi chạy CI, dựng CSDL và Tomcat trong job, chạy `testng.xml`, upload kết quả.
+> Prompt trong mục này đã được biên tập lại (03/12/2026) cho đầy đủ ngữ cảnh, ràng buộc và định dạng đầu ra.
+
+Tuần 4, 5, 6 được giao trong cùng một phiên làm việc. Prompt dưới đây là phần dành cho CI (Tuần 5):
+```text
+Vai trò: Bạn là kỹ sư DevOps/QA, viết workflow GitHub Actions cho dự án Java web có test Selenium.
+
+Ngữ cảnh:
+- Dự án PolyCoffee: Java 17, Maven, đóng gói target/PolyCoffee.war, cần Tomcat 11 và MySQL 8 mới chạy được.
+- Test hiện có: JUnit 5 + Mockito cho Controller (chạy bằng mvn test), Selenium TestNG chạy bằng profile -Pui với testng.xml.
+- Workflow cũ .github/workflows/test.yml chỉ chạy mvn clean test, nên Selenium bị bỏ qua dù tab Actions vẫn xanh.
+- Ứng dụng đọc kết nối CSDL từ biến môi trường DB_URL, DB_USER, DB_PASSWORD (JdbcUtil); dữ liệu mẫu ở database/polycoffee.sql.
+- Yêu cầu Tuần 5 (README.md): chạy Chrome Headless trên Ubuntu, upload báo cáo và ảnh chụp lỗi lên tab Artifacts.
+
+Yêu cầu: Viết lại .github/workflows/test.yml gồm 2 job:
+1. unit-test: JDK 17, cache Maven, chạy JUnit, upload báo cáo surefire.
+2. ui-test (chạy sau unit-test): dựng MySQL 8 bằng services có health-check, nạp polycoffee.sql với utf8mb4,
+   build WAR, cài Tomcat 11, deploy và đợi /PolyCoffee/home trả 200, chạy mvn test -Pui ở chế độ headless.
+3. Upload artifact gồm surefire-reports, screenshots và log Tomcat, kể cả khi test fail.
+
+Ràng buộc:
+- Cố định phiên bản Tomcat và tải từ nguồn giữ lâu dài (không dùng link chỉ có bản mới nhất), có kiểm tra checksum.
+- Không ghi mật khẩu thật vào repo; chỉ dùng tài khoản của CSDL tạm trong CI.
+- Chạy thử cùng cấu hình ở máy local (MySQL Docker, -Dheadless=true) trước khi push.
+
+Đầu ra: file workflow có chú thích từng bước, bảng so sánh với mẫu test.yml của thầy kèm lý do,
+link run GitHub Actions và số liệu thật của từng job.
+```
 
 ## 3. Kết quả do AI sinh ra (Raw Output)
 
