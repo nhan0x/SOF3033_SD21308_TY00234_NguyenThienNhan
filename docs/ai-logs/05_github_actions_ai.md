@@ -37,5 +37,9 @@ Những điểm khác với mẫu `test.yml` trong cẩm nang của Thầy, kèm
 | JUnit và Selenium chung `mvn test` | Profile Maven `ui` ép surefire dùng provider TestNG | Có cả JUnit 5 và TestNG thì surefire tự chọn JUnit Platform, các class TestNG bị bỏ qua. Profile tách hai thế giới rõ ràng |
 
 - Chuỗi kết nối thêm `useSSL=false&allowPublicKeyRetrieval=true`. MySQL 8 dùng `caching_sha2_password`, nên khi không dùng SSL thì driver phải được phép lấy public key, nếu không sẽ báo lỗi `Public Key Retrieval is not allowed`.
-- **Kết quả chạy trên GitHub:** *[sinh viên điền sau khi push: link run, 2 job xanh, ảnh tab Actions, tên file artifact đã tải]*.
+- **Kết quả chạy trên GitHub (03/12/2026, commit `67d91f3`):** run [#47036234445](https://github.com/nhan0x/SOF3033_SD21308_TY00234_NguyenThienNhan/actions/runs/47036234445), conclusion **success**.
+  - Job `JUnit 5 - Unit test Controller`: `Tests run: 69, Failures: 0, Errors: 0, Skipped: 1`.
+  - Job `Selenium TestNG - Chrome headless`: `PolyCoffee /home -> HTTP 200`, sau đó `Tests run: 18, Failures: 0, Errors: 0, Skipped: 0`.
+  - Artifacts: `junit-reports` (~119 KB) và `test-execution-results` (~218 KB, gồm surefire-reports, screenshots, log Tomcat).
+  - Workflow chạy xanh ngay lần đầu vì đã chạy thử cùng cấu hình ở máy local (MySQL 8 trong Docker, Tomcat 11.0.29, `-Dheadless=true`), và sửa 3 lỗi ở local trước khi push (xem `06_code_review_ai.md`, mục 10–12).
 - **Câu hỏi bảo vệ cần chuẩn bị:** vì sao CI phải chạy headless (máy ảo không có màn hình); `needs:` dùng để làm gì; vì sao upload artifact phải có `if: always()`.
