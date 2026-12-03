@@ -17,6 +17,8 @@
         <junit.jupiter.version>5.10.2</junit.jupiter.version>
         <selenium.version>4.20.0</selenium.version>
         <mockito.version>5.17.0</mockito.version>
+        <testng.version>7.10.2</testng.version>
+        <surefire.version>3.2.5</surefire.version>
     </properties>
 
     <dependencies>
@@ -96,6 +98,13 @@
             <version>${selenium.version}</version>
             <scope>test</scope>
         </dependency>
+        <!-- Tuần 4: TestNG cho bộ Selenium UI (groups, dependsOnMethods, DataProvider, Listener) -->
+        <dependency>
+            <groupId>org.testng</groupId>
+            <artifactId>testng</artifactId>
+            <version>${testng.version}</version>
+            <scope>test</scope>
+        </dependency>
     </dependencies>
 
     <build>
@@ -127,7 +136,7 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
-                <version>3.2.5</version>
+                <version>${surefire.version}</version>
                 <configuration>
                     <!-- Mockito (Byte Buddy) chưa hỗ trợ chính thức JDK mới nhất; cờ này cho phép chạy test trên cả JDK 17 (CI) lẫn JDK mới hơn -->
                     <argLine>-Dnet.bytebuddy.experimental=true</argLine>
@@ -135,4 +144,42 @@
             </plugin>
         </plugins>
     </build>
+
+    <profiles>
+        <!--
+            Tuần 4-5: bộ Selenium UI chạy bằng TestNG theo file testng.xml.
+            Mặc định "mvn test" chỉ chạy JUnit 5 (Unit test Controller, không cần server).
+            Chạy UI:       mvn test -Pui                       (cần PolyCoffee đang chạy)
+            Đổi suite:     mvn test -Pui -Dtestng.suite=testng-demo-fail.xml
+            Chạy headless: mvn test -Pui -Dheadless=true        (CI tự bật vì có biến môi trường CI)
+        -->
+        <profile>
+            <id>ui</id>
+            <properties>
+                <testng.suite>testng.xml</testng.suite>
+            </properties>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-surefire-plugin</artifactId>
+                        <version>${surefire.version}</version>
+                        <configuration>
+                            <suiteXmlFiles>
+                                <suiteXmlFile>${testng.suite}</suiteXmlFile>
+                            </suiteXmlFiles>
+                        </configuration>
+                        <dependencies>
+                            <!-- Ép surefire dùng provider TestNG thay cho JUnit Platform -->
+                            <dependency>
+                                <groupId>org.apache.maven.surefire</groupId>
+                                <artifactId>surefire-testng</artifactId>
+                                <version>${surefire.version}</version>
+                            </dependency>
+                        </dependencies>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+    </profiles>
 </project>

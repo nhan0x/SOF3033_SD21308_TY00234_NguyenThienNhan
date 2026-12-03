@@ -12,11 +12,13 @@ public class CrudPage {
     private static final By NEW_EMPLOYEE = By.cssSelector("a[href$='/manager/staff/new']");
     private static final By ROWS = By.cssSelector("table.responsive tbody tr");
     private static final By EMAIL_CELL = By.cssSelector("td[data-label='Email']");
-    private static final By NAME_CELL = By.cssSelector("td[data-label='Họ tên']");
+    private static final By NAME_CELL = By.cssSelector("td[data-label='Họ và tên']");
     private static final By EDIT = By.cssSelector("a[href*='/manager/staff/edit?']");
     private static final By FULL_NAME = By.id("fullname");
     private static final By SAVE = By.cssSelector("form[action$='/manager/staff/save'] button[type='submit']");
     private static final By DELETE = By.cssSelector("form[action$='/manager/staff/delete'] button[type='submit']");
+    private static final By FLASH_OK = By.cssSelector(".msg.ok[role='status']");
+    private static final By FLASH_ERROR = By.cssSelector(".msg.err[role='alert']");
 
     private final WebDriver driver;
     private final WebDriverWait wait;
@@ -26,6 +28,12 @@ public class CrudPage {
         this.driver = driver;
         this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));
         this.listUrl = baseUrl + "/manager/staff";
+    }
+
+    public CrudPage open() {
+        driver.get(listUrl);
+        waitForList();
+        return this;
     }
 
     public RegisterPage openRegistration() {
@@ -55,11 +63,29 @@ public class CrudPage {
         waitForList();
         WebElement row = findEmployee(email);
         if (row != null) {
-            wait.until(ExpectedConditions.elementToBeClickable(row.findElement(DELETE))).click();
-            wait.until(ExpectedConditions.alertIsPresent()).accept();
-            wait.until(ExpectedConditions.stalenessOf(row));
-            waitForList();
+            confirmDelete(row);
         }
+    }
+
+    /** Bấm Xóa trên dòng của email và đồng ý hộp thoại xác nhận. Kết quả đọc bằng flash message. */
+    public void deleteEmployee(String email) {
+        waitForList();
+        confirmDelete(wait.until(browser -> findEmployee(email)));
+    }
+
+    public String successMessage() {
+        return wait.until(ExpectedConditions.visibilityOfElementLocated(FLASH_OK)).getText().trim();
+    }
+
+    public String errorMessage() {
+        return wait.until(ExpectedConditions.visibilityOfElementLocated(FLASH_ERROR)).getText().trim();
+    }
+
+    private void confirmDelete(WebElement row) {
+        wait.until(ExpectedConditions.elementToBeClickable(row.findElement(DELETE))).click();
+        wait.until(ExpectedConditions.alertIsPresent()).accept();
+        wait.until(ExpectedConditions.stalenessOf(row));
+        waitForList();
     }
 
     public boolean hasEmployee(String email) {

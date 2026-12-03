@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!--
+    Bộ Selenium UI của PolyCoffee (Tuần 4). Cần PolyCoffee đang chạy và CSDL nạp từ database/polycoffee.sql.
+    Chạy toàn bộ:     mvn test -Pui
+    Chỉ nhóm smoke:   mvn test -Pui -Dgroups=smoke
+    Đổi URL:          mvn test -Pui -Dpolycoffee.ui.url=http://localhost:8080/PolyCoffee
+-->
+<suite name="PolyCoffee UI Suite" verbose="1" parallel="none">
+    <listeners>
+        <listener class-name="com.polycoffee.ui.listeners.ScreenshotListener"/>
+    </listeners>
+
+    <!-- Một khối <test> duy nhất: -Dgroups=smoke ghi đè bộ lọc này, nên không có ca nào bị chạy hai lần -->
+    <test name="PolyCoffee UI - smoke + regression" preserve-order="true">
+        <groups>
+            <run>
+                <include name="smoke"/>
+                <include name="regression"/>
+            </run>
+        </groups>
+        <classes>
+            <class name="com.polycoffee.ui.tests.HomeTest"/>
+            <class name="com.polycoffee.ui.tests.LoginTest"/>
+            <class name="com.polycoffee.ui.tests.EmployeeCrudTest"/>
+        </classes>
+    </test>
+</suite>

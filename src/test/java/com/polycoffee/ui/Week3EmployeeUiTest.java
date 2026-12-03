@@ -3,6 +3,7 @@ package com.polycoffee.ui;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 
+import com.polycoffee.ui.base.DriverManager;
 import com.polycoffee.ui.pages.CrudPage;
 import com.polycoffee.ui.pages.LoginPage;
 import java.util.UUID;
@@ -11,8 +12,6 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.condition.EnabledIfSystemProperty;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.chrome.ChromeDriver;
-import org.openqa.selenium.chrome.ChromeOptions;
 
 @EnabledIfSystemProperty(named = "polycoffee.ui", matches = "true")
 class Week3EmployeeUiTest {
@@ -20,16 +19,13 @@ class Week3EmployeeUiTest {
 
     @BeforeEach
     void openChrome() {
-        ChromeOptions options = new ChromeOptions();
-        options.addArguments("--disable-search-engine-choice-screen");
-        driver = new ChromeDriver(options);
+        // Dùng chung cấu hình Chrome với bộ TestNG (tắt popup mật khẩu, hỗ trợ headless)
+        driver = DriverManager.start();
     }
 
     @AfterEach
     void closeChrome() {
-        if (driver != null) {
-            driver.quit();
-        }
+        DriverManager.quit();
     }
 
     @Test

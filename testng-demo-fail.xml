@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!--
+    Suite minh họa chụp ảnh khi test FAIL (dùng khi demo bảo vệ). Ca trong suite này CỐ Ý thất bại,
+    nên Maven báo BUILD FAILURE là đúng. Ảnh lỗi được lưu vào thư mục screenshots/.
+    Chạy: mvn test -Pui -Dtestng.suite=testng-demo-fail.xml
+-->
+<suite name="PolyCoffee Screenshot Demo" verbose="1">
+    <listeners>
+        <listener class-name="com.polycoffee.ui.listeners.ScreenshotListener"/>
+    </listeners>
+    <test name="Demo chụp ảnh khi fail">
+        <classes>
+            <class name="com.polycoffee.ui.tests.ScreenshotDemoTest"/>
+        </classes>
+    </test>
+</suite>

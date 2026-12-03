@@ -6,6 +6,7 @@
 * **Ngày thiết kế:** 21/11/2026 · **Trạng thái ban đầu:** *Chưa chạy*.
 * **Cập nhật 25/11/2026:** 36 ca tầng **Unit** đã có mã kiểm thử tự động trong `src/test/java/com/polycoffee/controllers/<nhóm>/TC_xxx_ControllerTest.java` và đều **Pass** (`mvn test`: 68 lần chạy, 0 lỗi). 55 ca còn lại (Integ, Manual, Tĩnh, Phiếu bán hàng) vẫn *Chưa chạy*.
 * **Cập nhật 30/11/2026:** đồng bộ môi trường theo mã nguồn hiện tại (Tomcat 11, SQL Server). `mvn test` hiện 69 lần chạy, 0 lỗi, 1 bị bỏ qua là `Week3EmployeeUiTest` (Selenium, chỉ chạy khi thêm `-Dpolycoffee.ui=true`). Selenium POM Tuần 3 chưa gắn mã TC nào vì chỉ kiểm tra luồng tạo, sửa, xóa nhân viên (liên quan nhóm TC_STF).
+* **Cập nhật 03/12/2026 (Tuần 4):** bộ Selenium + TestNG (`testng.xml`, `src/test/java/com/polycoffee/ui/tests/`) chạy trên Tomcat 11.0.29 + MySQL 8 nạp từ `database/polycoffee.sql`: **18 lần chạy, 18 Pass** (smoke 6, regression 12), cả chế độ có giao diện lẫn headless. Ca UI kiểm lại các ca Unit TC_AUTH_01/02/05/06/09/11/12/15, TC_STF_02/07, và tự động hóa thêm 6 ca trước đây *Chưa chạy*: TC_HOME_01, TC_HOME_02, TC_STF_01, TC_STF_04, TC_STF_08, TC_STF_09 (trạng thái ghi `Pass (Selenium)`). TC_STF_01 kiểm qua giao diện nên chưa kiểm cột `password` là SHA-256.
 
 ## CÁCH ĐỌC BẢNG
 
@@ -74,8 +75,8 @@
 
 | Test Case ID | Chức năng | Mô tả ca kiểm thử | Loại | Các bước thực hiện | Dữ liệu kiểm thử | Kết quả mong đợi | BR / NFR | P · Kỹ thuật · Tầng | Trạng thái |
 | :---: | :---: | :--- | :---: | :--- | :--- | :--- | :---: | :---: | :---: |
-| **TC_HOME_01** | Trang chủ | Khách chỉ thấy đồ uống đang bán | Positive | 1. Không đăng nhập<br>2. Mở `/home`<br>3. Đếm đồ uống hiển thị | Dữ liệu mẫu | 8 đồ uống. "Nước ép dưa hấu" không hiển thị | BR-08 | P1 · EP · Manual | Chưa chạy |
-| **TC_HOME_02** | Trang chủ | Đồ uống được nhóm theo loại | Positive | 1. Mở `/home`<br>2. Kiểm tra các nhóm | Dữ liệu mẫu | 4 nhóm: Cà phê (3), Trà (2), Sinh tố (2), Nước ép (1) | BR-08 | P2 · EP · Manual | Chưa chạy |
+| **TC_HOME_01** | Trang chủ | Khách chỉ thấy đồ uống đang bán | Positive | 1. Không đăng nhập<br>2. Mở `/home`<br>3. Đếm đồ uống hiển thị | Dữ liệu mẫu | 8 đồ uống. "Nước ép dưa hấu" không hiển thị | BR-08 | P1 · EP · Manual | Pass (Selenium) |
+| **TC_HOME_02** | Trang chủ | Đồ uống được nhóm theo loại | Positive | 1. Mở `/home`<br>2. Kiểm tra các nhóm | Dữ liệu mẫu | 4 nhóm: Cà phê (3), Trà (2), Sinh tố (2), Nước ép (1) | BR-08 | P2 · EP · Manual | Pass (Selenium) |
 
 ---
 
@@ -119,15 +120,15 @@
 
 | Test Case ID | Chức năng | Mô tả ca kiểm thử | Loại | Các bước thực hiện | Dữ liệu kiểm thử | Kết quả mong đợi | BR / NFR | P · Kỹ thuật · Tầng | Trạng thái |
 | :---: | :---: | :--- | :---: | :--- | :--- | :--- | :---: | :---: | :---: |
-| **TC_STF_01** | Thêm nhân viên | Thêm nhân viên hợp lệ, mật khẩu được băm | Positive | 1. Mở `/manager/staff/new`<br>2. Nhập: "Phạm A", `a@poly.com`, mật khẩu `abc123`<br>3. Gửi | Dữ liệu trong cột bên | Thông báo "Đã lưu nhân viên". Cột `password` là SHA-256, không phải `abc123` | BR-15, BR-16 | P1 · EP · Integ | Chưa chạy |
+| **TC_STF_01** | Thêm nhân viên | Thêm nhân viên hợp lệ, mật khẩu được băm | Positive | 1. Mở `/manager/staff/new`<br>2. Nhập: "Phạm A", `a@poly.com`, mật khẩu `abc123`<br>3. Gửi | Dữ liệu trong cột bên | Thông báo "Đã lưu nhân viên". Cột `password` là SHA-256, không phải `abc123` | BR-15, BR-16 | P1 · EP · Integ | Pass (Selenium) |
 | **TC_STF_02** | Thêm nhân viên | Họ tên để trống | Negative | 1. Để trống họ tên<br>2. Gửi | Họ tên `""` | Thông báo "Họ tên không được để trống" | BR-15 | P1 · EP · Unit | Pass |
 | **TC_STF_03** | Thêm nhân viên | Email sai định dạng | Negative | 1. Lần lượt nhập `abc`, `a@b`, `a b@c.com`<br>2. Gửi mỗi lần | Ba email trên | Với mỗi email: "Email không hợp lệ". Không lưu | BR-15 | P1 · EP · Unit | Pass |
-| **TC_STF_04** | Thêm nhân viên | Email trùng với tài khoản đã có | Negative | 1. Thêm nhân viên với `manager@polycoffee.com` | Email đã có | Thông báo "Email đã được sử dụng" | BR-15 | P1 · EG · Integ | Chưa chạy |
+| **TC_STF_04** | Thêm nhân viên | Email trùng với tài khoản đã có | Negative | 1. Thêm nhân viên với `manager@polycoffee.com` | Email đã có | Thông báo "Email đã được sử dụng" | BR-15 | P1 · EG · Integ | Pass (Selenium) |
 | **TC_STF_05** | Sửa nhân viên | Sửa nhân viên giữ nguyên email của chính mình | Positive | 1. Mở sửa `staff1`<br>2. Đổi họ tên, giữ email<br>3. Lưu | `staff1` | Lưu thành công, không báo trùng email | BR-15 | P1 · EG · Integ | Chưa chạy |
 | **TC_STF_06** | Thêm nhân viên | Mật khẩu 5 ký tự bị từ chối, 6 ký tự được chấp nhận | Positive / Negative | 1. Thêm với mật khẩu `abcde`, gửi<br>2. Thêm với mật khẩu `abcdef`, gửi | 5 và 6 ký tự | Lần 1: "Mật khẩu tối thiểu 6 ký tự". Lần 2: lưu thành công | BR-16 | P1 · BVA · Unit | Pass |
 | **TC_STF_07** | Xóa nhân viên | Quản lý không tự xóa được tài khoản của mình | Negative | 1. Đăng nhập quản lý<br>2. Xóa chính mình | `manager` (id 1) | Thông báo "Không thể tự xóa tài khoản đang đăng nhập". Tài khoản còn | BR-17 | P1 · ST · Unit | Pass |
-| **TC_STF_08** | Xóa nhân viên | Không xóa nhân viên đã có hóa đơn | Negative | 1. Xóa `staff1` | `staff1` (id 2, có hóa đơn 1, 2) | Thông báo "Không thể xóa: nhân viên đã có dữ liệu (hãy khóa tài khoản)". Tài khoản còn | BR-18 | P1 · ST · Integ | Chưa chạy |
-| **TC_STF_09** | Xóa nhân viên | Xóa nhân viên chưa có hóa đơn | Positive | 1. Thêm nhân viên `Tạm`<br>2. Xóa `Tạm` | `Tạm` | Thông báo "Đã xóa nhân viên". Dòng biến mất | BR-18 | P1 · ST · Integ | Chưa chạy |
+| **TC_STF_08** | Xóa nhân viên | Không xóa nhân viên đã có hóa đơn | Negative | 1. Xóa `staff1` | `staff1` (id 2, có hóa đơn 1, 2) | Thông báo "Không thể xóa: nhân viên đã có dữ liệu (hãy khóa tài khoản)". Tài khoản còn | BR-18 | P1 · ST · Integ | Pass (Selenium) |
+| **TC_STF_09** | Xóa nhân viên | Xóa nhân viên chưa có hóa đơn | Positive | 1. Thêm nhân viên `Tạm`<br>2. Xóa `Tạm` | `Tạm` | Thông báo "Đã xóa nhân viên". Dòng biến mất | BR-18 | P1 · ST · Integ | Pass (Selenium) |
 | **TC_STF_10** | Cấp lại mật khẩu | Cấp lại mật khẩu thành công | Positive | 1. Ghi lại hash hiện tại của `staff2`<br>2. Bấm "Cấp lại mật khẩu"<br>3. Kiểm tra DB và hộp thư giả lập | `staff2` (id 3) | Thông báo "Đã gửi mật khẩu mới tới ...". Hash đã đổi. Mật khẩu mới dài 8 ký tự, chỉ gồm chữ và số. Mail đến hộp thư test | BR-19 | P1 · EP · Integ | Chưa chạy |
 | **TC_STF_11** 🔶 | Cấp lại mật khẩu | Gửi mail thất bại thì khôi phục mật khẩu cũ | Negative | 1. Ghi lại hash của `staff2`<br>2. Đặt `MAIL_USER` trống hoặc sai<br>3. Bấm "Cấp lại mật khẩu" | `staff2` | Thông báo "Gửi email thất bại, mật khẩu chưa bị thay đổi: ...". Hash trong DB bằng hash cũ | BR-19 | P1 · EG · Integ | Chưa chạy |
 | **TC_STF_12** | Cấu hình | Thiếu biến môi trường mail thì không lộ mật khẩu | Negative | 1. Chạy ứng dụng không đặt `MAIL_PASSWORD`<br>2. Cấp lại mật khẩu<br>3. Đọc log Tomcat | Không có | Lỗi được báo. Log không chứa giá trị mật khẩu mail | BR-20, NFR-04 | P2 · SEC · Manual | Chưa chạy |

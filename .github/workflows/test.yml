@@ -8,27 +8,105 @@ on:
   workflow_dispatch:
 
 jobs:
-  test:
+  # Y3: Unit test Controller bằng JUnit 5 + Mockito (không cần server, không cần CSDL)
+  unit-test:
+    name: JUnit 5 - Unit test Controller
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: maven
+
+      - name: Run JUnit tests
+        run: mvn -B clean test
+
+      - name: Upload JUnit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: junit-reports
+          path: target/surefire-reports/
+
+  # Y4 + Y5: Selenium POM + TestNG chạy Chrome headless trên PolyCoffee thật (Tomcat 11 + MySQL 8)
+  ui-test:
+    name: Selenium TestNG - Chrome headless
+    needs: unit-test
     runs-on: ubuntu-latest
 
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -proot"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=20
+
+    env:
+      TOMCAT_VERSION: 11.0.29
+      # JdbcUtil đọc 3 biến này; Tomcat khởi động trong job nên kế thừa chúng
+      DB_URL: jdbc:mysql://127.0.0.1:3306/polycoffee?useUnicode=true&characterEncoding=UTF-8&useSSL=false&allowPublicKeyRetrieval=true
+      DB_USER: root
+      DB_PASSWORD: root
+
     steps:
-    - name: Checkout Code
-      uses: actions/checkout@v4
+      - name: Checkout Code
+        uses: actions/checkout@v4
 
-    - name: Set up JDK 17
-      uses: actions/setup-java@v4
-      with:
-        java-version: '17'
-        distribution: 'temurin'
-        cache: maven
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: maven
 
-    - name: Run Tests
-      run: mvn clean test
+      - name: Load sample database
+        run: mysql -h 127.0.0.1 -uroot -proot --default-character-set=utf8mb4 < database/polycoffee.sql
 
-    - name: Upload Test Report
-      if: always()
-      uses: actions/upload-artifact@v4
-      with:
-        name: test-reports
-        path: target/surefire-reports/
+      - name: Build WAR
+        run: mvn -B -q package -DskipTests
 
+      - name: Install and start Tomcat 11
+        run: |
+          base=https://repo1.maven.org/maven2/org/apache/tomcat/tomcat/$TOMCAT_VERSION
+          curl -fsSL -o tomcat.tar.gz "$base/tomcat-$TOMCAT_VERSION.tar.gz"
+          curl -fsSL -o tomcat.tar.gz.sha512 "$base/tomcat-$TOMCAT_VERSION.tar.gz.sha512"
+          echo "$(cut -d' ' -f1 tomcat.tar.gz.sha512)  tomcat.tar.gz" | sha512sum -c -
+          mkdir tomcat && tar -xzf tomcat.tar.gz -C tomcat --strip-components=1
+          rm -rf tomcat/webapps/*
+          cp target/PolyCoffee.war tomcat/webapps/
+          tomcat/bin/startup.sh
+          for i in $(seq 1 60); do
+            curl -fs -o /dev/null http://localhost:8080/PolyCoffee/home && break
+            sleep 2
+          done
+          curl -fsS -o /dev/null -w "PolyCoffee /home -> HTTP %{http_code}\n" http://localhost:8080/PolyCoffee/home
+
+      # GitHub Actions đặt CI=true nên DriverManager tự bật --headless=new
+      - name: Run Selenium TestNG suite (testng.xml)
+        run: mvn -B test -Pui
+
+      - name: Stop Tomcat
+        if: always()
+        run: tomcat/bin/shutdown.sh || true
+
+      - name: Upload test report & screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-execution-results
+          path: |
+            target/surefire-reports/
+            screenshots/
+            tomcat/logs/
+          if-no-files-found: warn
