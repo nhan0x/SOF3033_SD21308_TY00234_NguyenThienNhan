@@ -1,10 +1,10 @@
 # Dùng làm mẫu cho cấu hình local. WAR đọc DB_URL, DB_USER, DB_PASSWORD từ tiến trình Tomcat.
-# Cấu hình kết nối SQL Server cho PolyCoffee.
+# Cấu hình kết nối MySQL 8 cho PolyCoffee.
 # Sao chép file này thành db.properties (file đó đã nằm trong .gitignore, KHÔNG commit).
 #
 # Thứ tự ưu tiên: biến môi trường DB_URL / DB_USER / DB_PASSWORD  >  db.properties  >  giá trị mặc định.
 # Khi chạy test, đặt DB_URL trỏ tới CSDL polycoffee_test để không đụng dữ liệu thật.
 
-db.url=jdbc:sqlserver://localhost:1433;databaseName=polycoffee;encrypt=true;trustServerCertificate=true
-db.user=sa
+db.url=jdbc:mysql://localhost:3306/polycoffee?useUnicode=true&characterEncoding=UTF-8&useSSL=false&allowPublicKeyRetrieval=true
+db.user=root
 db.password=

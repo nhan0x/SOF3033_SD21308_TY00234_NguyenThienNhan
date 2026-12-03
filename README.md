@@ -4,7 +4,7 @@
 > 📖 [Xem Cẩm nang hướng dẫn chi tiết từng tuần (Tuần 1 đến Tuần 6)](./docs/HUONG_DAN_CHI_TIET_6_TUAN.md)
 
 
-> ☕ **Dự án thực hiện: PolyCoffee - quản lý quán cà phê** (Java 17, Jakarta Servlet/JSP, SQL Server / MySQL 8, Tomcat 11).
+> ☕ **Dự án thực hiện: PolyCoffee - quản lý quán cà phê** (Java 17, Jakarta Servlet/JSP, MySQL 8, Tomcat 11).
 > Hướng dẫn chạy TestNG & CI (Tuần 4-5): [`docs/TESTNG_CI_WEEK_4_5.md`](docs/TESTNG_CI_WEEK_4_5.md)
 > Đặc tả nghiệp vụ: [`docs/SPECIFICATIONS.md`](docs/SPECIFICATIONS.md) · Kế hoạch kiểm thử: [`docs/TEST_PLAN.md`](docs/TEST_PLAN.md) · Test case: [`docs/TEST_CASES.md`](docs/TEST_CASES.md)
 

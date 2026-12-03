@@ -34,8 +34,10 @@ public final class JdbcUtil {
     }
 
     private static final String DEFAULT_URL =
-            "jdbc:sqlserver://localhost:1433;databaseName=polycoffee;encrypt=true";
-    private static final String DEFAULT_USER = "sa";
+            "jdbc:mysql://localhost:3306/polycoffee?useUnicode=true&characterEncoding=UTF-8"
+            + "&useSSL=false&allowPublicKeyRetrieval=true";
+    private static final String DEFAULT_USER = "root";
+    private static final String DRIVER = "com.mysql.cj.jdbc.Driver";
 
     private static final String URL;
     private static final String USER;
@@ -53,11 +55,10 @@ public final class JdbcUtil {
         URL = pick("DB_URL", file.getProperty("db.url"), DEFAULT_URL);
         USER = pick("DB_USER", file.getProperty("db.user"), DEFAULT_USER);
         PASSWORD = pick("DB_PASSWORD", file.getProperty("db.password"), "");
-        String driver = isSqlServer() ? "com.microsoft.sqlserver.jdbc.SQLServerDriver" : "com.mysql.cj.jdbc.Driver";
         try {
-            Class.forName(driver);
+            Class.forName(DRIVER);
         } catch (ClassNotFoundException e) {
-            throw new IllegalStateException("Không tìm thấy JDBC driver: " + driver, e);
+            throw new IllegalStateException("Không tìm thấy JDBC driver: " + DRIVER, e);
         }
     }
 
@@ -75,18 +76,12 @@ public final class JdbcUtil {
         return defaultValue;
     }
 
-    public static boolean isSqlServer() {
-        return URL.startsWith("jdbc:sqlserver:");
-    }
-
     /** Phân trang một câu SELECT đã có ORDER BY. */
     public static <T> List<T> queryPage(String sql, RowMapper<T> mapper, int offset, int size, Object... args) {
         Object[] pageArgs = Arrays.copyOf(args, args.length + 2);
-        boolean sqlServer = isSqlServer();
-        pageArgs[args.length] = sqlServer ? offset : size;
-        pageArgs[args.length + 1] = sqlServer ? size : offset;
-        String pagination = sqlServer ? " OFFSET ? ROWS FETCH NEXT ? ROWS ONLY" : " LIMIT ? OFFSET ?";
-        return query(sql + pagination, mapper, pageArgs);
+        pageArgs[args.length] = size;
+        pageArgs[args.length + 1] = offset;
+        return query(sql + " LIMIT ? OFFSET ?", mapper, pageArgs);
     }
 
     public static Connection getConnection() throws SQLException {

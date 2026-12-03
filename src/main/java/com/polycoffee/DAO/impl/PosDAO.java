@@ -34,9 +34,7 @@ public class PosDAO {
                     }
                 }
 
-                String lockSql = JdbcUtil.isSqlServer()
-                        ? "SELECT id FROM bills WITH (UPDLOCK, HOLDLOCK) WHERE id=? AND user_id=? AND status=0"
-                        : "SELECT id FROM bills WHERE id=? AND user_id=? AND status=0 FOR UPDATE";
+                String lockSql = "SELECT id FROM bills WHERE id=? AND user_id=? AND status=0 FOR UPDATE";
                 try (PreparedStatement ps = con.prepareStatement(lockSql)) {
                     ps.setLong(1, billId);
                     ps.setInt(2, userId);

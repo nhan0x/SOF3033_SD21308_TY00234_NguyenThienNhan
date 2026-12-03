@@ -120,9 +120,6 @@ public class BillDAO {
     public List<RevenuePoint> revenueByDay(LocalDate from, LocalDate to) {
         RowMapper<RevenuePoint> mapper =
                 rs -> new RevenuePoint(rs.getString("bill_day"), rs.getDouble("revenue"));
-        if (JdbcUtil.isSqlServer()) {
-            return JdbcUtil.query("EXEC dbo.PolyCoffeeRevenueByDay ?, ?", mapper, from, to.plusDays(1));
-        }
         return JdbcUtil.query(
                 """
                     SELECT CAST(b.checkout_at AS DATE) AS bill_day,
@@ -141,9 +138,6 @@ public class BillDAO {
     public List<TopDrink> topDrinks(LocalDate from, LocalDate to, int limit) {
         RowMapper<TopDrink> mapper =
                 rs -> new TopDrink(rs.getString("name"), rs.getLong("qty"), rs.getDouble("revenue"));
-        if (JdbcUtil.isSqlServer()) {
-            return JdbcUtil.query("EXEC dbo.PolyCoffeeTopDrinks ?, ?, ?", mapper, from, to.plusDays(1), limit);
-        }
         return JdbcUtil.queryPage(
                 """
                     SELECT d.name, SUM(bd.quantity) AS qty,

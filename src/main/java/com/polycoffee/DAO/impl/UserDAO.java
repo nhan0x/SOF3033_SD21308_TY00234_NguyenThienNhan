@@ -19,12 +19,11 @@ public class UserDAO {
 
     /** Tìm theo tên, email và trạng thái, rồi trả về trang kết quả. */
     public Page<User> search(String fullname, String email, Boolean enabled, int page, int size) {
-        String locate = JdbcUtil.isSqlServer() ? "CHARINDEX" : "LOCATE";
         String filter = """
                 FROM users
-                WHERE %s(?, LOWER(fullname)) > 0 AND %s(?, LOWER(email)) > 0
+                WHERE LOCATE(?, LOWER(fullname)) > 0 AND LOCATE(?, LOWER(email)) > 0
                 AND (? IS NULL OR enabled = ?)
-                """.formatted(locate, locate);
+                """;
         long total = JdbcUtil.count("SELECT COUNT(*) " + filter, fullname, email, enabled, enabled);
         int current = Page.clamp(page, total, size);
         List<User> items = JdbcUtil.queryPage("SELECT * " + filter + " ORDER BY id",

@@ -1,6 +1,6 @@
 # HƯỚNG DẪN CÀI ĐẶT VÀ TRIỂN KHAI POLYCOFFEE
 
-Ứng dụng web quản lý quán cà phê: Java 17, Servlet/JSP (Jakarta), SQL Server, Tomcat 10.1 trở lên (đã thử trên Tomcat 11).
+Ứng dụng web quản lý quán cà phê: Java 17, Servlet/JSP (Jakarta), MySQL 8, Tomcat 10.1 trở lên (đã thử trên Tomcat 11).
 
 ## 1. Yêu cầu
 
@@ -8,7 +8,7 @@
 | :--- | :--- | :--- |
 | JDK | 17 | **Build bằng JDK 17.** Maven chạy trên JDK mới hơn (ví dụ 27) sẽ lỗi vì Lombok chưa tương thích |
 | Maven | 3.6+ | |
-| SQL Server | 2012 trở lên | Dùng `OFFSET … FETCH` để phân trang |
+| MySQL | 8.0 trở lên | Bộ mã `utf8mb4`. Phân trang bằng `LIMIT … OFFSET` |
 | Tomcat | 10.1 hoặc 11 | Dùng `jakarta.servlet`. Tomcat 9 trở xuống **không** chạy được bản này |
 
 Nếu Maven mặc định dùng JDK khác 17, đặt trước khi build:
@@ -19,23 +19,22 @@ export JAVA_HOME=$(/usr/libexec/java_home -v 17)   # macOS
 
 ## 2. Tạo cơ sở dữ liệu
 
-Mở `database/polycoffee-sqlserver.sql` trong SSMS và chạy trên cơ sở dữ liệu mới.
-Nếu đã có cơ sở dữ liệu `polycoffee`, dùng một tên khác ở các câu lệnh
-`DB_ID`, `CREATE DATABASE`, `USE` và trong chuỗi kết nối.
+Chạy script (MySQL Workbench hoặc dòng lệnh):
 
-Để nâng cấp cơ sở dữ liệu có sẵn theo cấu trúc PolyCoffee trước đây, thêm hai
-cột dưới đây vào đúng cơ sở dữ liệu ứng dụng. Các cột cho phép giá trị rỗng
-để giữ lại dữ liệu cũ.
-
-```sql
-ALTER TABLE drinks ADD description NVARCHAR(500) NULL;
-ALTER TABLE users ADD phone NVARCHAR(30) NULL;
+```bash
+mysql -u root -p --default-character-set=utf8mb4 < database/polycoffee.sql
 ```
 
-Trên SQL Server, chạy thêm hai khối `CREATE PROCEDURE` ở cuối script để bật thống kê.
+Script **xóa và tạo lại** 5 bảng trong CSDL `polycoffee`. Nếu đã có dữ liệu cần giữ,
+sao lưu trước hoặc đổi tên CSDL ở các câu `CREATE DATABASE`, `USE` và trong chuỗi kết nối.
 
-Nếu đang dùng bản MySQL trước đây, hai câu lệnh nâng cấp tương tự với
-`VARCHAR` thay cho `NVARCHAR`.
+Để nâng cấp cơ sở dữ liệu có sẵn theo cấu trúc PolyCoffee trước đây, thêm hai
+cột dưới đây. Các cột cho phép giá trị rỗng để giữ lại dữ liệu cũ.
+
+```sql
+ALTER TABLE drinks ADD description VARCHAR(500) NULL;
+ALTER TABLE users ADD phone VARCHAR(30) NULL;
+```
 
 Dữ liệu mẫu gồm 3 tài khoản (mật khẩu `123456`), 4 loại, 9 đồ uống, 3 hóa đơn:
 
@@ -49,13 +48,13 @@ Dữ liệu mẫu gồm 3 tài khoản (mật khẩu `123456`), 4 loại, 9 đ�
 Đặt các biến môi trường trong tiến trình chạy Tomcat:
 
 ```bash
-export DB_URL='jdbc:sqlserver://localhost:1433;databaseName=polycoffee;encrypt=true;trustServerCertificate=true'
-export DB_USER='sa'
-# Đặt DB_PASSWORD bằng mật khẩu của tài khoản SQL Server.
+export DB_URL='jdbc:mysql://localhost:3306/polycoffee?useUnicode=true&characterEncoding=UTF-8&useSSL=false&allowPublicKeyRetrieval=true'
+export DB_USER='root'
+# Đặt DB_PASSWORD bằng mật khẩu của tài khoản MySQL.
 ```
 
-`trustServerCertificate=true` dành cho máy local. Khi triển khai, dùng chứng chỉ
-được tin cậy và bỏ tùy chọn này. Maven loại `db.properties` khỏi WAR.
+`useSSL=false&allowPublicKeyRetrieval=true` dành cho máy local. Khi triển khai, bật SSL
+và bỏ hai tùy chọn này. Maven loại `db.properties` khỏi WAR.
 
 ## 4. Build và chạy
 

@@ -84,7 +84,6 @@ public class DrinkDAO implements CrudDAO<Drink, Integer> {
 
     /** Thoát các ký tự đại diện của LIKE để "%" và "_" người dùng nhập được hiểu theo nghĩa đen. */
     private static String escapeLike(String s) {
-        String escaped = s.replace("!", "!!").replace("%", "!%").replace("_", "!_");
-        return JdbcUtil.isSqlServer() ? escaped.replace("[", "![") : escaped;
+        return s.replace("!", "!!").replace("%", "!%").replace("_", "!_");
     }
 }
