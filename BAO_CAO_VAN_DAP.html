@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Báo Cáo Vấn Đáp Kiểm Thử Nâng Cao – PolyCoffee (SD21308)</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #2563eb;
+      --primary-soft: #eff6ff;
+      --junit: #16a34a;
+      --junit-soft: #f0fdf4;
+      --testng: #7c3aed;
+      --testng-soft: #f5f3ff;
+      --selenium: #ea580c;
+      --selenium-soft: #fff7ed;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --radius: 12px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 24px 20px 64px;
+    }
+
+    .container { max-width: 1200px; margin: 0 auto; }
+
+    /* Header */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 28px 32px;
+      margin-bottom: 24px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.14);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .hero h1 { font-size: 1.6rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 6px; }
+    .hero .subtitle { color: #cbd5e1; font-size: 0.95rem; }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.14);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .hero-actions { display: flex; gap: 10px; }
+    .btn {
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-light { background: #fff; color: #0f172a; }
+    .btn-light:hover { background: #e2e8f0; }
+    .btn-outline {
+      background: transparent;
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+    .btn-outline:hover { background: rgba(255, 255, 255, 0.12); }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+    .kpi-label { font-size: 0.8rem; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; }
+    .kpi-value { font-size: 1.55rem; font-weight: 800; margin: 4px 0 2px; }
+    .kpi-sub { font-size: 0.82rem; color: var(--muted); }
+    .c-junit { color: var(--junit); }
+    .c-testng { color: var(--testng); }
+    .c-selenium { color: var(--selenium); }
+    .c-primary { color: var(--primary); }
+
+    /* Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .card-title { font-size: 1.15rem; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+    .card-hint { font-size: 0.84rem; color: var(--muted); }
+
+    /* 3x3 Matrix Table */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    .matrix th, .matrix td {
+      border: 1px solid var(--border);
+      padding: 14px 16px;
+      vertical-align: top;
+      text-align: left;
+    }
+    .matrix thead th {
+      font-size: 0.96rem;
+      font-weight: 700;
+      text-align: center;
+    }
+    .matrix thead th:first-child {
+      background: #0f172a;
+      color: #fff;
+      text-align: left;
+      width: 170px;
+    }
+    .th-junit { background: var(--junit-soft); color: var(--junit); }
+    .th-testng { background: var(--testng-soft); color: var(--testng); }
+    .th-selenium { background: var(--selenium-soft); color: var(--selenium); }
+    .row-label {
+      font-weight: 700;
+      background: var(--surface-2);
+      color: var(--text);
+    }
+    .matrix ul { margin: 6px 0 0 18px; }
+    .matrix li { margin-bottom: 4px; }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-right: 4px;
+    }
+    .b-pass { background: #dcfce7; color: #15803d; }
+    .b-info { background: #dbeafe; color: #1d4ed8; }
+    .b-warn { background: #fef3c7; color: #b45309; }
+    .b-fail { background: #fee2e2; color: #b91c1c; }
+    .b-purple { background: #ede9fe; color: #6d28d9; }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 10px;
+    }
+    .tab-btn {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { background: var(--surface-2); color: var(--text); }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    body.show-all .tab-panel { display: block; }
+
+    /* Data tables */
+    .data-table th, .data-table td {
+      border-bottom: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .data-table th {
+      background: var(--surface-2);
+      font-weight: 700;
+      font-size: 0.84rem;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+    .data-table tr:hover td { background: #f8fafc; }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.84em;
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+
+    /* Command box */
+    .cmd-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 11px 14px;
+      border-radius: 8px;
+      margin: 8px 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.84rem;
+      overflow-x: auto;
+    }
+    .cmd-box .copy-btn {
+      flex-shrink: 0;
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+    .cmd-box .copy-btn:hover { background: rgba(255,255,255,0.22); }
+
+    /* Two-column layout */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 18px;
+    }
+
+    /* Screenshots */
+    .shot-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 16px;
+      margin-top: 12px;
+    }
+    .shot-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--surface-2);
+    }
+    .shot-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      object-position: top;
+      display: block;
+      cursor: zoom-in;
+      border-bottom: 1px solid var(--border);
+    }
+    .shot-caption { padding: 10px 12px; font-size: 0.84rem; }
+
+    /* Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.88);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 95%;
+      max-height: 92vh;
+      border-radius: 10px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    }
+
+    /* QA Accordion */
+    details {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      background: var(--surface);
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--text);
+    }
+    details p { margin-top: 8px; color: var(--muted); font-size: 0.92rem; }
+
+    /* Print */
+    @media print {
+      body { background: #fff; padding: 0; }
+      .hero-actions, .tabs, .copy-btn { display: none !important; }
+      .tab-panel { display: block !important; }
+      .card { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- HEADER -->
+    <div class="hero">
+      <div>
+        <h1>Báo Cáo Vấn Đáp Kiểm Thử Nâng Cao – PolyCoffee</h1>
+        <div class="subtitle">Môn SOF3033 / SOF309: Kiểm thử nâng cao cùng AI · GVHD: ThS. Trần Quang Bình</div>
+        <div class="hero-meta">
+          <span class="pill">👤 Nguyễn Thiện Nhân</span>
+          <span class="pill">🎓 MSSV: TY00234</span>
+          <span class="pill">🏫 Lớp: SD21308</span>
+          <span class="pill">☕ Tech: Java 17 · Servlet/JSP · MySQL 8 · Maven</span>
+        </div>
+      </div>
+      <div class="hero-actions">
+        <button class="btn btn-outline" id="toggleAllBtn" onclick="toggleShowAll()">Hiện tất cả tab</button>
+        <button class="btn btn-light" onclick="window.print()">In / Xuất PDF</button>
+      </div>
+    </div>
+
+    <!-- KPI STRIP -->
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-label">Đặc tả Test Case</div>
+        <div class="kpi-value c-primary">91 TC</div>
+        <div class="kpi-sub">10 module trong <code>docs/TEST_CASES.md</code></div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">JUnit 5 (Unit Test)</div>
+        <div class="kpi-value c-junit">68 / 68 Pass</div>
+        <div class="kpi-sub">37 class Controller + 1 Base (0 Fail)</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">TestNG Suite (UI)</div>
+        <div class="kpi-value c-testng">18 lượt chạy</div>
+        <div class="kpi-sub">6 smoke + 12 regression · 3 DataProvider</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Selenium POM</div>
+        <div class="kpi-value c-selenium">6 Page Objects</div>
+        <div class="kpi-sub">100% <code>WebDriverWait</code>, 0 <code>Thread.sleep</code></div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">CI/CD & AI Logs (Y5–Y6)</div>
+        <div class="kpi-value c-primary">2 Jobs · 6 Logs</div>
+        <div class="kpi-sub">GitHub Actions + Đủ 6 file <code>ai-logs</code></div>
+      </div>
+    </div>
+
+    <!-- 3x3 MATRIX TABLE (THEO ĐÚNG MẪU THẦY GỬI) -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">📋 Bảng Tổng Hợp 3×3 (Theo yêu cầu báo cáo của Giảng viên)</div>
+        <div class="card-hint">Bấm vào các tab bên dưới để xem chi tiết danh sách class, code và lệnh demo</div>
+      </div>
+      <div class="table-wrap">
+        <table class="matrix">
+          <thead>
+            <tr>
+              <th>Báo Cáo / Trình Bày</th>
+              <th class="th-junit">JUnit 5 (Unit / Controller)</th>
+              <th class="th-testng">TestNG (Suite &amp; Data-Driven)</th>
+              <th class="th-selenium">Selenium 4 (UI – POM)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="row-label">Testcase</td>
+              <td>
+                <strong>37 Test Case Controller</strong> (trong tổng 91 TC ở <code>docs/TEST_CASES.md</code>) chia 7 nhóm:
+                <ul>
+                  <li><code>AUTH</code> (15), <code>DRK</code> (7), <code>CAT</code> (5), <code>STF</code> (4), <code>STAT</code> (3), <code>BILL</code> (2), <code>Extra DAO</code> (1).</li>
+                  <li>Dùng <code>@ParameterizedTest</code> kiểm thử biên &amp; <code>assertThrows</code> bắt ngoại lệ.</li>
+                </ul>
+              </td>
+              <td>
+                <strong>18 lượt chạy</strong> trong <code>testng.xml</code> (<strong>6 smoke</strong> + <strong>12 regression</strong>) + <strong>1 ca demo fail</strong>:
+                <ul>
+                  <li><code>HomeTest</code>: TC_HOME_01, 02</li>
+                  <li><code>LoginTest</code>: TC_AUTH_01/02/05/06 (DataProvider), 09, 11, 12, 15</li>
+                  <li><code>EmployeeCrudTest</code>: TC_STF_01 → sửa → 09 (<code>dependsOnMethods</code>), 02/04, 07/08</li>
+                  <li><code>ScreenshotDemoTest</code>: cố ý fail để minh họa chụp ảnh.</li>
+                </ul>
+              </td>
+              <td>
+                <strong>Kịch bản kiểm thử giao diện E2E</strong> trên trình duyệt Chrome (local &amp; headless CI):
+                <ul>
+                  <li>Hiển thị trang chủ công khai &amp; lọc theo loại đồ uống.</li>
+                  <li>Đăng nhập đa tài khoản, redirect sau login, phân quyền 403, đăng xuất.</li>
+                  <li>Luồng CRUD Nhân viên (Tạo → Đọc → Sửa → Xóa) + validate form &amp; chặn xóa tài khoản đang đăng nhập/có hóa đơn.</li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <td class="row-label">Các class đã code</td>
+              <td>
+                <strong>38 file Java</strong> (<code>src/test/java/com/polycoffee/</code>):
+                <ul>
+                  <li>Base: <code>Servlet/ControllerTestBase.java</code></li>
+                  <li><code>controllers/auth/</code> (15 class)</li>
+                  <li><code>controllers/drink/</code> (7 class)</li>
+                  <li><code>controllers/category/</code> (5 class)</li>
+                  <li><code>controllers/staff/</code> (4 class)</li>
+                  <li><code>controllers/stats/</code> (3 class)</li>
+                  <li><code>controllers/bill/</code> (2 class)</li>
+                  <li><code>controllers/extra/Auth_DaoFailure_ControllerTest.java</code></li>
+                </ul>
+              </td>
+              <td>
+                <strong>6 class Java + 2 file XML Suite</strong>:
+                <ul>
+                  <li>Suite: <code>testng.xml</code>, <code>testng-demo-fail.xml</code></li>
+                  <li>Base &amp; Listener: <code>BaseUiTest.java</code>, <code>ScreenshotListener.java</code> (<code>ITestListener</code>)</li>
+                  <li>Tests (<code>ui/tests/</code>): <code>HomeTest</code>, <code>LoginTest</code>, <code>EmployeeCrudTest</code>, <code>ScreenshotDemoTest</code></li>
+                </ul>
+              </td>
+              <td>
+                <strong>9 class POM &amp; Driver</strong> (<code>src/test/java/com/polycoffee/ui/</code>):
+                <ul>
+                  <li>Core (<code>base/</code>): <code>DriverManager</code> (<code>ThreadLocal</code>), <code>UiConfig</code>, <code>BaseUiTest</code></li>
+                  <li>Pages (<code>pages/</code>): <code>LoginPage</code>, <code>RegisterPage</code>, <code>CrudPage</code>, <code>HomePage</code>, <code>NavBar</code>, <code>ErrorPage</code></li>
+                  <li>Minh chứng Tuần 3: <code>Week3EmployeeUiTest.java</code> (JUnit + Selenium)</li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <td class="row-label">Kết Quả</td>
+              <td>
+                <span class="badge b-pass">68 / 68 PASS</span>
+                <span class="badge b-info">0 Fail · 0 Error</span>
+                <ul>
+                  <li>Chạy bằng <code>mvn test</code> (không cần Tomcat/DB nhờ Mockito).</li>
+                  <li>1 skipped mặc định là <code>Week3EmployeeUiTest</code> (chỉ chạy khi bật <code>-Dpolycoffee.ui=true</code>).</li>
+                  <li>Tích hợp job <code>unit-test</code> trên GitHub Actions.</li>
+                </ul>
+              </td>
+              <td>
+                <span class="badge b-pass">18 / 18 PASS (Suite chính)</span>
+                <span class="badge b-fail">1 Demo Fail (có ảnh)</span>
+                <ul>
+                  <li>Xuất HTML Report tại <code>target/surefire-reports/index.html</code> &amp; <code>emailable-report.html</code>.</li>
+                  <li>Tự động chụp ảnh lỗi vào thư mục <code>screenshots/</code> khi fail.</li>
+                  <li>Job <code>ui-test</code> chạy tự động trên Ubuntu + MySQL 8 + Tomcat 11 + Chrome headless.</li>
+                </ul>
+              </td>
+              <td>
+                <span class="badge b-pass">Chạy ổn định Local &amp; CI</span>
+                <ul>
+                  <li>Tự động mở/đóng Chrome, dọn dữ liệu test sau khi chạy (<code>@AfterClass cleanUp</code>).</li>
+                  <li>Có sẵn ảnh chụp bằng chứng trong <code>screenshots/</code>.</li>
+                  <li>Không dùng <code>Thread.sleep</code>, 100% <code>WebDriverWait</code>.</li>
+                </ul>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- NAVIGATION TABS -->
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('tab-junit', this)">1. Chi tiết JUnit 5</button>
+      <button class="tab-btn" onclick="switchTab('tab-testng', this)">2. Chi tiết TestNG &amp; CI</button>
+      <button class="tab-btn" onclick="switchTab('tab-selenium', this)">3. Chi tiết Selenium POM &amp; Ảnh</button>
+      <button class="tab-btn" onclick="switchTab('tab-demo', this)">4. Lệnh Demo &amp; Hỏi Đáp (Cheatsheet)</button>
+    </div>
+
+    <!-- TAB 1: JUNIT -->
+    <div id="tab-junit" class="tab-panel active">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title c-junit">🟢 Phần 1: JUnit 5 + Mockito (Unit Test tầng Controller)</div>
+          <span class="badge b-pass">Verified: 68 / 68 Pass · 0 Fail</span>
+        </div>
+        <p style="margin-bottom:14px; color: var(--muted);">
+          Kiểm thử độc lập các Servlet Controller bằng <strong>JUnit 5</strong> kết hợp <strong>Mockito</strong> giả lập <code>HttpServletRequest</code>, <code>HttpServletResponse</code>, <code>HttpSession</code> và tầng DAO thông qua lớp cha <code>ControllerTestBase</code>.
+        </p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Package / Module</th>
+                <th>Số Class</th>
+                <th>Số lượt chạy</th>
+                <th>Danh sách các class đã code</th>
+                <th>Kỹ thuật nổi bật</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>auth</strong><br><span style="color:var(--muted);font-size:0.82rem;">Đăng nhập, Phân quyền, Logout</span></td>
+                <td>15</td>
+                <td>24</td>
+                <td><code>TC_AUTH_01</code> .. <code>07</code>, <code>09</code> .. <code>16</code> <code>_ControllerTest</code></td>
+                <td><code>@ParameterizedTest</code> (TC_03, 04, 10, 16), kiểm tra session &amp; filter 403</td>
+              </tr>
+              <tr>
+                <td><strong>drink</strong><br><span style="color:var(--muted);font-size:0.82rem;">Quản lý Đồ uống</span></td>
+                <td>7</td>
+                <td>15</td>
+                <td><code>TC_DRK_01</code> .. <code>07_ControllerTest</code></td>
+                <td><code>@ParameterizedTest</code> kiểm tra biên giá/tên (TC_02, 03, 05, 06)</td>
+              </tr>
+              <tr>
+                <td><strong>category</strong><br><span style="color:var(--muted);font-size:0.82rem;">Loại đồ uống</span></td>
+                <td>5</td>
+                <td>7</td>
+                <td><code>TC_CAT_01</code> .. <code>04</code>, <code>09_ControllerTest</code></td>
+                <td>Kiểm thử biên 100/101 ký tự, 404 khi không tồn tại</td>
+              </tr>
+              <tr>
+                <td><strong>staff</strong><br><span style="color:var(--muted);font-size:0.82rem;">Quản lý Nhân viên</span></td>
+                <td>4</td>
+                <td>10</td>
+                <td><code>TC_STF_02</code>, <code>03</code>, <code>06</code>, <code>07_ControllerTest</code></td>
+                <td>Biên mật khẩu 5/6 ký tự + hash, chặn tự xóa tài khoản</td>
+              </tr>
+              <tr>
+                <td><strong>stats</strong><br><span style="color:var(--muted);font-size:0.82rem;">Thống kê doanh thu</span></td>
+                <td>3</td>
+                <td>7</td>
+                <td><code>TC_STAT_02</code>, <code>03</code>, <code>06_ControllerTest</code></td>
+                <td>Khoảng ngày đảo ngược, định dạng sai, mặc định 30 ngày</td>
+              </tr>
+              <tr>
+                <td><strong>bill</strong><br><span style="color:var(--muted);font-size:0.82rem;">Hóa đơn</span></td>
+                <td>2</td>
+                <td>2</td>
+                <td><code>TC_BILL_11</code>, <code>TC_BILL_12_ControllerTest</code></td>
+                <td>Chặn hủy hóa đơn qua GET, trả 404 khi bill không tồn tại</td>
+              </tr>
+              <tr>
+                <td><strong>extra</strong><br><span style="color:var(--muted);font-size:0.82rem;">Ngoại lệ DAO</span></td>
+                <td>1</td>
+                <td>1</td>
+                <td><code>Auth_DaoFailure_ControllerTest</code></td>
+                <td><code>assertThrows()</code> kiểm tra lan truyền exception từ DAO</td>
+              </tr>
+              <tr>
+                <td><strong>Servlet (Base)</strong></td>
+                <td>1</td>
+                <td>—</td>
+                <td><code>ControllerTestBase.java</code></td>
+                <td>Tái sử dụng setup mock Servlet Request/Response/Session</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: TESTNG -->
+    <div id="tab-testng" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title c-testng">🟣 Phần 2: TestNG Framework &amp; CI/CD GitHub Actions</div>
+          <span class="badge b-purple">18 lượt chạy (6 smoke + 12 regression)</span>
+        </div>
+        <div class="grid-2">
+          <div>
+            <h3 style="font-size:0.98rem; margin-bottom:10px;">Kỹ thuật TestNG đã áp dụng</h3>
+            <table class="data-table">
+              <thead>
+                <tr><th>Kỹ thuật</th><th>Vị trí triển khai</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>groups</code> (smoke / regression)</td>
+                  <td><code>HomeTest</code>, <code>LoginTest</code>, <code>EmployeeCrudTest</code> + điều phối trong <code>testng.xml</code></td>
+                </tr>
+                <tr>
+                  <td><code>dependsOnMethods</code></td>
+                  <td><code>EmployeeCrudTest</code>: <code>createEmployee</code> → <code>updateEmployeeName</code> → <code>deleteEmployee</code> (tạo lỗi thì bước sau tự <strong>SKIP</strong>)</td>
+                </tr>
+                <tr>
+                  <td><code>@DataProvider</code> (3 bộ)</td>
+                  <td>
+                    • <code>loginAccounts</code> (4 tài khoản)<br>
+                    • <code>invalidEmployees</code> (2 bộ dữ liệu sai)<br>
+                    • <code>protectedAccounts</code> (2 tài khoản được bảo vệ)
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>ITestListener</code></td>
+                  <td><code>ScreenshotListener.onTestFailure()</code> tự chụp ảnh lưu vào <code>screenshots/&lt;Class&gt;_&lt;method&gt;_&lt;time&gt;.png</code></td>
+                </tr>
+                <tr>
+                  <td>Maven Profile <code>-Pui</code></td>
+                  <td>Tách biệt JUnit (<code>mvn test</code>) và TestNG UI (<code>mvn test -Pui</code>) trong <code>pom.xml</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div>
+            <h3 style="font-size:0.98rem; margin-bottom:10px;">Các Suite &amp; Pipeline CI/CD</h3>
+            <table class="data-table">
+              <thead>
+                <tr><th>Thành phần</th><th>Vai trò &amp; Kết quả</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>testng.xml</code></td>
+                  <td>Suite chính: chạy cả <code>smoke</code> (6) + <code>regression</code> (12) = <strong>18 lượt chạy</strong>, gắn <code>ScreenshotListener</code></td>
+                </tr>
+                <tr>
+                  <td><code>testng-demo-fail.xml</code></td>
+                  <td>Suite demo bảo vệ: chạy <code>ScreenshotDemoTest</code> (1 ca cố ý FAIL để chứng minh tự chụp ảnh lỗi)</td>
+                </tr>
+                <tr>
+                  <td><code>.github/workflows/test.yml</code></td>
+                  <td>
+                    <strong>Job 1 (<code>unit-test</code>):</strong> JDK 17 → <code>mvn clean test</code> → upload <code>junit-reports</code>.<br>
+                    <strong>Job 2 (<code>ui-test</code>):</strong> MySQL 8 → nạp <code>polycoffee.sql</code> → build WAR → deploy Tomcat 11 → <code>mvn test -Pui</code> (headless) → upload Artifacts (<code>surefire-reports</code>, <code>screenshots</code>, <code>tomcat/logs</code>).
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: SELENIUM -->
+    <div id="tab-selenium" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title c-selenium">🟠 Phần 3: Selenium 4 – Kiến trúc Page Object Model (POM)</div>
+          <span class="badge b-warn">6 Page Object · 2 Core Base · 100% WebDriverWait</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>Tầng / Package</th><th>Class</th><th>Trách nhiệm chính</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>ui/base/</code></td>
+                <td><code>UiConfig.java</code></td>
+                <td>Đọc URL, tài khoản test từ <code>-D</code> / biến môi trường; tự bật Chrome headless khi chạy CI.</td>
+              </tr>
+              <tr>
+                <td><code>ui/base/</code></td>
+                <td><code>DriverManager.java</code></td>
+                <td>Khởi tạo ChromeDriver, quản lý an toàn theo luồng bằng <code>ThreadLocal&lt;WebDriver&gt;</code>.</td>
+              </tr>
+              <tr>
+                <td><code>ui/base/</code></td>
+                <td><code>BaseUiTest.java</code></td>
+                <td><code>@BeforeClass</code> mở Chrome, <code>@AfterClass</code> đóng Chrome, hỗ trợ <code>startAsGuest()</code>.</td>
+              </tr>
+              <tr>
+                <td><code>ui/pages/</code></td>
+                <td><code>LoginPage.java</code></td>
+                <td>Mở trang đăng nhập, nhập email/mật khẩu, submit và đọc thông báo lỗi.</td>
+              </tr>
+              <tr>
+                <td><code>ui/pages/</code></td>
+                <td><code>RegisterPage.java</code></td>
+                <td>Thao tác form Thêm nhân viên mới của quản lý, đọc thông báo validate.</td>
+              </tr>
+              <tr>
+                <td><code>ui/pages/</code></td>
+                <td><code>CrudPage.java</code></td>
+                <td>Tìm nhân viên theo email, sửa họ tên, xóa nhân viên &amp; xử lý hộp thoại xác nhận.</td>
+              </tr>
+              <tr>
+                <td><code>ui/pages/</code></td>
+                <td><code>HomePage.java</code></td>
+                <td>Đọc danh sách đồ uống đang bán và thống kê số lượng theo từng danh mục.</td>
+              </tr>
+              <tr>
+                <td><code>ui/pages/</code></td>
+                <td><code>NavBar.java</code></td>
+                <td>Kiểm tra menu quản lý, lấy tên người dùng đang đăng nhập, thao tác đăng xuất.</td>
+              </tr>
+              <tr>
+                <td><code>ui/pages/</code></td>
+                <td><code>ErrorPage.java</code></td>
+                <td>Đọc mã lỗi HTTP (403/404) và thông báo lỗi phân quyền trên giao diện.</td>
+              </tr>
+              <tr>
+                <td><code>ui/</code></td>
+                <td><code>Week3EmployeeUiTest.java</code></td>
+                <td>Kịch bản E2E Tuần 3 (JUnit + Selenium): Đăng nhập → Tạo → Sửa → Xóa nhân viên, tự dọn dữ liệu trong <code>finally</code>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 style="font-size:1rem; margin-top:22px; margin-bottom:8px;">📸 Ảnh chụp bằng chứng từ thư mục <code>screenshots/</code> (bấm ảnh để phóng to)</h3>
+        <div class="shot-grid">
+          <div class="shot-card">
+            <img src="screenshots/ScreenshotDemoTest_intentionallyFailingCheck_20261203_113048_804.png" alt="Demo Fail Screenshot" onclick="openLightbox(this.src)" />
+            <div class="shot-caption">
+              <strong>ScreenshotDemoTest_intentionallyFailingCheck</strong><br>
+              <span style="color:var(--muted);">Ảnh chụp tự động bởi <code>ScreenshotListener</code> khi chạy <code>testng-demo-fail.xml</code>.</span>
+            </div>
+          </div>
+          <div class="shot-card">
+            <img src="screenshots/EmployeeCrudTest_createEmployee_20261203_112902_789.png" alt="Employee CRUD Screenshot" onclick="openLightbox(this.src)" />
+            <div class="shot-caption">
+              <strong>EmployeeCrudTest_createEmployee</strong><br>
+              <span style="color:var(--muted);">Ảnh chụp thực tế khi debug lỗi trong quá trình chạy Selenium CRUD Nhân viên.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: DEMO & CHEATSHEET -->
+    <div id="tab-demo" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">🚀 Lệnh chạy Demo nhanh (Bấm Copy để dán vào Terminal)</div>
+          <span class="badge b-warn">Lưu ý: Dùng JDK 17 để tránh lỗi Lombok</span>
+        </div>
+
+        <p style="font-size:0.88rem; color:var(--muted); margin-bottom:6px;"><strong>1. Chạy toàn bộ JUnit 5 Unit Test (68/68 Pass, không cần Tomcat/MySQL):</strong></p>
+        <div class="cmd-box">
+          <code>JAVA_HOME=/Users/nguyenluke/Library/Java/JavaVirtualMachines/ms-17.0.21.0.2/Contents/Home mvn test</code>
+          <button class="copy-btn" onclick="copyCmd(this)">Copy</button>
+        </div>
+
+        <p style="font-size:0.88rem; color:var(--muted); margin:12px 0 6px;"><strong>2. Chạy TestNG + Selenium chỉ nhóm Smoke (nhanh nhất để demo trước thầy – 6 ca):</strong></p>
+        <div class="cmd-box">
+          <code>JAVA_HOME=/Users/nguyenluke/Library/Java/JavaVirtualMachines/ms-17.0.21.0.2/Contents/Home mvn test -Pui -Dgroups=smoke</code>
+          <button class="copy-btn" onclick="copyCmd(this)">Copy</button>
+        </div>
+
+        <p style="font-size:0.88rem; color:var(--muted); margin:12px 0 6px;"><strong>3. Chạy toàn bộ TestNG + Selenium Suite (18 ca – smoke + regression):</strong></p>
+        <div class="cmd-box">
+          <code>JAVA_HOME=/Users/nguyenluke/Library/Java/JavaVirtualMachines/ms-17.0.21.0.2/Contents/Home mvn test -Pui</code>
+          <button class="copy-btn" onclick="copyCmd(this)">Copy</button>
+        </div>
+
+        <p style="font-size:0.88rem; color:var(--muted); margin:12px 0 6px;"><strong>4. Demo tự động chụp ảnh màn hình khi test FAIL:</strong></p>
+        <div class="cmd-box">
+          <code>JAVA_HOME=/Users/nguyenluke/Library/Java/JavaVirtualMachines/ms-17.0.21.0.2/Contents/Home mvn test -Pui -Dtestng.suite=testng-demo-fail.xml</code>
+          <button class="copy-btn" onclick="copyCmd(this)">Copy</button>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title" style="margin-bottom:12px;">💬 5 câu thầy hay hỏi khi vấn đáp tại máy</div>
+          <details open>
+            <summary>1. JUnit và TestNG khác nhau thế nào trong bài em?</summary>
+            <p>Em dùng <strong>JUnit 5 + Mockito</strong> để test nhanh tầng Controller (68 ca, chạy độc lập không cần DB/Tomcat, dùng <code>@ParameterizedTest</code> và <code>assertThrows</code>). Còn <strong>TestNG</strong> em dùng để điều phối Selenium UI test nhờ hỗ trợ mạnh về <code>testng.xml</code>, <code>groups</code> (smoke/regression), <code>dependsOnMethods</code>, <code>@DataProvider</code> và <code>ITestListener</code> chụp ảnh khi fail.</p>
+          </details>
+          <details>
+            <summary>2. Tại sao Selenium em chia ra <code>pages/</code> và <code>tests/</code> (POM)?</summary>
+            <p>Để tách biệt <strong>locator &amp; thao tác giao diện</strong> (trong 6 Page Object) khỏi <strong>kịch bản kiểm thử &amp; assertion</strong> (trong <code>ui/tests/</code>). Khi giao diện HTML đổi ID/CSS, em chỉ cần sửa 1 chỗ ở Page Object mà không phải sửa hàng loạt test case.</p>
+          </details>
+          <details>
+            <summary>3. Khi test UI bị fail thì hệ thống xử lý thế nào?</summary>
+            <p>Em đăng ký <code>ScreenshotListener</code> (implements <code>ITestListener</code>) trong <code>testng.xml</code>. Khi bất kỳ ca nào fail, hàm <code>onTestFailure</code> sẽ lấy WebDriver từ <code>DriverManager</code> và tự chụp ảnh màn hình lưu vào thư mục <code>screenshots/</code> kèm tên class, tên method và timestamp.</p>
+          </details>
+          <details>
+            <summary>4. <code>dependsOnMethods</code> trong <code>EmployeeCrudTest</code> có tác dụng gì?</summary>
+            <p>Luồng CRUD gồm Tạo → Sửa → Xóa. Nếu bước <code>createEmployee</code> fail thì <code>updateEmployeeName</code> và <code>deleteEmployee</code> sẽ tự động chuyển sang <strong>SKIP</strong> thay vì báo lỗi dây chuyền, giúp đọc report chính xác nguyên nhân gốc.</p>
+          </details>
+          <details>
+            <summary>5. Tại sao trong code Selenium em không dùng <code>Thread.sleep</code>?</summary>
+            <p><code>Thread.sleep</code> chờ cứng gây chậm test và dễ flaky khi mạng/máy chậm. Em dùng <code>WebDriverWait</code> (Explicit Wait) đợi đúng điều kiện phần tử xuất hiện hoặc URL chuyển xong là chạy tiếp ngay.</p>
+          </details>
+        </div>
+
+        <div class="card">
+          <div class="card-title" style="margin-bottom:12px;">⭐ Minh chứng AI Logs (Y6 – Tiêu chí điểm A)</div>
+          <p style="font-size:0.88rem; color:var(--muted); margin-bottom:10px;">
+            Đầy đủ <strong>6/6 file</strong> trong thư mục <code>docs/ai-logs/</code> để mở cho thầy kiểm tra ngay khi cần:
+          </p>
+          <table class="data-table">
+            <tbody>
+              <tr><td><code>01_test_design_ai.md</code></td><td>Đặc tả, Test Plan &amp; 91 Test Cases (Y2)</td></tr>
+              <tr><td><code>02_junit_script_ai.md</code></td><td>Viết Unit Test Controller JUnit 5 + Mockito (Y3)</td></tr>
+              <tr><td><code>03_selenium_pom_ai.md</code></td><td>Thiết kế khung Selenium POM Tuần 3 (Y4-P1)</td></tr>
+              <tr><td><code>04_debug_logs_ai.md</code></td><td>Debug lỗi HTTP 500 trang chủ bằng AI</td></tr>
+              <tr><td><code>05_github_actions_ai.md</code></td><td>Cấu hình CI/CD GitHub Actions (Y5)</td></tr>
+              <tr><td><code>06_code_review_ai.md</code></td><td>Code review &amp; tối ưu mã nguồn test (Y6)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <img id="lightboxImg" src="" alt="Preview" />
+  </div>
+
+  <script>
+    function switchTab(tabId, btn) {
+      document.body.classList.remove('show-all');
+      document.getElementById('toggleAllBtn').textContent = 'Hiện tất cả tab';
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    function toggleShowAll() {
+      const isAll = document.body.classList.toggle('show-all');
+      document.getElementById('toggleAllBtn').textContent = isAll ? 'Thu gọn theo tab' : 'Hiện tất cả tab';
+    }
+
+    function copyCmd(btn) {
+      const code = btn.previousElementSibling.textContent;
+      navigator.clipboard.writeText(code).then(() => {
+        const old = btn.textContent;
+        btn.textContent = 'Đã copy ✓';
+        setTimeout(() => btn.textContent = old, 1500);
+      });
+    }
+
+    function openLightbox(src) {
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightbox').classList.add('open');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+  </script>
+</body>
+</html>

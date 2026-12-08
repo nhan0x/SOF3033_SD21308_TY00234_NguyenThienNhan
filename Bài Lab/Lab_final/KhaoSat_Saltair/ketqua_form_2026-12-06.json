@@ -1,0 +1,220 @@
+{
+  "nguon": "Tab 'Câu trả lời' (Tóm tắt) của Google Form 'Khảo sát nhu cầu mua quần áo basic trực tuyến - Saltair', đọc ngày 06/12/2026. Số liệu chép nguyên từ bảng Value/Count của Google Form, không chỉnh sửa.",
+  "so_phieu": 9,
+  "A1": {
+    "Dưới 18": 4,
+    "18 - 22": 3,
+    "23 - 30": 1,
+    "31 - 40": 1,
+    "Trên 40": 0
+  },
+  "A2": {
+    "Học sinh, sinh viên": 5,
+    "Nhân viên văn phòng": 2,
+    "Kinh doanh, lao động tự do": 2,
+    "Khác": 0
+  },
+  "A3": {
+    "Hầu như mỗi tuần": 3,
+    "1 - 2 lần mỗi tháng": 4,
+    "Vài lần mỗi năm": 1,
+    "Rất hiếm khi hoặc chưa bao giờ": 1
+  },
+  "A4": {
+    "Điện thoại": 6,
+    "Máy tính": 1,
+    "Cả hai như nhau": 2
+  },
+  "B1": {
+    "Chọn nhầm size, mặc không vừa": 8,
+    "Màu thực tế khác màu trong ảnh": 8,
+    "Đặt xong mới biết hết hàng đúng màu, đúng size": 8,
+    "Khó tìm đúng món theo màu, size, tầm giá": 9,
+    "Phí ship không rõ ràng cho đến bước cuối": 7,
+    "Phải đăng ký tài khoản rườm rà mới đặt được hàng": 8,
+    "Không biết đơn hàng đang ở trạng thái nào": 8,
+    "Khó hủy hoặc sửa đơn sau khi đã đặt": 6,
+    "Đánh giá sản phẩm không đáng tin cậy": 6
+  },
+  "B2": {
+    "Chọn nhầm size, mặc không vừa": 1,
+    "Màu thực tế khác màu trong ảnh": 2,
+    "Đặt xong mới biết hết hàng đúng màu, đúng size": 0,
+    "Khó tìm đúng món theo màu, size, tầm giá": 1,
+    "Phí ship không rõ ràng cho đến bước cuối": 1,
+    "Phải đăng ký tài khoản rườm rà mới đặt được hàng": 4,
+    "Không biết đơn hàng đang ở trạng thái nào": 0,
+    "Khó hủy hoặc sửa đơn sau khi đã đặt": 0,
+    "Đánh giá sản phẩm không đáng tin cậy": 0,
+    "Chưa bao giờ bỏ giỏ hàng": 0
+  },
+  "B3": {
+    "Thanh toán khi nhận hàng (COD)": 7,
+    "Chuyển khoản, quét mã QR": 9,
+    "Ví điện tử": 1,
+    "Thẻ ngân hàng": 0
+  },
+  "B4": {
+    "Ảnh sản phẩm": 9,
+    "Giá": 7,
+    "Đánh giá của người mua trước": 4,
+    "Chất liệu, mô tả": 1,
+    "Còn hàng đúng màu, size hay không": 0,
+    "Mã giảm giá, phí ship": 1
+  },
+  "B5": {
+    "Có, nếu như vậy nhanh hơn": 8,
+    "Chỉ khi cửa hàng yêu cầu": 0,
+    "Không, tôi luôn muốn có tài khoản": 1
+  },
+  "C1_phan_bo_1_den_5": {
+    "C1.1": [
+      0,
+      0,
+      0,
+      0,
+      9
+    ],
+    "C1.2": [
+      0,
+      0,
+      0,
+      0,
+      9
+    ],
+    "C1.3": [
+      0,
+      0,
+      0,
+      0,
+      9
+    ],
+    "C1.4": [
+      0,
+      0,
+      0,
+      0,
+      9
+    ],
+    "C1.5": [
+      0,
+      0,
+      1,
+      0,
+      8
+    ],
+    "C1.6": [
+      0,
+      0,
+      2,
+      1,
+      6
+    ],
+    "C1.7": [
+      0,
+      0,
+      0,
+      0,
+      9
+    ],
+    "C1.8": [
+      0,
+      0,
+      2,
+      0,
+      7
+    ],
+    "C1.9": [
+      0,
+      0,
+      0,
+      0,
+      9
+    ],
+    "C1.10": [
+      0,
+      0,
+      1,
+      1,
+      7
+    ],
+    "C1.11": [
+      0,
+      0,
+      0,
+      0,
+      9
+    ],
+    "C1.12": [
+      0,
+      0,
+      0,
+      1,
+      8
+    ],
+    "C1.13": [
+      0,
+      0,
+      0,
+      0,
+      9
+    ],
+    "C1.14": [
+      0,
+      0,
+      0,
+      1,
+      8
+    ]
+  },
+  "C2_cau_mo_3_phieu": [
+    "don't let them know next move",
+    "ko hầu như là hết ròi",
+    "ko"
+  ],
+  "D1_D5_phan_bo_1_den_5": {
+    "D1": [
+      0,
+      0,
+      0,
+      1,
+      1
+    ],
+    "D2": [
+      0,
+      0,
+      0,
+      1,
+      1
+    ],
+    "D3": [
+      0,
+      0,
+      0,
+      1,
+      1
+    ],
+    "D4": [
+      0,
+      0,
+      0,
+      1,
+      1
+    ],
+    "D5": [
+      0,
+      0,
+      0,
+      1,
+      1
+    ]
+  },
+  "D_so_phieu": 2,
+  "D6_cau_mo_1_phieu": [
+    "i don't know"
+  ],
+  "D7_cau_mo_1_phieu": [
+    "Admin"
+  ],
+  "thoi_gian_thu": "15/11/2026 đến 04/12/2026 (do nhóm trưởng cung cấp, chưa đối chiếu với cột Dấu thời gian)"
+}
