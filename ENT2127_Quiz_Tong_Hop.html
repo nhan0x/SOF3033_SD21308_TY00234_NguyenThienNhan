@@ -1,0 +1,4239 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ENT2127 — Quiz Tổng Hợp & Thử Thách (150 Câu · Unit 4, 5, 6)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --bg-accent: radial-gradient(circle at 12% 10%, #e8f0fe 0%, transparent 42%),
+                   radial-gradient(circle at 88% 12%, #f3e8ff 0%, transparent 38%),
+                   radial-gradient(circle at 50% 100%, #e0f2fe 0%, transparent 45%);
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: #eef2ff;
+      --primary-border: #c7d2fe;
+
+      --teal: #0d9488;
+      --teal-soft: #f0fdfa;
+      --teal-border: #99f6e4;
+
+      --challenge: #ea580c;
+      --challenge-soft: #fff7ed;
+      --challenge-border: #fed7aa;
+
+      --success: #059669;
+      --success-bg: #ecfdf5;
+      --success-border: #6ee7b7;
+
+      --danger: #e11d48;
+      --danger-bg: #fff1f2;
+      --danger-border: #fda4af;
+
+      --warning: #d97706;
+      --warning-bg: #fffbeb;
+      --warning-border: #fcd34d;
+
+      /* Quizizz bright light-mode option palette */
+      --opt-0-bg: #eff6ff;
+      --opt-0-border: #bfdbfe;
+      --opt-0-hover: #dbeafe;
+      --opt-0-badge: #2563eb;
+
+      --opt-1-bg: #ecfdf5;
+      --opt-1-border: #a7f3d0;
+      --opt-1-hover: #d1fae5;
+      --opt-1-badge: #059669;
+
+      --opt-2-bg: #fffbeb;
+      --opt-2-border: #fde68a;
+      --opt-2-hover: #fef3c7;
+      --opt-2-badge: #d97706;
+
+      --opt-3-bg: #fdf2f8;
+      --opt-3-border: #fbcfe8;
+      --opt-3-hover: #fce7f3;
+      --opt-3-badge: #db2777;
+
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 10px 30px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg);
+      background-image: var(--bg-accent);
+      background-attachment: fixed;
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select {
+      font-family: inherit;
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 24px 20px 60px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Top Brand Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 20px;
+      box-shadow: 0 8px 18px rgba(79, 70, 229, 0.28);
+    }
+
+    .brand-title {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .brand-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      padding: 9px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .icon-btn:hover {
+      border-color: var(--primary-border);
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .icon-btn.active {
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+      color: var(--primary);
+    }
+
+    /* Cards & Sections */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      padding: 28px;
+    }
+
+    /* Hero / Lobby */
+    .hero-banner {
+      background: linear-gradient(135deg, #ffffff 0%, #f5f3ff 52%, #ecfeff 100%);
+      border: 1px solid #e0e7ff;
+      border-radius: var(--radius-lg);
+      padding: 30px 32px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .hero-title {
+      font-size: clamp(23px, 3vw, 31px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .hero-desc {
+      color: var(--text-secondary);
+      font-size: 14.5px;
+      max-width: 580px;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 13px 16px;
+      min-width: 98px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stat-pill .num {
+      font-size: 23px;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.1;
+    }
+
+    .stat-pill .num.teal {
+      color: var(--teal);
+    }
+
+    .stat-pill .lbl {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    .section-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .group-subtitle {
+      font-size: 12.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin: 18px 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .group-subtitle::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* Deck Grid */
+    .deck-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+
+    .deck-card {
+      position: relative;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .deck-card:hover {
+      border-color: var(--primary-border);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .deck-card.selected {
+      border-color: var(--primary);
+      background: linear-gradient(180deg, #ffffff 0%, #f5f7ff 100%);
+      box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.10);
+    }
+
+    .deck-card.extra-theme:hover {
+      border-color: var(--teal-border);
+    }
+
+    .deck-card.extra-theme.selected {
+      border-color: var(--teal);
+      background: linear-gradient(180deg, #ffffff 0%, #f0fdfa 100%);
+      box-shadow: 0 0 0 4px rgba(13, 148, 136, 0.12);
+    }
+
+    .deck-card.mega-card {
+      grid-column: 1 / -1;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      background: linear-gradient(135deg, #ffffff 0%, #eef2ff 55%, #f0fdfa 100%);
+      border-color: #c7d2fe;
+    }
+
+    .deck-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .deck-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+    }
+
+    .deck-card.selected .deck-tag {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .deck-card.extra-theme .deck-tag {
+      background: var(--teal-soft);
+      color: var(--teal);
+      border-color: var(--teal-border);
+    }
+
+    .deck-card.extra-theme.selected .deck-tag {
+      background: var(--teal);
+      color: #fff;
+      border-color: var(--teal);
+    }
+
+    .deck-card.challenge-theme:hover {
+      border-color: var(--challenge-border);
+    }
+
+    .deck-card.challenge-theme.selected {
+      border-color: var(--challenge);
+      background: linear-gradient(180deg, #ffffff 0%, #fff7ed 100%);
+      box-shadow: 0 0 0 4px rgba(234, 88, 12, 0.12);
+    }
+
+    .deck-card.challenge-theme .deck-tag {
+      background: var(--challenge-soft);
+      color: var(--challenge);
+      border-color: var(--challenge-border);
+    }
+
+    .deck-card.challenge-theme.selected .deck-tag {
+      background: var(--challenge);
+      color: #fff;
+      border-color: var(--challenge);
+    }
+
+    .deck-card.challenge-theme .deck-count {
+      color: var(--challenge);
+    }
+
+    /* Section Tabs in Lobby */
+    .section-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+      padding: 6px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+    }
+
+    .sec-tab {
+      flex: 1;
+      min-width: 150px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1.5px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .sec-tab:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.7);
+    }
+
+    .sec-tab.active {
+      background: var(--surface);
+      color: var(--primary);
+      border-color: var(--primary-border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .sec-tab.active.sec-challenge {
+      color: var(--challenge);
+      border-color: var(--challenge-border);
+      background: #fff;
+    }
+
+    .sec-tab.active.sec-extra {
+      color: var(--teal);
+      border-color: var(--teal-border);
+      background: #fff;
+    }
+
+    .sec-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      background: var(--primary-soft);
+      color: #3730a3;
+      border: 1px solid var(--primary-border);
+      flex-wrap: wrap;
+    }
+
+    .sec-banner.is-challenge {
+      background: var(--challenge-soft);
+      color: #9a3412;
+      border-color: var(--challenge-border);
+    }
+
+    .sec-banner.is-extra {
+      background: var(--teal-soft);
+      color: #115e59;
+      border-color: var(--teal-border);
+    }
+
+    /* Reading Passage Box */
+    .q-passage {
+      background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--challenge);
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin: 4px 0 16px;
+      font-size: 15px;
+      line-height: 1.68;
+      color: #1e293b;
+      text-align: left;
+      white-space: pre-line;
+    }
+
+    .q-passage-label {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--challenge);
+      margin-bottom: 6px;
+    }
+
+    .q-unit-badge.is-challenge {
+      color: var(--challenge);
+      background: var(--challenge-soft);
+      border-color: var(--challenge-border);
+    }
+
+    .q-type-badge.t-reading { background: #ffedd5; color: #c2410c; border-color: #fed7aa; }
+    .q-type-badge.t-rewrite { background: #e0e7ff; color: #3730a3; border-color: #c7d2fe; }
+
+    .deck-count {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .deck-card.extra-theme .deck-count {
+      color: var(--teal);
+    }
+
+    .deck-name {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .deck-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .deck-best {
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--success);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Settings Row */
+    .settings-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .setting-item {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .setting-label {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .setting-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    /* Toggle Switch */
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 44px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: #cbd5e1;
+      transition: 0.2s;
+      border-radius: 999px;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background-color: #fff;
+      transition: 0.2s;
+      border-radius: 50%;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    }
+
+    .switch input:checked + .slider {
+      background-color: var(--primary);
+    }
+
+    .switch input:checked + .slider:before {
+      transform: translateX(20px);
+    }
+
+    .timer-select {
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    /* Primary & Secondary Buttons */
+    .cta-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+      border-radius: 14px;
+      padding: 14px 24px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #4f46e5, #6366f1);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(79, 70, 229, 0.28);
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 24px rgba(79, 70, 229, 0.34);
+      background: linear-gradient(135deg, #4338ca, #4f46e5);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1.5px solid var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .btn-danger-soft {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid var(--danger-border);
+    }
+
+    .btn-danger-soft:hover {
+      background: #ffe4e6;
+    }
+
+    /* Gameplay HUD */
+    .quiz-hud {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .hud-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .hud-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .pill-primary {
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+      color: var(--primary);
+    }
+
+    .pill-streak {
+      background: #fff7ed;
+      border-color: #fed7aa;
+      color: #c2410c;
+    }
+
+    .pill-score {
+      background: #ecfdf5;
+      border-color: #a7f3d0;
+      color: #047857;
+    }
+
+    .pill-timer {
+      background: #eff6ff;
+      border-color: #bfdbfe;
+      color: #1d4ed8;
+      min-width: 72px;
+      justify-content: center;
+    }
+
+    .pill-timer.urgent {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger);
+      animation: pulse 0.8s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #4f46e5, #06b6d4);
+      border-radius: 999px;
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      width: 0%;
+    }
+
+    /* Question Card */
+    .question-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px 28px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 18px;
+      animation: fadeSlide 0.25s ease;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .q-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .q-unit-badge {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .q-unit-badge.is-extra {
+      color: var(--teal);
+      background: var(--teal-soft);
+      border-color: var(--teal-border);
+    }
+
+    .q-type-badge {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+
+    .q-type-badge.t-error { background: #fff1f2; color: #be123c; border-color: #fecdd3; }
+    .q-type-badge.t-order { background: #fef3c7; color: #b45309; border-color: #fde68a; }
+    .q-type-badge.t-fib { background: #ecfeff; color: #0e7490; border-color: #a5f3fc; }
+    .q-type-badge.t-dialogue { background: #f3e8ff; color: #7e22ce; border-color: #e9d5ff; }
+
+    .q-text {
+      font-size: clamp(20px, 2.5vw, 25px);
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.48;
+      white-space: pre-line;
+      text-align: center;
+      padding: 8px 6px 14px;
+    }
+
+    .q-image-wrap {
+      display: flex;
+      justify-content: center;
+      margin: 8px 0 20px;
+    }
+
+    .q-image {
+      max-width: 100%;
+      max-height: 290px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      object-fit: contain;
+      background: #f8fafc;
+    }
+
+    /* Options Grid */
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .options-grid.cols-3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    @media (max-width: 680px) {
+      .options-grid,
+      .options-grid.cols-3 {
+        grid-template-columns: 1fr;
+      }
+      .question-card {
+        padding: 22px 18px;
+      }
+    }
+
+    .option-btn {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 18px 18px;
+      border-radius: 16px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 16px;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      min-height: 74px;
+    }
+
+    .option-btn[data-color="0"] { background: var(--opt-0-bg); border-color: var(--opt-0-border); }
+    .option-btn[data-color="0"]:hover:not(:disabled) { background: var(--opt-0-hover); transform: translateY(-2px); box-shadow: 0 6px 16px rgba(37, 99, 235, 0.12); }
+    .option-btn[data-color="0"] .opt-key { background: var(--opt-0-badge); }
+
+    .option-btn[data-color="1"] { background: var(--opt-1-bg); border-color: var(--opt-1-border); }
+    .option-btn[data-color="1"]:hover:not(:disabled) { background: var(--opt-1-hover); transform: translateY(-2px); box-shadow: 0 6px 16px rgba(5, 150, 105, 0.12); }
+    .option-btn[data-color="1"] .opt-key { background: var(--opt-1-badge); }
+
+    .option-btn[data-color="2"] { background: var(--opt-2-bg); border-color: var(--opt-2-border); }
+    .option-btn[data-color="2"]:hover:not(:disabled) { background: var(--opt-2-hover); transform: translateY(-2px); box-shadow: 0 6px 16px rgba(217, 119, 6, 0.12); }
+    .option-btn[data-color="2"] .opt-key { background: var(--opt-2-badge); }
+
+    .option-btn[data-color="3"] { background: var(--opt-3-bg); border-color: var(--opt-3-border); }
+    .option-btn[data-color="3"]:hover:not(:disabled) { background: var(--opt-3-hover); transform: translateY(-2px); box-shadow: 0 6px 16px rgba(219, 39, 119, 0.12); }
+    .option-btn[data-color="3"] .opt-key { background: var(--opt-3-badge); }
+
+    .opt-key {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      color: #fff;
+      font-weight: 800;
+      font-size: 14px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .opt-label {
+      flex: 1;
+      line-height: 1.38;
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-btn.dimmed {
+      opacity: 0.45;
+      filter: grayscale(0.25);
+    }
+
+    .option-btn.correct {
+      background: #ecfdf5 !important;
+      border-color: #10b981 !important;
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.18) !important;
+      opacity: 1 !important;
+      filter: none !important;
+    }
+
+    .option-btn.correct .opt-key {
+      background: #059669 !important;
+    }
+
+    .option-btn.wrong {
+      background: #fff1f2 !important;
+      border-color: #f43f5e !important;
+      box-shadow: 0 0 0 4px rgba(244, 63, 94, 0.16) !important;
+      opacity: 1 !important;
+      filter: none !important;
+    }
+
+    .option-btn.wrong .opt-key {
+      background: #e11d48 !important;
+    }
+
+    .opt-status {
+      font-size: 18px;
+      font-weight: 800;
+      margin-left: 6px;
+    }
+
+    /* Fill in the blank */
+    .fib-wrap {
+      max-width: 520px;
+      margin: 18px auto 6px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .fib-input {
+      flex: 1;
+      min-width: 220px;
+      padding: 15px 18px;
+      font-size: 17px;
+      font-weight: 600;
+      border-radius: 14px;
+      border: 2px solid var(--border-strong);
+      background: var(--surface-soft);
+      color: var(--text);
+      outline: none;
+      transition: all 0.18s ease;
+    }
+
+    .fib-input:focus {
+      border-color: var(--primary);
+      background: #fff;
+      box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.12);
+    }
+
+    .fib-input.correct {
+      border-color: #10b981;
+      background: #ecfdf5;
+      color: #065f46;
+    }
+
+    .fib-input.wrong {
+      border-color: #f43f5e;
+      background: #fff1f2;
+      color: #9f1239;
+    }
+
+    .fib-hint {
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+
+    /* Feedback Banner */
+    .feedback-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 20px;
+      border-radius: 16px;
+      border: 1.5px solid transparent;
+      margin-top: 16px;
+      flex-wrap: wrap;
+      animation: fadeSlide 0.2s ease;
+    }
+
+    .feedback-bar.correct {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: #065f46;
+    }
+
+    .feedback-bar.wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: #9f1239;
+    }
+
+    .feedback-title {
+      font-size: 16px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .feedback-detail {
+      font-size: 14px;
+      margin-top: 3px;
+      opacity: 0.94;
+    }
+
+    .feedback-explain {
+      margin-top: 6px;
+      font-size: 13.5px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.72);
+      color: #1e293b;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+    }
+
+    .kbd-hint {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 12px;
+    }
+
+    kbd {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 2px 6px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      box-shadow: 0 1px 0 var(--border-strong);
+    }
+
+    /* Results Screen */
+    .result-hero {
+      text-align: center;
+      padding: 24px 16px 28px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+
+    .score-ring {
+      width: 138px;
+      height: 138px;
+      border-radius: 50%;
+      margin: 0 auto 16px;
+      display: grid;
+      place-items: center;
+      background: conic-gradient(var(--primary) calc(var(--pct, 0) * 1%), #e2e8f0 0);
+      position: relative;
+    }
+
+    .score-ring::after {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      background: #fff;
+      border-radius: 50%;
+    }
+
+    .score-ring-val {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+    }
+
+    .score-ring-val .pct {
+      font-size: 30px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.05;
+    }
+
+    .score-ring-val .sub {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .result-metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .metric-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .metric-box .val {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .metric-box .val.green { color: var(--success); }
+    .metric-box .val.red { color: var(--danger); }
+    .metric-box .val.purple { color: var(--primary); }
+    .metric-box .val.orange { color: var(--warning); }
+
+    .metric-box .lbl {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Review List & Study Bank */
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .filter-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      padding: 7px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--primary-border);
+      color: var(--primary);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .search-input {
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      font-size: 13.5px;
+      min-width: 230px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+    }
+
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .review-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+
+    .review-item.is-correct {
+      border-left-color: #10b981;
+    }
+
+    .review-item.is-wrong {
+      border-left-color: #f43f5e;
+    }
+
+    .review-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .review-q {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--text);
+      white-space: pre-line;
+      margin-bottom: 10px;
+    }
+
+    .review-answers {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 13.5px;
+    }
+
+    .review-explain {
+      margin-top: 10px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+    }
+
+    .ans-chip {
+      padding: 5px 11px;
+      border-radius: 8px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text-secondary);
+    }
+
+    .ans-chip.correct-chip {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: #065f46;
+    }
+
+    .ans-chip.wrong-chip {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: #9f1239;
+    }
+
+    .ans-chip.blurred {
+      filter: blur(5px);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .ans-chip.blurred:hover {
+      filter: none;
+    }
+
+    /* Confetti canvas */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    .footer-note {
+      text-align: center;
+      margin-top: 28px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confettiCanvas"></canvas>
+
+  <div class="container">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="brand" id="brandHomeBtn" title="Về màn hình chính">
+        <div class="brand-logo">Q</div>
+        <div>
+          <div class="brand-title">ENT2127 Quiz Studio</div>
+          <div class="brand-sub">150 câu · Nhiều Section riêng · Có chế độ Thử thách Nâng cao</div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-btn" id="navStudyBtn">📚 Ngân hàng 150 câu</button>
+        <button class="icon-btn active" id="soundToggleBtn" title="Bật/Tắt âm thanh">🔊 Âm thanh: Bật</button>
+      </div>
+    </header>
+
+    <!-- LOBBY SCREEN -->
+    <main id="lobbyScreen">
+      <section class="hero-banner">
+        <div>
+          <div class="hero-badge">🚀 Phiên bản Pro · 150 câu · 4 Section Quizizz riêng biệt</div>
+          <h1 class="hero-title">Ôn tập &amp; Thử thách ENT2127</h1>
+          <p class="hero-desc">
+            Chia tách rõ ràng từng Section: <strong>Thử thách Nâng cao (30 câu)</strong> với Đọc hiểu, Săn bẫy ngữ pháp &amp; Viết lại câu, cùng <strong>60 câu Luyện thêm</strong> và <strong>60 câu Đề gốc Wayground</strong>.
+          </p>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-pill">
+            <div class="num">150</div>
+            <div class="lbl">Tổng câu hỏi</div>
+          </div>
+          <div class="stat-pill">
+            <div class="num" style="color: var(--challenge);">30</div>
+            <div class="lbl">Nâng cao</div>
+          </div>
+          <div class="stat-pill">
+            <div class="num teal">60</div>
+            <div class="lbl">Luyện thêm</div>
+          </div>
+          <div class="stat-pill">
+            <div class="num">60</div>
+            <div class="lbl">Đề gốc</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="section-title">1. Chọn Section &amp; Bộ đề Quizizz</div>
+        <div class="section-tabs" id="lobbySectionTabs">
+          <button type="button" class="sec-tab sec-challenge active" data-sec="challenge">🔥 Thử thách Nâng cao (30)</button>
+          <button type="button" class="sec-tab sec-extra" data-sec="extra">✨ Luyện thêm chuẩn bài (60)</button>
+          <button type="button" class="sec-tab" data-sec="original">📋 Đề gốc Wayground (60)</button>
+          <button type="button" class="sec-tab" data-sec="mixed">🎯 Tổng hợp theo Unit (150)</button>
+        </div>
+        <div id="deckSections"></div>
+
+        <div class="section-title" style="margin-top: 26px;">2. Tùy chỉnh chế độ chơi</div>
+        <div class="settings-grid">
+          <div class="setting-item">
+            <div>
+              <div class="setting-label">Xáo trộn câu hỏi</div>
+              <div class="setting-sub">Đảo thứ tự mỗi lần làm</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="optShuffleQ" checked />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="setting-item">
+            <div>
+              <div class="setting-label">Xáo trộn đáp án</div>
+              <div class="setting-sub">Tránh học thuộc vị trí A/B/C/D</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="optShuffleA" checked />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="setting-item">
+            <div>
+              <div class="setting-label">Tự chuyển câu</div>
+              <div class="setting-sub">Sau 1.8 giây khi chọn đúng</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="optAutoNext" />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="setting-item">
+            <div>
+              <div class="setting-label">Giới hạn thời gian</div>
+              <div class="setting-sub">Đếm ngược mỗi câu</div>
+            </div>
+            <select id="optTimer" class="timer-select">
+              <option value="0" selected>Không giới hạn</option>
+              <option value="15">15 giây / câu</option>
+              <option value="20">20 giây / câu</option>
+              <option value="30">30 giây / câu</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="cta-row">
+          <button class="btn btn-primary" id="startQuizBtn">▶ Bắt đầu làm Quiz</button>
+          <button class="btn btn-secondary" id="openStudyFromLobbyBtn">📖 Xem ngân hàng 150 câu &amp; giải thích</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- QUIZ PLAY SCREEN -->
+    <section id="quizScreen" class="hidden">
+      <div class="quiz-hud">
+        <div class="hud-row">
+          <div class="hud-group">
+            <span class="pill pill-primary" id="hudProgress">Câu 1 / 60</span>
+            <span class="pill pill-score" id="hudScore">⭐ 0 điểm</span>
+            <span class="pill pill-streak" id="hudStreak">🔥 Streak: 0</span>
+            <span class="pill pill-timer hidden" id="hudTimer">⏱ 20s</span>
+          </div>
+          <div class="hud-group">
+            <button class="icon-btn" id="quitQuizBtn">✕ Thoát</button>
+          </div>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <div class="question-card" id="questionCard">
+        <div class="q-meta">
+          <span class="q-unit-badge" id="qUnitBadge">ENT2127_Review_Unit 4</span>
+          <span class="q-type-badge" id="qTypeBadge">Trắc nghiệm</span>
+        </div>
+
+        <div class="q-passage hidden" id="qPassageBox">
+          <div class="q-passage-label">📖 Đoạn văn / Ngữ cảnh</div>
+          <div id="qPassageText"></div>
+        </div>
+        <div class="q-text" id="qText"></div>
+        <div class="q-image-wrap hidden" id="qImageWrap">
+          <img class="q-image" id="qImage" alt="Hình minh họa câu hỏi" />
+        </div>
+
+        <div id="optionsContainer" class="options-grid"></div>
+
+        <div id="fibContainer" class="hidden">
+          <div class="fib-wrap">
+            <input type="text" id="fibInput" class="fib-input" placeholder="Nhập đáp án tiếng Anh..." autocomplete="off" />
+            <button class="btn btn-primary" style="flex:0; min-width:130px; padding:14px 20px;" id="fibSubmitBtn">Trả lời</button>
+          </div>
+          <div class="fib-hint" id="fibHint">Gợi ý: Nhập từ tiếng Anh chính xác (không phân biệt hoa/thường) rồi nhấn Enter.</div>
+        </div>
+
+        <div id="feedbackBar" class="feedback-bar hidden">
+          <div style="flex:1; min-width: 240px;">
+            <div class="feedback-title" id="feedbackTitle"></div>
+            <div class="feedback-detail" id="feedbackDetail"></div>
+            <div class="feedback-explain hidden" id="feedbackExplain"></div>
+          </div>
+          <button class="btn btn-primary" style="flex:0; min-width:160px; padding:12px 20px;" id="nextQuestionBtn">Câu tiếp theo →</button>
+        </div>
+      </div>
+
+      <div class="kbd-hint">
+        Mẹo: Nhấn phím <kbd>1</kbd>–<kbd>4</kbd> (hoặc <kbd>A</kbd>–<kbd>D</kbd>) để chọn nhanh, nhấn <kbd>Enter</kbd> để qua câu tiếp theo.
+      </div>
+    </section>
+
+    <!-- RESULT SCREEN -->
+    <section id="resultScreen" class="hidden">
+      <div class="card">
+        <div class="result-hero">
+          <div class="score-ring" id="scoreRing" style="--pct: 0">
+            <div class="score-ring-val">
+              <div class="pct" id="resAccuracy">0%</div>
+              <div class="sub">Chính xác</div>
+            </div>
+          </div>
+          <h2 id="resHeadline" style="font-size: 26px; font-weight: 800; margin-bottom: 6px;">Hoàn thành xuất sắc!</h2>
+          <p id="resSubline" style="color: var(--text-secondary); font-size: 15px;"></p>
+        </div>
+
+        <div class="result-metrics">
+          <div class="metric-box">
+            <div class="val purple" id="resScore">0</div>
+            <div class="lbl">Tổng điểm</div>
+          </div>
+          <div class="metric-box">
+            <div class="val green" id="resCorrect">0</div>
+            <div class="lbl">Câu đúng</div>
+          </div>
+          <div class="metric-box">
+            <div class="val red" id="resWrong">0</div>
+            <div class="lbl">Câu sai</div>
+          </div>
+          <div class="metric-box">
+            <div class="val orange" id="resStreak">0</div>
+            <div class="lbl">Streak cao nhất</div>
+          </div>
+          <div class="metric-box">
+            <div class="val" id="resTime">00:00</div>
+            <div class="lbl">Thời gian làm</div>
+          </div>
+        </div>
+
+        <div class="cta-row" style="margin-bottom: 28px;">
+          <button class="btn btn-danger-soft hidden" id="retryWrongBtn">🔁 Làm lại các câu sai</button>
+          <button class="btn btn-primary" id="replayDeckBtn">▶ Chơi lại bộ đề này</button>
+          <button class="btn btn-secondary" id="backHomeBtn">🏠 Về trang chủ</button>
+        </div>
+
+        <div class="filter-bar">
+          <div class="section-title" style="margin-bottom:0;">Chi tiết bài làm</div>
+          <div class="filter-tabs" id="resultFilterTabs">
+            <button class="tab-btn active" data-filter="all">Tất cả</button>
+            <button class="tab-btn" data-filter="wrong">Chỉ câu sai</button>
+            <button class="tab-btn" data-filter="correct">Chỉ câu đúng</button>
+          </div>
+        </div>
+
+        <div class="review-list" id="resultReviewList"></div>
+      </div>
+    </section>
+
+    <!-- STUDY / QUESTION BANK SCREEN -->
+    <section id="studyScreen" class="hidden">
+      <div class="card">
+        <div class="filter-bar">
+          <div>
+            <h2 style="font-size: 22px; font-weight: 800;">📚 Ngân hàng 150 câu hỏi ENT2127</h2>
+            <p style="font-size: 13.5px; color: var(--text-secondary);">Tra cứu nhanh, lọc theo Section (Nâng cao / Luyện thêm / Đề gốc) hoặc Unit, kèm giải thích chi tiết.</p>
+          </div>
+          <button class="btn btn-secondary" id="studyBackBtn" style="padding: 10px 16px; font-size: 13.5px;">← Quay lại</button>
+        </div>
+
+        <div class="filter-bar">
+          <div class="filter-tabs" id="studyUnitTabs">
+            <button class="tab-btn active" data-filter="all">Tất cả (150)</button>
+            <button class="tab-btn" data-filter="source:challenge">🔥 Nâng cao (30)</button>
+            <button class="tab-btn" data-filter="source:extra">✨ Luyện thêm (60)</button>
+            <button class="tab-btn" data-filter="source:original">📋 Đề gốc (60)</button>
+            <button class="tab-btn" data-filter="unit:4">Unit 4</button>
+            <button class="tab-btn" data-filter="unit:5">Unit 5</button>
+            <button class="tab-btn" data-filter="unit:6">Unit 6</button>
+          </div>
+
+          <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+            <button class="icon-btn" id="toggleBlurBtn">👁 Ẩn đáp án để tự ôn</button>
+            <input type="text" id="studySearchInput" class="search-input" placeholder="Tìm từ khóa câu hỏi..." />
+          </div>
+        </div>
+
+        <div class="review-list" id="studyList"></div>
+      </div>
+    </section>
+
+    <div class="footer-note">
+      150 câu hỏi ENT2127: 60 câu gốc Wayground (<strong>08374059</strong> · <strong>30394155</strong> · <strong>52152107</strong>) + 60 câu luyện thêm + 30 câu thử thách nâng cao
+    </div>
+  </div>
+
+  <script>
+    // =========================================================
+    // FULL QUIZ DATA: 60 ORIGINAL WAYGROUND + 60 EXTRA PRACTICE
+    // =========================================================
+    const QUIZ_DECKS = [
+      // ---------------- ORIGINAL DECKS (60 QUESTIONS) ----------------
+      {
+        id: "08374059",
+        unit: 4,
+        source: "original",
+        shortName: "Unit 4 · Đề gốc",
+        title: "ENT2127_Review_Unit 4",
+        gameCode: "08374059",
+        desc: "Jobs, have to / has to, Work routines (Mã 08374059)",
+        questions: [
+          {
+            number: 1,
+            type: "MCQ",
+            question: "______________(n): a person that helps sick people",
+            images: [],
+            options: ["sales clerk", "journalist", "doctor", "pilot"],
+            correctAnswer: "doctor"
+          },
+          {
+            number: 2,
+            type: "MCQ",
+            question: "She (have to)_______ wear a blue uniform when she's in the office.",
+            images: [],
+            options: ["has to", "had to", "have to", "having to"],
+            correctAnswer: "has to"
+          },
+          {
+            number: 3,
+            type: "MCQ",
+            category: "DIALOGUE",
+            question: "A: _______ _______ work from home?\nB: No, he doesn't.",
+            images: [],
+            options: ["Does he", "Does she", "Do he", "Do she"],
+            correctAnswer: "Does he"
+          },
+          {
+            number: 4,
+            type: "MCQ",
+            question: "________ do I need to do before the course starts?",
+            images: [],
+            options: ["What", "Who", "Which", "Where"],
+            correctAnswer: "What"
+          },
+          {
+            number: 5,
+            type: "MCQ",
+            category: "ERROR",
+            question: "Find the error in this sentence:\nDoes she have to works on Sundays?",
+            images: [],
+            options: ["Does", "works", "on", "have to"],
+            correctAnswer: "works"
+          },
+          {
+            number: 6,
+            type: "MCQ",
+            question: "________________(n): a person that takes care of your teeth",
+            images: [],
+            options: ["doctor", "mechanic", "dentist", "hairdresser"],
+            correctAnswer: "dentist"
+          },
+          {
+            number: 7,
+            type: "MCQ",
+            category: "DIALOGUE",
+            question: "A: Do your colleagues work full time?\nB: Yes, ___________.",
+            images: [],
+            options: ["I do", "he does", "we do", "they do"],
+            correctAnswer: "they do"
+          },
+          {
+            number: 8,
+            type: "MCQ",
+            category: "DIALOGUE",
+            question: "A: Do you like your job?\nB: Yes, ___________.",
+            images: [],
+            options: ["you do", "he do", "I do", "we do"],
+            correctAnswer: "I do"
+          },
+          {
+            number: 9,
+            type: "MCQ",
+            question: "I ______ study medicine, then learn to be a doctor.",
+            images: [],
+            options: ["don't has to", "has to", "have to", "doesn't has to"],
+            correctAnswer: "have to"
+          },
+          {
+            number: 10,
+            type: "MCQ",
+            question: "The restaurant closes at 11 pm, so I usually don't get home until after ________.",
+            images: [],
+            options: ["early in the morning", "nine to five", "noon", "midnight"],
+            correctAnswer: "midnight"
+          },
+          {
+            number: 11,
+            type: "MCQ",
+            category: "ERROR",
+            question: "Find the error in this sentence:\nMy brother don't have to drive to work because he works from home.",
+            images: [],
+            options: ["don't", "drive", "because", "have to"],
+            correctAnswer: "don't"
+          },
+          {
+            number: 12,
+            type: "MCQ",
+            question: "________ do you plan to live if you study at this college?",
+            images: [],
+            options: ["Where", "Why", "What", "Which"],
+            correctAnswer: "Where"
+          },
+          {
+            number: 13,
+            type: "MCQ",
+            category: "ERROR",
+            question: "Find the error in this sentence:\nWhat do you has to do in your job?",
+            images: [],
+            options: ["What", "has", "to do", "in"],
+            correctAnswer: "has"
+          },
+          {
+            number: 14,
+            type: "MCQ",
+            category: "ERROR",
+            question: "Find the error in this sentence:\nThere are 200 students in the company.",
+            images: [],
+            options: ["are", "in", "200", "students"],
+            correctAnswer: "students"
+          },
+          {
+            number: 15,
+            type: "MCQ",
+            question: "I have a normal office job. I work from ______________.",
+            images: [],
+            options: ["noon", "nine to five", "early in the morning", "midnight"],
+            correctAnswer: "nine to five"
+          },
+          {
+            number: 16,
+            type: "MCQ",
+            category: "DIALOGUE",
+            question: "A: Does your company make computers?\nB: Yes, _______.",
+            images: [],
+            options: ["they do", "they does", "it does", "we do"],
+            correctAnswer: "it does"
+          },
+          {
+            number: 17,
+            type: "MCQ",
+            question: "They ________ class at 9 am every morning.",
+            images: [],
+            options: ["start", "do", "take", "go"],
+            correctAnswer: "start"
+          },
+          {
+            number: 18,
+            type: "MCQ",
+            question: "I start work at 6 am, so I have to get up _______.",
+            images: [],
+            options: ["noon", "early in the morning", "midnight", "late in the afternoon"],
+            correctAnswer: "early in the morning"
+          },
+          {
+            number: 19,
+            type: "MCQ",
+            question: "____________(n): a person that works in a store",
+            images: [],
+            options: ["designer", "sales clerk", "dentist", "mechanic"],
+            correctAnswer: "sales clerk"
+          },
+          {
+            number: 20,
+            type: "MCQ",
+            question: "If you want a good job, you need to _________ a degree.",
+            images: [],
+            options: ["go", "train", "get", "study"],
+            correctAnswer: "get"
+          }
+        ]
+      },
+      {
+        id: "30394155",
+        unit: 5,
+        source: "original",
+        shortName: "Unit 5 · Đề gốc",
+        title: "ENT2127_Review_Unit 5",
+        gameCode: "30394155",
+        desc: "Rooms, Places, There is/are, Imperatives, Can (Mã 30394155)",
+        questions: [
+          {
+            number: 1,
+            type: "MCQ",
+            question: "Where is the dog?",
+            images: [
+              "https://media.quizizz.com/_mdserver/main/media/resource/gs/quizizz-media/quizzes/ba719d1e-96b9-4c5d-a8c4-7fafbdb584a0-v2?w=900&h=900"
+            ],
+            options: [
+              "It is next to the table",
+              "It is in the table",
+              "It is on the table",
+              "It is under the table"
+            ],
+            correctAnswer: "It is under the table"
+          },
+          {
+            number: 2,
+            type: "FILL_IN_THE_BLANK",
+            question: "Find the Adjective\nNot large in size = S _ _ _ _",
+            images: [],
+            options: [],
+            correctAnswer: "Small",
+            acceptedAnswers: ["small", "mall"]
+          },
+          {
+            number: 3,
+            type: "MCQ",
+            category: "ORDER",
+            question: "there / is / a / yard /?",
+            images: [],
+            options: [
+              "There is a yard?",
+              "There a is yard?",
+              "Is there yard a?",
+              "Is there a yard?"
+            ],
+            correctAnswer: "Is there a yard?"
+          },
+          {
+            number: 4,
+            type: "MCQ",
+            question: "After getting up, Alice usually takes a shower in the..........",
+            images: [],
+            options: ["bathroom", "dining room", "kitchen", "living room"],
+            correctAnswer: "bathroom"
+          },
+          {
+            number: 5,
+            type: "MCQ",
+            category: "ERROR",
+            question: "Find the mistake\nThere is two windows in my bedroom.",
+            images: [],
+            options: ["is", "windows", "in", "bedroom"],
+            correctAnswer: "is"
+          },
+          {
+            number: 6,
+            type: "MCQ",
+            question: "........... careful! The water is hot!",
+            images: [],
+            options: ["Do", "Be", "Are", "Tobe"],
+            correctAnswer: "Be"
+          },
+          {
+            number: 7,
+            type: "MCQ",
+            question: "Where do you have dinner with your family?",
+            images: [],
+            options: ["dining room", "living room", "bedroom", "bathroom"],
+            correctAnswer: "dining room"
+          },
+          {
+            number: 8,
+            type: "MCQ",
+            question: "The toilet is.......the sink.",
+            images: [],
+            options: ["next to", "between", "in", "on"],
+            correctAnswer: "next to"
+          },
+          {
+            number: 9,
+            type: "MCQ",
+            question: "There aren't ........ chairs in the dining room.",
+            images: [],
+            options: ["any", "a", "much", "some"],
+            correctAnswer: "any"
+          },
+          {
+            number: 10,
+            type: "MCQ",
+            question: "There's nothing in my fridge. I need to go to the..............",
+            images: [],
+            options: ["airport", "grocery store", "library", "park"],
+            correctAnswer: "grocery store"
+          },
+          {
+            number: 11,
+            type: "MCQ",
+            question: "Sam likes to use this......... to make hot coffee in the morning.",
+            images: [],
+            options: ["washing machine", "dishwasher", "coffee machine", "fridge"],
+            correctAnswer: "coffee machine"
+          },
+          {
+            number: 12,
+            type: "MCQ",
+            question: "Quick!.............. down before the teacher sees you!",
+            images: [],
+            options: ["Sit", "Seat", "Sat", "Sitting"],
+            correctAnswer: "Sit"
+          },
+          {
+            number: 13,
+            type: "MCQ",
+            question: "My grandma has many......in her living room. She often waters them three times a week.",
+            images: [],
+            options: ["ovens", "plants", "cupboards", "chairs"],
+            correctAnswer: "plants"
+          },
+          {
+            number: 14,
+            type: "MCQ",
+            question: "There........three books in the bookcase.",
+            images: [],
+            options: ["some", "are", "any", "is"],
+            correctAnswer: "are"
+          },
+          {
+            number: 15,
+            type: "MCQ",
+            question: "My sister's a doctor. She works in a................ .",
+            images: [],
+            options: ["hospital", "cafe", "library", "gym"],
+            correctAnswer: "hospital"
+          },
+          {
+            number: 16,
+            type: "MCQ",
+            question: ".....no one in the living room.",
+            images: [],
+            options: ["There is", "There isn't", "Is there", "There are"],
+            correctAnswer: "There is"
+          },
+          {
+            number: 17,
+            type: "MCQ",
+            question: "Sally goes to the.........every day. She's very athletic.",
+            images: [],
+            options: ["airport", "gym", "grocery store", "theater"],
+            correctAnswer: "gym"
+          },
+          {
+            number: 18,
+            type: "MCQ",
+            question: "There are ........ trees in the yard.",
+            images: [],
+            options: ["a", "an", "any", "some"],
+            correctAnswer: "some"
+          },
+          {
+            number: 19,
+            type: "MCQ",
+            question: "He can speak Chinese but he ..... write.",
+            images: [],
+            options: ["can't", "must", "has to", "should"],
+            correctAnswer: "can't"
+          },
+          {
+            number: 20,
+            type: "MCQ",
+            category: "ERROR",
+            question: "Find the mistake\nCan they swimming in that lake?",
+            images: [],
+            options: ["that", "lake", "swimming", "in"],
+            correctAnswer: "swimming"
+          }
+        ]
+      },
+      {
+        id: "52152107",
+        unit: 6,
+        source: "original",
+        shortName: "Unit 6 · Đề gốc",
+        title: "ENT2127_Review_Unit 6",
+        gameCode: "52152107",
+        desc: "Entertainment, Past Simple, Time expressions (Mã 52152107)",
+        questions: [
+          {
+            number: 1,
+            type: "MCQ",
+            question: "I went to a concert ___ month.",
+            images: [],
+            options: ["ago", "last", "in"],
+            correctAnswer: "last"
+          },
+          {
+            number: 2,
+            type: "MCQ",
+            question: "We visited ___ to see beautiful paintings and sculptures.",
+            images: [],
+            options: ["a theater", "a concert", "an exhibit", "a comedy show"],
+            correctAnswer: "an exhibit"
+          },
+          {
+            number: 3,
+            type: "MCQ",
+            category: "DIALOGUE",
+            question: "A: How many forms of entertainment do you know?\nB: ____________________________________________________.",
+            images: [],
+            options: [
+              "I know 3 forms: music, sport and games.",
+              "I like shopping.",
+              "I don't like watching movies."
+            ],
+            correctAnswer: "I know 3 forms: music, sport and games."
+          },
+          {
+            number: 4,
+            type: "MCQ",
+            question: "The city is organizing ___ with music, food, and dancing.",
+            images: [],
+            options: ["a movie theater", "a festival", "a theater", "an exhibit"],
+            correctAnswer: "a festival"
+          },
+          {
+            number: 5,
+            type: "MCQ",
+            question: "___ night, we went to the theater to see a play.",
+            images: [],
+            options: ["Ago", "In", "Yesterday", "Last"],
+            correctAnswer: "Last"
+          },
+          {
+            number: 6,
+            type: "MCQ",
+            category: "ERROR",
+            question: "Find the error in this sentence:\nYou didn't sended the letter two weeks ago!",
+            images: [],
+            options: ["ago", "two weeks", "sended", "letter"],
+            correctAnswer: "sended"
+          },
+          {
+            number: 7,
+            type: "MCQ",
+            question: "I wasn't at home with my family _____________.",
+            images: [],
+            options: ["yesterday", "in", "last", "ago"],
+            correctAnswer: "yesterday"
+          },
+          {
+            number: 8,
+            type: "MCQ",
+            question: "I can't believe I failed. I _______ all night for that test!",
+            images: [],
+            options: ["studies", "studyed", "studied", "studys"],
+            correctAnswer: "studied"
+          },
+          {
+            number: 9,
+            type: "MCQ",
+            question: "We watched a great movie ___ 2022.",
+            images: [],
+            options: ["yesterday", "ago", "last", "in"],
+            correctAnswer: "in"
+          },
+          {
+            number: 10,
+            type: "MCQ",
+            question: "We watched a new superhero film at ___.",
+            images: [],
+            options: ["a comedy show", "an exhibit", "a festival", "a movie theater"],
+            correctAnswer: "a movie theater"
+          },
+          {
+            number: 11,
+            type: "MCQ",
+            category: "DIALOGUE",
+            question: "A: What did you do last week?\nB: I ___ a taxi and ___ to a movie theater with my friends.",
+            images: [],
+            options: ["taked-went", "took - went", "taked - gone", "took-go"],
+            correctAnswer: "took - went"
+          },
+          {
+            number: 12,
+            type: "MCQ",
+            category: "ERROR",
+            question: "Find the error in this sentence:\nHe didn't taught history twenty years ago.",
+            images: [],
+            options: ["history", "He", "years", "taught"],
+            correctAnswer: "taught"
+          },
+          {
+            number: 13,
+            type: "MCQ",
+            category: "ERROR",
+            question: "Find the error in this sentence:\nMy grandparents buyed a TV in 1950s.",
+            images: [],
+            options: ["grandparents", "TV", "1950s", "buyed"],
+            correctAnswer: "buyed"
+          },
+          {
+            number: 14,
+            type: "MCQ",
+            question: "We _____ at home and ______ The Walking Dead last night.",
+            images: [],
+            options: ["stayed - watched", "stays - watches", "stay - watch", "staied - watched"],
+            correctAnswer: "stayed - watched"
+          },
+          {
+            number: 15,
+            type: "MCQ",
+            category: "DIALOGUE",
+            question: "A: Where ______ you last night?\nB: We _______ at the big soccer game.",
+            images: [],
+            options: ["was - was", "weren't - were", "wasn't - were", "were - were"],
+            correctAnswer: "were - were"
+          },
+          {
+            number: 16,
+            type: "MCQ",
+            category: "DIALOGUE",
+            question: "Did the movie La La Land ____ six Academy Awards?\nB: Yes, ________.",
+            images: [],
+            options: ["won - it did", "won - it didn't", "win - it did", "win - it didn't"],
+            correctAnswer: "win - it did"
+          },
+          {
+            number: 17,
+            type: "MCQ",
+            category: "ERROR",
+            question: "Find the error in this sentence:\nI hate comedy shows because they're funny.",
+            images: [],
+            options: ["they're", "hate", "comedy shows", "I"],
+            correctAnswer: "hate"
+          },
+          {
+            number: 18,
+            type: "MCQ",
+            category: "DIALOGUE",
+            question: "A: ____ she at school yesterday?\nB: No, she ____. She didn't feel well.",
+            images: [],
+            options: ["Was - wasn't", "Were - weren't", "Was - was", "Were - was"],
+            correctAnswer: "Was - wasn't"
+          },
+          {
+            number: 19,
+            type: "MCQ",
+            category: "ERROR",
+            question: "Find the error in this sentence:\nWe didn't took a taxi to the restaurant.",
+            images: [],
+            options: ["taxi", "We", "took", "restaurant"],
+            correctAnswer: "took"
+          },
+          {
+            number: 20,
+            type: "MCQ",
+            question: "I love watching funny performances. Let's go to ___ this weekend!",
+            images: [],
+            options: ["a movie theater", "a comedy show", "an exhibit", "a theater"],
+            correctAnswer: "a comedy show"
+          }
+        ]
+      },
+
+      // ---------------- EXTRA PRACTICE DECKS (60 NEW QUESTIONS) ----------------
+      {
+        id: "u4_extra",
+        unit: 4,
+        source: "extra",
+        shortName: "Unit 4 · Luyện thêm",
+        title: "Luyện Tập Mở Rộng — Unit 4",
+        gameCode: "PRACTICE-U4",
+        desc: "20 câu mới: Nghề nghiệp, have to/has to, Wh-questions, tìm lỗi sai & điền từ",
+        questions: [
+          {
+            number: 1,
+            type: "MCQ",
+            question: "______________(n): a person that repairs cars and machines.",
+            images: [],
+            options: ["mechanic", "journalist", "designer", "sales clerk"],
+            correctAnswer: "mechanic",
+            explanation: "mechanic = thợ sửa xe/thợ máy; journalist = nhà báo; designer = nhà thiết kế; sales clerk = nhân viên bán hàng."
+          },
+          {
+            number: 2,
+            type: "MCQ",
+            question: "______________(n): a person that writes articles for newspapers or magazines.",
+            images: [],
+            options: ["pilot", "dentist", "journalist", "hairdresser"],
+            correctAnswer: "journalist",
+            explanation: "journalist (nhà báo) là người viết bài cho báo chí/tạp chí."
+          },
+          {
+            number: 3,
+            type: "MCQ",
+            question: "My cousin is a ________. She cuts and styles people's hair every day.",
+            images: [],
+            options: ["doctor", "hairdresser", "mechanic", "pilot"],
+            correctAnswer: "hairdresser",
+            explanation: "hairdresser = thợ làm tóc (cuts and styles hair)."
+          },
+          {
+            number: 4,
+            type: "MCQ",
+            question: "Tom works from home, so he _______ wear a suit or a uniform.",
+            images: [],
+            options: ["doesn't have to", "don't have to", "doesn't has to", "hasn't to"],
+            correctAnswer: "doesn't have to",
+            explanation: "Phủ định của 'has to' với chủ ngữ số ít 'he' là 'doesn't have to + V nguyên mẫu'."
+          },
+          {
+            number: 5,
+            type: "MCQ",
+            question: "We always have lunch together at _______, around 12:00 pm.",
+            images: [],
+            options: ["midnight", "noon", "early in the morning", "nine to five"],
+            correctAnswer: "noon",
+            explanation: "noon = 12 giờ trưa (12:00 pm); midnight = 12 giờ đêm (12:00 am)."
+          },
+          {
+            number: 6,
+            type: "MCQ",
+            question: "Sarah is a fashion ________. She creates beautiful clothes for a big company.",
+            images: [],
+            options: ["designer", "dentist", "sales clerk", "mechanic"],
+            correctAnswer: "designer",
+            explanation: "fashion designer = nhà thiết kế thời trang."
+          },
+          {
+            number: 7,
+            type: "MCQ",
+            question: "________ do you want to work for this company?",
+            images: [],
+            options: ["Who", "Why", "Which", "Where"],
+            correctAnswer: "Why",
+            explanation: "Hỏi lý do ('Tại sao bạn muốn làm việc cho công ty này?') dùng 'Why'."
+          },
+          {
+            number: 8,
+            type: "MCQ",
+            category: "DIALOGUE",
+            question: "A: Does your sister have to work on Saturdays?\nB: No, ________.",
+            images: [],
+            options: ["she don't", "she doesn't", "she isn't", "it doesn't"],
+            correctAnswer: "she doesn't",
+            explanation: "Câu hỏi bắt đầu bằng 'Does your sister...' -> trả lời ngắn phủ định là 'No, she doesn't.'"
+          },
+          {
+            number: 9,
+            type: "MCQ",
+            category: "DIALOGUE",
+            question: "A: Do you and your colleagues work nine to five?\nB: Yes, ________.",
+            images: [],
+            options: ["they do", "I does", "we do", "you do"],
+            correctAnswer: "we do",
+            explanation: "'you and your colleagues' (bạn và các đồng nghiệp) -> trả lời bằng 'we do'."
+          },
+          {
+            number: 10,
+            type: "MCQ",
+            category: "DIALOGUE",
+            question: "A: _______ _______ have to study medicine to be a dentist?\nB: Yes, they do.",
+            images: [],
+            options: ["Do they", "Does they", "Do he", "Are they"],
+            correctAnswer: "Do they",
+            explanation: "Câu trả lời là 'Yes, they do' nên câu hỏi phải dùng 'Do they'."
+          },
+          {
+            number: 11,
+            type: "MCQ",
+            category: "ERROR",
+            question: "Find the error in this sentence:\nHe has to gets up early in the morning for his job.",
+            images: [],
+            options: ["has to", "gets", "early", "his job"],
+            correctAnswer: "gets",
+            explanation: "Sau 'has to' động từ phải ở dạng nguyên mẫu -> sửa 'gets' thành 'get'."
+          },
+          {
+            number: 12,
+            type: "MCQ",
+            category: "ERROR",
+            question: "Find the error in this sentence:\nDo your manager have to travel a lot for work?",
+            images: [],
+            options: ["Do", "have to", "travel", "for work"],
+            correctAnswer: "Do",
+            explanation: "'your manager' là chủ ngữ ngôi thứ 3 số ít -> phải dùng 'Does', không dùng 'Do'."
+          },
+          {
+            number: 13,
+            type: "MCQ",
+            category: "ERROR",
+            question: "Find the error in this sentence:\nMy sister doesn't has to wear a uniform at her office.",
+            images: [],
+            options: ["sister", "doesn't", "has", "wear"],
+            correctAnswer: "has",
+            explanation: "Sau trợ động từ 'doesn't' phải dùng 'have to' nguyên mẫu -> sửa 'has' thành 'have'."
+          },
+          {
+            number: 14,
+            type: "MCQ",
+            category: "ERROR",
+            question: "Find the error in this sentence:\nA pilot is a person that helps sick people in a hospital.",
+            images: [],
+            options: ["pilot", "person", "helps", "hospital"],
+            correctAnswer: "pilot",
+            explanation: "Người chữa bệnh ở bệnh viện là 'doctor' (bác sĩ), không phải 'pilot' (phi công)."
+          },
+          {
+            number: 15,
+            type: "MCQ",
+            category: "ORDER",
+            question: "Unscramble the sentence:\nhave / does / to / wear / she / a uniform / ?",
+            images: [],
+            options: [
+              "Does she have to wear a uniform?",
+              "Does she wear have to a uniform?",
+              "She does have to wear a uniform?",
+              "Have she does to wear a uniform?"
+            ],
+            correctAnswer: "Does she have to wear a uniform?",
+            explanation: "Cấu trúc câu hỏi Yes/No với 'have to': Does + S + have to + V-inf + ...?"
+          },
+          {
+            number: 16,
+            type: "MCQ",
+            category: "ORDER",
+            question: "Unscramble the sentence:\nwhat / do / in / you / do / job / your / ?",
+            images: [],
+            options: [
+              "What you do in your job?",
+              "What do you do in your job?",
+              "What do in your job you do?",
+              "Do what you do in your job?"
+            ],
+            correctAnswer: "What do you do in your job?",
+            explanation: "Câu hỏi Wh- ở hiện tại đơn: What + do + S + V-inf + ...?"
+          },
+          {
+            number: 17,
+            type: "FILL_IN_THE_BLANK",
+            question: "Fill in the blank (1 word):\nA person who flies an airplane is a p _ _ _ _.",
+            images: [],
+            options: [],
+            correctAnswer: "pilot",
+            acceptedAnswers: ["pilot"],
+            explanation: "pilot = phi công (người lái máy bay)."
+          },
+          {
+            number: 18,
+            type: "FILL_IN_THE_BLANK",
+            question: "Complete with the correct form of 'have to' (2 words):\nMy dad _______ _______ drive to the office every morning.",
+            images: [],
+            options: [],
+            correctAnswer: "has to",
+            acceptedAnswers: ["has to"],
+            explanation: "'My dad' là chủ ngữ số ít nên chia 'have to' thành 'has to'."
+          },
+          {
+            number: 19,
+            type: "FILL_IN_THE_BLANK",
+            question: "Fill in the blank (1 word):\nIf you want to become a doctor, you need to get a medical d _ _ _ _ _.",
+            images: [],
+            options: [],
+            correctAnswer: "degree",
+            acceptedAnswers: ["degree"],
+            explanation: "Cụm từ cố định (collocation): 'get a degree' = lấy bằng cấp."
+          },
+          {
+            number: 20,
+            type: "FILL_IN_THE_BLANK",
+            question: "Fill in the blank (1 word):\n12:00 am at night is called m _ _ _ _ _ _ _.",
+            images: [],
+            options: [],
+            correctAnswer: "midnight",
+            acceptedAnswers: ["midnight"],
+            explanation: "midnight = nửa đêm (12:00 am)."
+          }
+        ]
+      },
+      {
+        id: "u5_extra",
+        unit: 5,
+        source: "extra",
+        shortName: "Unit 5 · Luyện thêm",
+        title: "Luyện Tập Mở Rộng — Unit 5",
+        gameCode: "PRACTICE-U5",
+        desc: "20 câu mới: Phòng ốc, địa điểm, There is/are, some/any, mệnh lệnh & can/can't",
+        questions: [
+          {
+            number: 1,
+            type: "MCQ",
+            question: "You can put dirty plates and bowls in the ________ to clean them automatically.",
+            images: [],
+            options: ["dishwasher", "washing machine", "fridge", "bookcase"],
+            correctAnswer: "dishwasher",
+            explanation: "dishwasher = máy rửa chén; washing machine = máy giặt quần áo."
+          },
+          {
+            number: 2,
+            type: "MCQ",
+            question: "My clothes are dirty. I need to put them in the ________.",
+            images: [],
+            options: ["coffee machine", "dishwasher", "washing machine", "oven"],
+            correctAnswer: "washing machine",
+            explanation: "washing machine = máy giặt (dùng cho quần áo)."
+          },
+          {
+            number: 3,
+            type: "MCQ",
+            question: "I want to borrow some books and study in a quiet place, so I'm going to the ________.",
+            images: [],
+            options: ["library", "airport", "gym", "grocery store"],
+            correctAnswer: "library",
+            explanation: "library = thư viện (nơi mượn sách và học tập yên tĩnh)."
+          },
+          {
+            number: 4,
+            type: "MCQ",
+            question: "The sofa is ________ the window and the bookcase.",
+            images: [],
+            options: ["in", "on", "between", "under"],
+            correctAnswer: "between",
+            explanation: "Cấu trúc 'between A and B' = ở giữa A và B."
+          },
+          {
+            number: 5,
+            type: "MCQ",
+            question: "________ any milk in the fridge?",
+            images: [],
+            options: ["Is there", "Are there", "There is", "There are"],
+            correctAnswer: "Is there",
+            explanation: "'milk' là danh từ không đếm được -> dùng 'Is there' cho câu hỏi."
+          },
+          {
+            number: 6,
+            type: "MCQ",
+            question: "There ________ a big sofa and two armchairs in my living room.",
+            images: [],
+            options: ["is", "are", "any", "be"],
+            correctAnswer: "is",
+            explanation: "Với 'There is/are', động từ chia theo danh từ gần nhất: 'a big sofa' (số ít) -> dùng 'is'."
+          },
+          {
+            number: 7,
+            type: "MCQ",
+            question: "________ touch that oven! It's very hot!",
+            images: [],
+            options: ["Not", "Don't", "No", "Doesn't"],
+            correctAnswer: "Don't",
+            explanation: "Câu mệnh lệnh phủ định bắt đầu bằng 'Don't + V nguyên mẫu'."
+          },
+          {
+            number: 8,
+            type: "MCQ",
+            question: "Our flight is at 8 am, so we need to go to the ________ early.",
+            images: [],
+            options: ["park", "airport", "hospital", "cafe"],
+            correctAnswer: "airport",
+            explanation: "airport = sân bay (liên quan đến 'flight' = chuyến bay)."
+          },
+          {
+            number: 9,
+            type: "MCQ",
+            category: "DIALOGUE",
+            question: "A: Are there any plants on the balcony?\nB: Yes, ________.",
+            images: [],
+            options: ["there is", "there are", "they are", "there aren't"],
+            correctAnswer: "there are",
+            explanation: "Câu hỏi 'Are there...' -> trả lời khẳng định là 'Yes, there are.'"
+          },
+          {
+            number: 10,
+            type: "MCQ",
+            category: "DIALOGUE",
+            question: "A: Can your brother cook Italian food?\nB: No, he ________, but he can make great coffee.",
+            images: [],
+            options: ["can", "can't", "doesn't", "isn't"],
+            correctAnswer: "can't",
+            explanation: "Câu hỏi với 'Can...' -> trả lời phủ định là 'No, he can't.'"
+          },
+          {
+            number: 11,
+            type: "MCQ",
+            category: "ERROR",
+            question: "Find the mistake:\nThere aren't some cupboards in this small kitchen.",
+            images: [],
+            options: ["aren't", "some", "cupboards", "kitchen"],
+            correctAnswer: "some",
+            explanation: "Trong câu phủ định ('aren't'), phải dùng 'any', không dùng 'some'."
+          },
+          {
+            number: 12,
+            type: "MCQ",
+            category: "ERROR",
+            question: "Find the mistake:\nShe can speaks three languages very well.",
+            images: [],
+            options: ["can", "speaks", "languages", "well"],
+            correctAnswer: "speaks",
+            explanation: "Sau động từ khuyết thiếu 'can' phải dùng V nguyên mẫu -> sửa 'speaks' thành 'speak'."
+          },
+          {
+            number: 13,
+            type: "MCQ",
+            category: "ERROR",
+            question: "Find the mistake:\nThere are a shower and a sink in the bathroom.",
+            images: [],
+            options: ["are", "a shower", "sink", "in"],
+            correctAnswer: "are",
+            explanation: "Danh từ đứng ngay sau là 'a shower' (số ít) -> phải dùng 'There is'."
+          },
+          {
+            number: 14,
+            type: "MCQ",
+            category: "ERROR",
+            question: "Find the mistake:\nAre quiet! The baby is sleeping in the bedroom.",
+            images: [],
+            options: ["Are", "quiet", "sleeping", "bedroom"],
+            correctAnswer: "Are",
+            explanation: "Câu mệnh lệnh với tính từ phải dùng 'Be + adj' ('Be quiet!'), không dùng 'Are'."
+          },
+          {
+            number: 15,
+            type: "MCQ",
+            category: "ORDER",
+            question: "Unscramble the sentence:\nany / there / chairs / are / the kitchen / in / ?",
+            images: [],
+            options: [
+              "Are there any chairs in the kitchen?",
+              "There are any chairs in the kitchen?",
+              "Are any chairs there in the kitchen?",
+              "Are there chairs any in the kitchen?"
+            ],
+            correctAnswer: "Are there any chairs in the kitchen?",
+            explanation: "Câu hỏi số nhiều với There are: Are there + any + N(số nhiều) + nơi chốn?"
+          },
+          {
+            number: 16,
+            type: "MCQ",
+            category: "ORDER",
+            question: "Unscramble the sentence:\ncan't / play / he / soccer / very well / .",
+            images: [],
+            options: [
+              "He play can't soccer very well.",
+              "He can't play soccer very well.",
+              "Can't he play soccer very well.",
+              "He can't very well play soccer."
+            ],
+            correctAnswer: "He can't play soccer very well.",
+            explanation: "Trật tự câu phủ định với can't: S + can't + V-inf + O + trạng từ."
+          },
+          {
+            number: 17,
+            type: "FILL_IN_THE_BLANK",
+            question: "Fill in the blank with 'some' or 'any':\nAre there ______ trees in your yard?",
+            images: [],
+            options: [],
+            correctAnswer: "any",
+            acceptedAnswers: ["any"],
+            explanation: "Trong câu hỏi (Are there...?), ta dùng 'any' trước danh từ số nhiều/không đếm được."
+          },
+          {
+            number: 18,
+            type: "FILL_IN_THE_BLANK",
+            question: "Fill in the blank (1 word):\nWe keep milk, vegetables, and cold drinks inside the f _ _ _ _ _.",
+            images: [],
+            options: [],
+            correctAnswer: "fridge",
+            acceptedAnswers: ["fridge", "refrigerator"],
+            explanation: "fridge = tủ lạnh."
+          },
+          {
+            number: 19,
+            type: "FILL_IN_THE_BLANK",
+            question: "Fill in the blank (1 word):\n______ careful when you cross the street!",
+            images: [],
+            options: [],
+            correctAnswer: "Be",
+            acceptedAnswers: ["be"],
+            explanation: "Câu mệnh lệnh với tính từ 'careful' bắt đầu bằng 'Be' -> 'Be careful!'."
+          },
+          {
+            number: 20,
+            type: "FILL_IN_THE_BLANK",
+            question: "Fill in the blank (1 word):\nShe can swim, but she ______ ride a bike.",
+            images: [],
+            options: [],
+            correctAnswer: "can't",
+            acceptedAnswers: ["can't", "cannot", "can not"],
+            explanation: "Vế sau có liên từ tương phản 'but' -> dùng dạng phủ định 'can't'."
+          }
+        ]
+      },
+      {
+        id: "u6_extra",
+        unit: 6,
+        source: "extra",
+        shortName: "Unit 6 · Luyện thêm",
+        title: "Luyện Tập Mở Rộng — Unit 6",
+        gameCode: "PRACTICE-U6",
+        desc: "20 câu mới: Giải trí, Quá khứ đơn (was/were, V-ed/V2, didn't/Did), dấu hiệu thời gian",
+        questions: [
+          {
+            number: 1,
+            type: "MCQ",
+            question: "We went to a rock ________ last Saturday and listened to our favorite band.",
+            images: [],
+            options: ["concert", "exhibit", "comedy show", "movie theater"],
+            correctAnswer: "concert",
+            explanation: "concert = buổi hòa nhạc (nghe ban nhạc biểu diễn trực tiếp)."
+          },
+          {
+            number: 2,
+            type: "MCQ",
+            question: "My parents went to the ________ to watch a famous Shakespeare play.",
+            images: [],
+            options: ["soccer game", "theater", "exhibit", "festival"],
+            correctAnswer: "theater",
+            explanation: "theater = nhà hát (nơi xem kịch 'play'); movie theater = rạp chiếu phim."
+          },
+          {
+            number: 3,
+            type: "MCQ",
+            question: "I sent you an email three days ________. Did you receive it?",
+            images: [],
+            options: ["last", "in", "ago", "yesterday"],
+            correctAnswer: "ago",
+            explanation: "Khoảng thời gian + 'ago' (three days ago = cách đây 3 ngày)."
+          },
+          {
+            number: 4,
+            type: "MCQ",
+            question: "They ________ a new car last month.",
+            images: [],
+            options: ["buy", "buyed", "bought", "buying"],
+            correctAnswer: "bought",
+            explanation: "Quá khứ bất quy tắc của 'buy' là 'bought' (không phải 'buyed')."
+          },
+          {
+            number: 5,
+            type: "MCQ",
+            question: "My teacher ________ English in Japan ten years ago.",
+            images: [],
+            options: ["teached", "taught", "teach", "teaches"],
+            correctAnswer: "taught",
+            explanation: "Quá khứ bất quy tắc của 'teach' là 'taught'."
+          },
+          {
+            number: 6,
+            type: "MCQ",
+            question: "We ________ go to the festival because it rained heavily.",
+            images: [],
+            options: ["didn't", "wasn't", "weren't", "don't"],
+            correctAnswer: "didn't",
+            explanation: "Phủ định quá khứ đơn với động từ thường ('go') dùng 'didn't + V-inf'."
+          },
+          {
+            number: 7,
+            type: "MCQ",
+            question: "The tickets ________ very expensive, so we bought four of them.",
+            images: [],
+            options: ["wasn't", "weren't", "didn't", "aren't"],
+            correctAnswer: "weren't",
+            explanation: "'The tickets' là số nhiều + tính từ 'expensive' trong quá khứ -> dùng 'weren't'."
+          },
+          {
+            number: 8,
+            type: "MCQ",
+            category: "DIALOGUE",
+            question: "A: Did you enjoy the comedy show last night?\nB: Yes, ________. It was hilarious!",
+            images: [],
+            options: ["I did", "I was", "I enjoyed", "it did"],
+            correctAnswer: "I did",
+            explanation: "Câu hỏi 'Did you...?' -> trả lời ngắn khẳng định là 'Yes, I did.'"
+          },
+          {
+            number: 9,
+            type: "MCQ",
+            category: "DIALOGUE",
+            question: "A: Were your friends at the soccer game yesterday?\nB: No, ________. They stayed at home.",
+            images: [],
+            options: ["they didn't", "they wasn't", "they weren't", "we weren't"],
+            correctAnswer: "they weren't",
+            explanation: "Câu hỏi 'Were your friends...?' -> trả lời phủ định là 'No, they weren't.'"
+          },
+          {
+            number: 10,
+            type: "MCQ",
+            category: "DIALOGUE",
+            question: "A: What ________ you ________ at the exhibit?\nB: We saw amazing paintings and sculptures.",
+            images: [],
+            options: ["did - saw", "did - see", "were - see", "do - saw"],
+            correctAnswer: "did - see",
+            explanation: "Câu hỏi quá khứ đơn với động từ thường: Wh- + did + S + V nguyên mẫu ('see')."
+          },
+          {
+            number: 11,
+            type: "MCQ",
+            category: "ERROR",
+            question: "Find the error in this sentence:\nShe didn't went to the movie theater with us yesterday.",
+            images: [],
+            options: ["didn't", "went", "with us", "yesterday"],
+            correctAnswer: "went",
+            explanation: "Sau 'didn't' động từ phải về nguyên mẫu -> sửa 'went' thành 'go'."
+          },
+          {
+            number: 12,
+            type: "MCQ",
+            category: "ERROR",
+            question: "Find the error in this sentence:\nWe staied at a nice hotel during the music festival.",
+            images: [],
+            options: ["staied", "nice hotel", "during", "festival"],
+            correctAnswer: "staied",
+            explanation: "Động từ 'stay' có nguyên âm 'a' trước 'y' nên giữ nguyên 'y' thêm '-ed' -> 'stayed'."
+          },
+          {
+            number: 13,
+            type: "MCQ",
+            category: "ERROR",
+            question: "Find the error in this sentence:\nWas your parents at home last night?",
+            images: [],
+            options: ["Was", "parents", "at home", "last night"],
+            correctAnswer: "Was",
+            explanation: "'your parents' là chủ ngữ số nhiều -> phải dùng 'Were', không dùng 'Was'."
+          },
+          {
+            number: 14,
+            type: "MCQ",
+            category: "ERROR",
+            question: "Find the error in this sentence:\nI visited a great movie last weekend at the art exhibit.",
+            images: [],
+            options: ["visited", "movie", "last weekend", "exhibit"],
+            correctAnswer: "movie",
+            explanation: "Ở 'art exhibit' (triển lãm nghệ thuật) người ta xem tranh/điêu khắc ('paintings/sculptures'), không phải 'movie'."
+          },
+          {
+            number: 15,
+            type: "MCQ",
+            category: "ORDER",
+            question: "Unscramble the sentence:\ndid / you / the / go / to / concert / last night / ?",
+            images: [],
+            options: [
+              "Did you go to the concert last night?",
+              "Did go you to the concert last night?",
+              "You did go to the concert last night?",
+              "Did you went to the concert last night?"
+            ],
+            correctAnswer: "Did you go to the concert last night?",
+            explanation: "Cấu trúc câu hỏi Yes/No quá khứ đơn: Did + S + V-inf + ...?"
+          },
+          {
+            number: 16,
+            type: "MCQ",
+            category: "ORDER",
+            question: "Unscramble the sentence:\nwhere / yesterday / were / they / afternoon / ?",
+            images: [],
+            options: [
+              "Where they were yesterday afternoon?",
+              "Where were they yesterday afternoon?",
+              "Were where they yesterday afternoon?",
+              "Where did they were yesterday afternoon?"
+            ],
+            correctAnswer: "Where were they yesterday afternoon?",
+            explanation: "Câu hỏi Wh- với 'to be' ở quá khứ: Where + were + S + thời gian?"
+          },
+          {
+            number: 17,
+            type: "FILL_IN_THE_BLANK",
+            question: "Write the Past Simple form of 'study' (1 word):\nHe ________ hard for the exam last night.",
+            images: [],
+            options: [],
+            correctAnswer: "studied",
+            acceptedAnswers: ["studied"],
+            explanation: "'study' kết thúc bằng phụ âm + 'y' -> đổi 'y' thành 'i' rồi thêm '-ed': 'studied'."
+          },
+          {
+            number: 18,
+            type: "FILL_IN_THE_BLANK",
+            question: "Write the Past Simple form of 'take' (1 word):\nWe ________ a taxi to the restaurant.",
+            images: [],
+            options: [],
+            correctAnswer: "took",
+            acceptedAnswers: ["took"],
+            explanation: "Quá khứ bất quy tắc của 'take' là 'took' (không phải 'taked')."
+          },
+          {
+            number: 19,
+            type: "FILL_IN_THE_BLANK",
+            question: "Fill in the blank with 'was' or 'were':\nMy friends and I ________ at the festival yesterday.",
+            images: [],
+            options: [],
+            correctAnswer: "were",
+            acceptedAnswers: ["were"],
+            explanation: "'My friends and I' = We (số nhiều) -> dùng 'were'."
+          },
+          {
+            number: 20,
+            type: "FILL_IN_THE_BLANK",
+            question: "Fill in the blank with 'in', 'last', or 'ago':\nShe graduated from college ________ 2022.",
+            images: [],
+            options: [],
+            correctAnswer: "in",
+            acceptedAnswers: ["in"],
+            explanation: "Trước năm (2022, 1950s...) luôn dùng giới từ 'in'."
+          }
+        ]
+      },
+
+      // ---------------- CHALLENGE / LEVEL-UP DECKS (30 NEW QUESTIONS) ----------------
+      {
+        id: "challenge_reading",
+        unit: 0,
+        source: "challenge",
+        shortName: "🔥 Nâng cao · Đọc hiểu",
+        title: "Section 1: Đọc hiểu & Suy luận",
+        gameCode: "LEVELUP-READ",
+        desc: "10 câu đọc đoạn văn, email & lịch trình (bám từ vựng Unit 4–6, tìm thông tin đúng/sai & suy luận)",
+        questions: [
+          {
+            number: 1,
+            type: "MCQ",
+            category: "READING",
+            unitOverride: 4,
+            passage: "Hi, I'm Minh. I work as a journalist for an online magazine. Unlike my brother, who works nine to five in an office and wears a uniform, I work from home three days a week. I don't have to get up early in the morning, but I often have to interview people late in the afternoon and finish my articles before midnight.",
+            question: "Which statement is TRUE about Minh?",
+            images: [],
+            options: [
+              "He has to wear a uniform every day.",
+              "He works at home part of the week.",
+              "He works from nine to five in an office.",
+              "He always finishes work at noon."
+            ],
+            correctAnswer: "He works at home part of the week.",
+            explanation: "Bài đọc ghi 'I work from home three days a week' (làm ở nhà 3 ngày/tuần = một phần trong tuần)."
+          },
+          {
+            number: 2,
+            type: "MCQ",
+            category: "READING",
+            unitOverride: 4,
+            passage: "Hi, I'm Minh. I work as a journalist for an online magazine. Unlike my brother, who works nine to five in an office and wears a uniform, I work from home three days a week. I don't have to get up early in the morning, but I often have to interview people late in the afternoon and finish my articles before midnight.",
+            question: "Which statement is NOT true according to the text?",
+            images: [],
+            options: [
+              "Minh's brother works nine to five.",
+              "Minh writes articles for an online magazine.",
+              "Minh has to wake up very early every morning.",
+              "Minh sometimes works until nearly midnight."
+            ],
+            correctAnswer: "Minh has to wake up very early every morning.",
+            explanation: "Bài đọc nói rõ 'I don't have to get up early in the morning' -> câu C sai (NOT true)."
+          },
+          {
+            number: 3,
+            type: "MCQ",
+            category: "READING",
+            unitOverride: 4,
+            passage: "JOB AD: Bright Smile Clinic is looking for a full-time dentist and a part-time sales clerk for our reception desk. Applicants for the dentist position must have a medical degree and at least two years of experience. All staff have to work from 8 am to 5 pm, Monday to Friday. No weekend work!",
+            question: "What does a dentist applicant need for this job?",
+            images: [],
+            options: [
+              "Only part-time availability",
+              "A degree and two years of experience",
+              "To work on Saturdays and Sundays",
+              "To work from home"
+            ],
+            correctAnswer: "A degree and two years of experience",
+            explanation: "Quảng cáo ghi: 'Applicants for the dentist position must have a medical degree and at least two years of experience.'"
+          },
+          {
+            number: 4,
+            type: "MCQ",
+            category: "READING",
+            unitOverride: 5,
+            passage: "Welcome to our new apartment! It's small, but very bright. There is a cozy living room with two green plants next to the window and a tall bookcase between the sofa and the TV. The kitchen doesn't have a dishwasher, so we wash plates by hand, but there is a modern coffee machine and a big fridge. Unfortunately, there aren't any trees because there is no yard.",
+            question: "Why do they wash plates by hand?",
+            images: [],
+            options: [
+              "Because the fridge is too big.",
+              "Because there isn't a dishwasher in the kitchen.",
+              "Because there is no sink in the kitchen.",
+              "Because the apartment has no kitchen."
+            ],
+            correctAnswer: "Because there isn't a dishwasher in the kitchen.",
+            explanation: "Đoạn văn nói 'The kitchen doesn't have a dishwasher, so we wash plates by hand'."
+          },
+          {
+            number: 5,
+            type: "MCQ",
+            category: "READING",
+            unitOverride: 5,
+            passage: "Welcome to our new apartment! It's small, but very bright. There is a cozy living room with two green plants next to the window and a tall bookcase between the sofa and the TV. The kitchen doesn't have a dishwasher, so we wash plates by hand, but there is a modern coffee machine and a big fridge. Unfortunately, there aren't any trees because there is no yard.",
+            question: "Where is the bookcase located?",
+            images: [],
+            options: [
+              "Under the window",
+              "In the yard",
+              "Between the sofa and the TV",
+              "Next to the coffee machine"
+            ],
+            correctAnswer: "Between the sofa and the TV",
+            explanation: "Chi tiết trực tiếp trong bài: 'a tall bookcase between the sofa and the TV'."
+          },
+          {
+            number: 6,
+            type: "MCQ",
+            category: "READING",
+            unitOverride: 5,
+            passage: "Memo from Anna to Ben:\n\"Ben, there's nothing in the fridge for dinner tonight. Can you go to the grocery store after you leave the gym? Don't buy any apples because there are some on the dining room table. Also, be careful on your bike—it's raining outside!\"",
+            question: "What should Ben NOT buy at the grocery store?",
+            images: [],
+            options: [
+              "Dinner food",
+              "Apples",
+              "Coffee",
+              "Anything for the fridge"
+            ],
+            correctAnswer: "Apples",
+            explanation: "Anna dặn 'Don't buy any apples because there are some on the dining room table'."
+          },
+          {
+            number: 7,
+            type: "MCQ",
+            category: "READING",
+            unitOverride: 6,
+            passage: "Last weekend was amazing! On Saturday afternoon, my friends and I visited an art exhibit downtown and saw incredible sculptures. In the evening, we wanted to go to a comedy show, but the tickets were sold out. Instead, we took a taxi to a street festival with live music, delicious food, and dancing. We didn't get home until 11:30 pm!",
+            question: "Why didn't they go to the comedy show?",
+            images: [],
+            options: [
+              "Because they hate comedy shows.",
+              "Because it rained heavily.",
+              "Because there were no tickets left.",
+              "Because they couldn't find a taxi."
+            ],
+            correctAnswer: "Because there were no tickets left.",
+            explanation: "'the tickets were sold out' = vé đã bán hết = 'there were no tickets left'."
+          },
+          {
+            number: 8,
+            type: "MCQ",
+            category: "READING",
+            unitOverride: 6,
+            passage: "Last weekend was amazing! On Saturday afternoon, my friends and I visited an art exhibit downtown and saw incredible sculptures. In the evening, we wanted to go to a comedy show, but the tickets were sold out. Instead, we took a taxi to a street festival with live music, delicious food, and dancing. We didn't get home until 11:30 pm!",
+            question: "In what order did they do these activities on Saturday?",
+            images: [],
+            options: [
+              "Festival → Art exhibit → Comedy show",
+              "Art exhibit → Took a taxi → Street festival",
+              "Comedy show → Art exhibit → Street festival",
+              "Street festival → Took a taxi → Art exhibit"
+            ],
+            correctAnswer: "Art exhibit → Took a taxi → Street festival",
+            explanation: "Chiều thứ Bảy đi art exhibit -> tối không có vé comedy show nên bắt taxi (took a taxi) đi street festival."
+          },
+          {
+            number: 9,
+            type: "MCQ",
+            category: "READING",
+            unitOverride: 6,
+            passage: "Review of 'Starlight' (2022):\n\"I watched this superhero film at the movie theater two weeks ago with my little brother. The special effects were fantastic, and the movie won three big awards last year. However, the story was a bit too long—almost three hours—so my brother fell asleep!\"",
+            question: "What did the writer NOT like about the movie?",
+            images: [],
+            options: [
+              "The special effects",
+              "The length of the story",
+              "The movie theater",
+              "The awards it won"
+            ],
+            correctAnswer: "The length of the story",
+            explanation: "'the story was a bit too long—almost three hours' = độ dài của câu chuyện (length of the story)."
+          },
+          {
+            number: 10,
+            type: "MCQ",
+            category: "READING",
+            unitOverride: 6,
+            passage: "Email from Lisa:\n\"Dear Grandma, thank you for the birthday letter you sent me last week! I wasn't at home yesterday because I studied all day at the library for my history test. Tonight I'm finally free, so I'm going to a rock concert with my colleagues!\"",
+            question: "Why wasn't Lisa at home yesterday?",
+            images: [],
+            options: [
+              "She went to a rock concert.",
+              "She visited her grandma.",
+              "She studied at the library for a test.",
+              "She worked late with her colleagues."
+            ],
+            correctAnswer: "She studied at the library for a test.",
+            explanation: "Email ghi: 'I wasn't at home yesterday because I studied all day at the library for my history test.'"
+          }
+        ]
+      },
+      {
+        id: "challenge_traps",
+        unit: 0,
+        source: "challenge",
+        shortName: "🔥 Nâng cao · Săn bẫy",
+        title: "Section 2: Săn bẫy Ngữ pháp & Viết lại câu",
+        gameCode: "LEVELUP-TRAPS",
+        desc: "10 câu khó hơn: Bẫy phối hợp thì, viết lại câu đồng nghĩa & chọn câu đúng ngữ pháp hoàn toàn",
+        questions: [
+          {
+            number: 1,
+            type: "MCQ",
+            category: "REWRITE",
+            unitOverride: 4,
+            question: "Choose the sentence that has the CLOSEST meaning:\n\"It isn't necessary for Lan to work on Sundays.\"",
+            images: [],
+            options: [
+              "Lan doesn't have to work on Sundays.",
+              "Lan can't work on Sundays.",
+              "Lan has to work on Sundays.",
+              "Lan didn't work on Sundays."
+            ],
+            correctAnswer: "Lan doesn't have to work on Sundays.",
+            explanation: "'It isn't necessary for sb to do sth' (không cần thiết phải làm gì) = 'don't / doesn't have to + V-inf'."
+          },
+          {
+            number: 2,
+            type: "MCQ",
+            category: "REWRITE",
+            unitOverride: 5,
+            question: "Choose the sentence that has the CLOSEST meaning:\n\"There aren't any students in the classroom.\"",
+            images: [],
+            options: [
+              "There is no one in the classroom.",
+              "There isn't no one in the classroom.",
+              "There are no one in the classroom.",
+              "There is some students in the classroom."
+            ],
+            correctAnswer: "There is no one in the classroom.",
+            explanation: "'no one' đi với động từ số ít khẳng định ('There is no one') — không dùng phủ định kép 'isn't no one'."
+          },
+          {
+            number: 3,
+            type: "MCQ",
+            category: "REWRITE",
+            unitOverride: 6,
+            question: "Choose the sentence that has the CLOSEST meaning:\n\"My parents bought this house in 2016.\" (Assume this year is 2026)",
+            images: [],
+            options: [
+              "My parents bought this house ten years ago.",
+              "My parents buy this house ten years ago.",
+              "My parents bought this house last ten years.",
+              "My parents didn't buy this house ten years ago."
+            ],
+            correctAnswer: "My parents bought this house ten years ago.",
+            explanation: "Từ 2016 đến 2026 là 10 năm -> 'in 2016' tương đương 'ten years ago' (vẫn giữ động từ quá khứ 'bought')."
+          },
+          {
+            number: 4,
+            type: "MCQ",
+            unitOverride: 6,
+            question: "Usually I ________ the bus to work, but yesterday I ________ a taxi because I woke up late.",
+            images: [],
+            options: [
+              "take - took",
+              "took - took",
+              "take - taked",
+              "takes - took"
+            ],
+            correctAnswer: "take - took",
+            explanation: "Bẫy phối hợp 2 thì: vế 1 có 'Usually' -> Hiện tại đơn ('take'); vế 2 có 'yesterday' -> Quá khứ đơn ('took')."
+          },
+          {
+            number: 5,
+            type: "MCQ",
+            unitOverride: 4,
+            question: "Every mechanic in our company ________ wear safety gloves, and they ________ start work at 7 am.",
+            images: [],
+            options: [
+              "have to - has to",
+              "has to - have to",
+              "has to - has to",
+              "have to - have to"
+            ],
+            correctAnswer: "has to - have to",
+            explanation: "'Every mechanic' luôn là chủ ngữ SỐ ÍT -> 'has to'; còn 'they' là số nhiều -> 'have to'."
+          },
+          {
+            number: 6,
+            type: "MCQ",
+            unitOverride: 5,
+            question: "There ________ some water on the floor, so ________ careful when you walk in!",
+            images: [],
+            options: [
+              "are - be",
+              "is - be",
+              "is - are",
+              "are - do"
+            ],
+            correctAnswer: "is - be",
+            explanation: "'water' là danh từ không đếm được -> dùng 'There is'; vế sau là câu mệnh lệnh -> 'be careful!'."
+          },
+          {
+            number: 7,
+            type: "MCQ",
+            category: "ERROR",
+            unitOverride: 6,
+            question: "Which sentence is 100% GRAMMATICALLY CORRECT?",
+            images: [],
+            options: [
+              "Did she studied English with her colleagues last night?",
+              "She didn't send the email two days ago.",
+              "Were your sister at the movie theater yesterday?",
+              "He buyed a new coffee machine in last month."
+            ],
+            correctAnswer: "She didn't send the email two days ago.",
+            explanation: "A sai ('studied' -> 'study'); C sai ('Were' -> 'Was'); D sai ('buyed' -> 'bought', bỏ 'in' trước 'last month'). Chỉ B đúng hoàn toàn!"
+          },
+          {
+            number: 8,
+            type: "MCQ",
+            category: "ERROR",
+            unitOverride: 5,
+            question: "Which sentence is 100% GRAMMATICALLY CORRECT?",
+            images: [],
+            options: [
+              "Can your brother swims across that lake?",
+              "There are a fridge and two cupboards in the kitchen.",
+              "There isn't any milk, so let's go to the grocery store.",
+              "Don't sitting on that broken chair!"
+            ],
+            correctAnswer: "There isn't any milk, so let's go to the grocery store.",
+            explanation: "A sai ('swims' -> 'swim'); B sai ('There are' -> 'There is' theo 'a fridge'); D sai ('Don't sitting' -> 'Don't sit')."
+          },
+          {
+            number: 9,
+            type: "MCQ",
+            unitOverride: 4,
+            question: "A: Why ________ your friend ________ to get a new degree?\nB: Because he wants to become a doctor.",
+            images: [],
+            options: [
+              "does - have",
+              "does - has",
+              "do - have",
+              "is - have"
+            ],
+            correctAnswer: "does - have",
+            explanation: "'your friend' là số ít -> trợ động từ 'does', theo sau luôn là 'have' nguyên mẫu ('does your friend have to...')."
+          },
+          {
+            number: 10,
+            type: "MCQ",
+            unitOverride: 6,
+            question: "When I ________ a student, I ________ afford a car, so I walked everywhere.",
+            images: [],
+            options: [
+              "was - couldn't",
+              "were - can't",
+              "was - didn't can",
+              "am - couldn't"
+            ],
+            correctAnswer: "was - couldn't",
+            explanation: "Kể về quá khứ ('walked'): 'I was a student' và phủ định của 'can' trong quá khứ là 'couldn't' (KHÔNG nói 'didn't can')."
+          }
+        ]
+      },
+      {
+        id: "challenge_speed",
+        unit: 0,
+        source: "challenge",
+        shortName: "🔥 Nâng cao · Phản xạ",
+        title: "Section 3: Phản xạ Điền từ & Hội thoại",
+        gameCode: "LEVELUP-SPEED",
+        desc: "10 câu thử thách ghi nhớ chính tả từ vựng khó & điền cặp động từ/giới từ không có gợi ý A/B/C/D",
+        questions: [
+          {
+            number: 1,
+            type: "FILL_IN_THE_BLANK",
+            unitOverride: 4,
+            question: "Spell the exact word (1 word):\nPeople who work together with you in the same office or company are your c _ _ _ _ _ _ _ _ _.",
+            images: [],
+            options: [],
+            correctAnswer: "colleagues",
+            acceptedAnswers: ["colleagues", "colleague"],
+            explanation: "colleagues = đồng nghiệp (chú ý chính tả: c-o-l-l-e-a-g-u-e-s)."
+          },
+          {
+            number: 2,
+            type: "FILL_IN_THE_BLANK",
+            unitOverride: 6,
+            question: "Spell the exact word (1 word):\nAn event where you can see paintings and sculptures is an e _ _ _ _ _ _.",
+            images: [],
+            options: [],
+            correctAnswer: "exhibit",
+            acceptedAnswers: ["exhibit", "exhibition"],
+            explanation: "exhibit (hoặc exhibition) = buổi triển lãm nghệ thuật."
+          },
+          {
+            number: 3,
+            type: "FILL_IN_THE_BLANK",
+            unitOverride: 5,
+            question: "Spell the exact adjective (1 word):\nSomeone who goes to the gym every day and loves sports is very a _ _ _ _ _ _ _.",
+            images: [],
+            options: [],
+            correctAnswer: "athletic",
+            acceptedAnswers: ["athletic"],
+            explanation: "athletic = khỏe khoắn, yêu thể thao (từ vựng xuất hiện ở câu 17 Unit 5)."
+          },
+          {
+            number: 4,
+            type: "FILL_IN_THE_BLANK",
+            unitOverride: 6,
+            question: "Write the Past Simple form of 'teach' (1 word):\nTwenty years ago, Mr. Nam ________ history at this college.",
+            images: [],
+            options: [],
+            correctAnswer: "taught",
+            acceptedAnswers: ["taught"],
+            explanation: "Quá khứ bất quy tắc của 'teach' là 'taught' (chú ý chính tả: t-a-u-g-h-t)."
+          },
+          {
+            number: 5,
+            type: "FILL_IN_THE_BLANK",
+            unitOverride: 6,
+            question: "Write the Past Simple form of 'buy' (1 word):\nMy grandparents ________ their first TV in the 1950s.",
+            images: [],
+            options: [],
+            correctAnswer: "bought",
+            acceptedAnswers: ["bought"],
+            explanation: "Quá khứ bất quy tắc của 'buy' là 'bought' (không phải 'buyed')."
+          },
+          {
+            number: 6,
+            type: "FILL_IN_THE_BLANK",
+            unitOverride: 5,
+            question: "Fill in the preposition (1 word):\nThe coffee shop is ________ the library and the park.",
+            images: [],
+            options: [],
+            correctAnswer: "between",
+            acceptedAnswers: ["between"],
+            explanation: "Ở giữa 2 địa điểm (A and B) luôn dùng 'between'."
+          },
+          {
+            number: 7,
+            type: "FILL_IN_THE_BLANK",
+            unitOverride: 4,
+            question: "Fill in the missing auxiliary + verb (3 words):\nShe works from home, so she ________ ________ ________ drive to work.",
+            images: [],
+            options: [],
+            correctAnswer: "doesn't have to",
+            acceptedAnswers: ["doesn't have to", "does not have to"],
+            explanation: "Phủ định của 'has to' với chủ ngữ 'she' là 'doesn't have to'."
+          },
+          {
+            number: 8,
+            type: "MCQ",
+            category: "DIALOGUE",
+            unitOverride: 6,
+            question: "A: Did you stay at home last night?\nB: No, I didn't. I went to a comedy show!\nA: Really? ____________________________?",
+            images: [],
+            options: [
+              "Was it funny",
+              "Did it funny",
+              "Were it funny",
+              "Is it funny yesterday"
+            ],
+            correctAnswer: "Was it funny",
+            explanation: "'funny' là tính từ trong quá khứ (chủ ngữ 'it') -> phải hỏi bằng 'Was it funny?' (không dùng 'Did')."
+          },
+          {
+            number: 9,
+            type: "MCQ",
+            category: "DIALOGUE",
+            unitOverride: 5,
+            question: "A: Excuse me, is there a grocery store near here?\nB: Yes, there's one right ________ the cafe.\nA: Thanks! Can I walk there?\nB: Sure, it's only two minutes away.",
+            images: [],
+            options: [
+              "next to",
+              "between",
+              "under",
+              "in"
+            ],
+            correctAnswer: "next to",
+            explanation: "Chỉ có 1 địa điểm phía sau ('the cafe') -> dùng 'next to' (cạnh bên), không dùng 'between' (cần 2 địa điểm)."
+          },
+          {
+            number: 10,
+            type: "MCQ",
+            category: "DIALOGUE",
+            unitOverride: 4,
+            question: "A: What does your brother do?\nB: He's a sales clerk at a clothing store.\nA: ____________________________?\nB: No, he only works part time on weekends.",
+            images: [],
+            options: [
+              "Does he work full time",
+              "Does he works full time",
+              "Is he work full time",
+              "Do he work full time"
+            ],
+            correctAnswer: "Does he work full time",
+            explanation: "Câu trả lời là 'No, he only works part time' -> câu hỏi tương ứng là 'Does he work full time?'."
+          }
+        ]
+      }
+    ];
+
+    // Flatten all questions with deck metadata
+    const ALL_QUESTIONS = QUIZ_DECKS.flatMap(deck =>
+      deck.questions.map(q => ({
+        ...q,
+        deckId: deck.id,
+        unit: q.unitOverride || deck.unit,
+        source: deck.source,
+        deckShort: deck.shortName,
+        deckTitle: deck.title,
+        uid: `${deck.id}_${q.number}`
+      }))
+    );
+
+    // =========================================================
+    // STATE & STORAGE
+    // =========================================================
+    const STORAGE_KEY = "ent2127_quiz_best_v3";
+    let bestScores = {};
+    try {
+      bestScores = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+    } catch (_) {}
+
+    let soundEnabled = true;
+    let activeLobbySection = "challenge";
+    let selectedDeckId = "all_challenge";
+    let studyFilter = "all";
+    let studyBlurAnswers = false;
+
+    let session = {
+      deckId: "all_challenge",
+      questions: [],
+      index: 0,
+      score: 0,
+      streak: 0,
+      maxStreak: 0,
+      answered: false,
+      history: [],
+      startTime: 0,
+      timerSeconds: 0,
+      timeLeft: 0,
+      timerInterval: null,
+      autoNextTimeout: null,
+      currentOptions: []
+    };
+
+    // =========================================================
+    // WEB AUDIO SOUND EFFECTS
+    // =========================================================
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      return audioCtx;
+    }
+
+    function playTone(freqs, duration = 0.14, type = "sine", gainVal = 0.08) {
+      if (!soundEnabled) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      if (ctx.state === "suspended") ctx.resume();
+      const now = ctx.currentTime;
+      freqs.forEach((f, idx) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(f, now + idx * 0.08);
+        gain.gain.setValueAtTime(gainVal, now + idx * 0.08);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + idx * 0.08);
+        osc.stop(now + idx * 0.08 + duration);
+      });
+    }
+
+    function playCorrectSound() { playTone([523.25, 659.25, 783.99], 0.16, "triangle", 0.09); }
+    function playWrongSound() { playTone([260, 200], 0.2, "sawtooth", 0.06); }
+    function playFinishSound() { playTone([523.25, 659.25, 783.99, 1046.5], 0.22, "triangle", 0.09); }
+
+    // =========================================================
+    // HELPERS
+    // =========================================================
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function getQuestionTypeBadge(q) {
+      if (q.type === "FILL_IN_THE_BLANK") return { label: "Điền từ", cls: "t-fib" };
+      if (q.category === "READING") return { label: "Đọc hiểu", cls: "t-reading" };
+      if (q.category === "REWRITE") return { label: "Viết lại câu", cls: "t-rewrite" };
+      if (q.category === "ERROR") return { label: "Tìm lỗi sai", cls: "t-error" };
+      if (q.category === "ORDER") return { label: "Sắp xếp câu", cls: "t-order" };
+      if (q.category === "DIALOGUE") return { label: "Hội thoại", cls: "t-dialogue" };
+      return { label: "Trắc nghiệm", cls: "" };
+    }
+
+    function getQuestionsForDeckId(deckId) {
+      if (deckId === "all_150") return [...ALL_QUESTIONS];
+      if (deckId === "all_challenge") return ALL_QUESTIONS.filter(q => q.source === "challenge");
+      if (deckId === "all_original") return ALL_QUESTIONS.filter(q => q.source === "original");
+      if (deckId === "all_extra") return ALL_QUESTIONS.filter(q => q.source === "extra");
+      if (deckId === "unit_4_all") return ALL_QUESTIONS.filter(q => q.unit === 4);
+      if (deckId === "unit_5_all") return ALL_QUESTIONS.filter(q => q.unit === 5);
+      if (deckId === "unit_6_all") return ALL_QUESTIONS.filter(q => q.unit === 6);
+      return ALL_QUESTIONS.filter(q => q.deckId === deckId);
+    }
+
+    function showScreen(screenId) {
+      ["lobbyScreen", "quizScreen", "resultScreen", "studyScreen"].forEach(id => {
+        document.getElementById(id).classList.toggle("hidden", id !== screenId);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // =========================================================
+    // RENDER LOBBY DECKS BY SECTION
+    // =========================================================
+    function renderDeckCardHtml(d, theme = "primary", isMega = false) {
+      const best = bestScores[d.id];
+      const bestHtml = best !== undefined
+        ? `<div class="deck-best"><span>🏆 Cao nhất: ${best}%</span><span>✓</span></div>`
+        : `<div class="deck-best" style="color:var(--text-muted)"><span>Chưa làm bộ này</span></div>`;
+
+      const themeCls = theme === "extra" ? "extra-theme" : (theme === "challenge" ? "challenge-theme" : "");
+      const classes = [
+        "deck-card",
+        themeCls,
+        isMega ? "mega-card" : "",
+        selectedDeckId === d.id ? "selected" : ""
+      ].filter(Boolean).join(" ");
+
+      if (isMega) {
+        return `
+          <button type="button" class="${classes}" data-deck="${d.id}">
+            <div>
+              <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px;">
+                <span class="deck-tag">${escapeHtml(d.shortName)}</span>
+                <span class="deck-count">${d.count} câu</span>
+              </div>
+              <div class="deck-name" style="font-size:17px;">${escapeHtml(d.title)}</div>
+              <div class="deck-meta">${escapeHtml(d.desc)}</div>
+            </div>
+            <div style="font-size:13px; font-weight:700; color:${best !== undefined ? "var(--success)" : "var(--text-muted)"}">
+              ${best !== undefined ? `🏆 Cao nhất: ${best}%` : "Chưa thử thách"}
+            </div>
+          </button>
+        `;
+      }
+
+      return `
+        <button type="button" class="${classes}" data-deck="${d.id}">
+          <div class="deck-top">
+            <span class="deck-tag">${escapeHtml(d.shortName)}</span>
+            <span class="deck-count">${d.count} câu</span>
+          </div>
+          <div class="deck-name">${escapeHtml(d.title)}</div>
+          <div class="deck-meta">${escapeHtml(d.desc)}</div>
+          ${bestHtml}
+        </button>
+      `;
+    }
+
+    function renderDeckGrid() {
+      const wrap = document.getElementById("deckSections");
+
+      // Sync active section tab UI
+      document.querySelectorAll("#lobbySectionTabs .sec-tab").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.sec === activeLobbySection);
+      });
+
+      let bannerHtml = "";
+      let cardsHtml = "";
+
+      if (activeLobbySection === "challenge") {
+        bannerHtml = `<div class="sec-banner is-challenge"><span>🔥 Level Up! Câu hỏi khó hơn một chút (+200 điểm thưởng/câu): Đọc hiểu ngắn, Săn bẫy ngữ pháp, Viết lại câu &amp; Phản xạ điền từ.</span></div>`;
+        const challengeDecks = [
+          {
+            id: "all_challenge",
+            shortName: "🔥 Trộn Nâng cao",
+            title: "Thử thách Toàn diện (30 câu)",
+            count: 30,
+            desc: "Trộn cả 3 section nâng cao: Đọc hiểu + Săn bẫy ngữ pháp + Phản xạ điền từ"
+          },
+          ...QUIZ_DECKS.filter(d => d.source === "challenge").map(d => ({
+            id: d.id,
+            shortName: d.shortName,
+            title: d.title,
+            count: d.questions.length,
+            desc: d.desc
+          }))
+        ];
+        cardsHtml = `<div class="deck-grid">${challengeDecks.map(d => renderDeckCardHtml(d, "challenge", false)).join("")}</div>`;
+      } else if (activeLobbySection === "extra") {
+        bannerHtml = `<div class="sec-banner is-extra"><span>✨ 60 câu luyện thêm bám sát từ vựng &amp; ngữ pháp Unit 4–6, đủ 5 dạng bài và có giải thích tiếng Việt sau mỗi câu.</span></div>`;
+        const extraDecks = [
+          {
+            id: "all_extra",
+            shortName: "Mới · Tất cả",
+            title: "Tổng hợp 60 câu luyện thêm",
+            count: 60,
+            desc: "Trắc nghiệm, Tìm lỗi sai, Sắp xếp câu, Hội thoại, Điền từ (Unit 4–6)"
+          },
+          ...QUIZ_DECKS.filter(d => d.source === "extra").map(d => ({
+            id: d.id,
+            shortName: d.shortName,
+            title: d.title,
+            count: d.questions.length,
+            desc: d.desc
+          }))
+        ];
+        cardsHtml = `<div class="deck-grid">${extraDecks.map(d => renderDeckCardHtml(d, "extra", false)).join("")}</div>`;
+      } else if (activeLobbySection === "original") {
+        bannerHtml = `<div class="sec-banner"><span>📋 60 câu hỏi nguyên bản trích xuất từ 3 bộ đề Wayground (08374059 · 30394155 · 52152107).</span></div>`;
+        const origDecks = [
+          {
+            id: "all_original",
+            shortName: "Đề gốc · Tất cả",
+            title: "Tổng hợp 60 câu gốc Wayground",
+            count: 60,
+            desc: "Trộn đủ 3 đề gốc Unit 4 + Unit 5 + Unit 6"
+          },
+          ...QUIZ_DECKS.filter(d => d.source === "original").map(d => ({
+            id: d.id,
+            shortName: d.shortName,
+            title: d.title,
+            count: d.questions.length,
+            desc: d.desc
+          }))
+        ];
+        cardsHtml = `<div class="deck-grid">${origDecks.map(d => renderDeckCardHtml(d, "primary", false)).join("")}</div>`;
+      } else {
+        bannerHtml = `<div class="sec-banner"><span>🎯 Gộp toàn bộ câu hỏi (Đề gốc + Luyện thêm + Nâng cao) theo từng Unit hoặc làm Marathon 150 câu!</span></div>`;
+        const u4Count = ALL_QUESTIONS.filter(q => q.unit === 4).length;
+        const u5Count = ALL_QUESTIONS.filter(q => q.unit === 5).length;
+        const u6Count = ALL_QUESTIONS.filter(q => q.unit === 6).length;
+        const megaDeck = {
+          id: "all_150",
+          shortName: "🏆 Marathon",
+          title: "Siêu tổng hợp trọn bộ 150 câu",
+          count: ALL_QUESTIONS.length,
+          desc: "Tất cả Đề gốc (60) + Luyện thêm (60) + Thử thách nâng cao (30)"
+        };
+        const unitMixDecks = [
+          { id: "unit_4_all", shortName: "Full Unit 4", title: "Trọn bộ Unit 4 (Tất cả mức độ)", count: u4Count, desc: "Đề gốc + Luyện thêm + Nâng cao của Unit 4 (Jobs & have to)" },
+          { id: "unit_5_all", shortName: "Full Unit 5", title: "Trọn bộ Unit 5 (Tất cả mức độ)", count: u5Count, desc: "Đề gốc + Luyện thêm + Nâng cao của Unit 5 (Home, There is/are, Can)" },
+          { id: "unit_6_all", shortName: "Full Unit 6", title: "Trọn bộ Unit 6 (Tất cả mức độ)", count: u6Count, desc: "Đề gốc + Luyện thêm + Nâng cao của Unit 6 (Entertainment & Past Simple)" }
+        ];
+        cardsHtml = `
+          <div class="deck-grid" style="margin-bottom: 12px;">${renderDeckCardHtml(megaDeck, "primary", true)}</div>
+          <div class="deck-grid">${unitMixDecks.map(d => renderDeckCardHtml(d, "primary", false)).join("")}</div>
+        `;
+      }
+
+      wrap.innerHTML = bannerHtml + cardsHtml;
+
+      wrap.querySelectorAll(".deck-card").forEach(btn => {
+        btn.addEventListener("click", () => {
+          selectedDeckId = btn.dataset.deck;
+          renderDeckGrid();
+        });
+      });
+    }
+
+    // =========================================================
+    // START & RUN QUIZ
+    // =========================================================
+    function startQuiz(customQuestions = null, customDeckId = null) {
+      clearTimers();
+      const shuffleQ = document.getElementById("optShuffleQ").checked;
+      const timerSec = parseInt(document.getElementById("optTimer").value, 10) || 0;
+
+      const deckId = customDeckId || selectedDeckId;
+      let pool = customQuestions ? [...customQuestions] : getQuestionsForDeckId(deckId);
+
+      if (shuffleQ) pool = shuffleArray(pool);
+
+      session = {
+        deckId,
+        isRetryWrong: Boolean(customQuestions),
+        questions: pool,
+        index: 0,
+        score: 0,
+        streak: 0,
+        maxStreak: 0,
+        answered: false,
+        history: [],
+        startTime: Date.now(),
+        timerSeconds: timerSec,
+        timeLeft: timerSec,
+        timerInterval: null,
+        autoNextTimeout: null,
+        currentOptions: []
+      };
+
+      showScreen("quizScreen");
+      renderCurrentQuestion();
+    }
+
+    function clearTimers() {
+      if (session.timerInterval) {
+        clearInterval(session.timerInterval);
+        session.timerInterval = null;
+      }
+      if (session.autoNextTimeout) {
+        clearTimeout(session.autoNextTimeout);
+        session.autoNextTimeout = null;
+      }
+    }
+
+    function renderCurrentQuestion() {
+      clearTimers();
+      session.answered = false;
+
+      const q = session.questions[session.index];
+      const total = session.questions.length;
+
+      // HUD
+      document.getElementById("hudProgress").textContent = `Câu ${session.index + 1} / ${total}`;
+      document.getElementById("hudScore").textContent = `⭐ ${session.score.toLocaleString("vi-VN")} điểm`;
+      document.getElementById("hudStreak").textContent = `🔥 Streak: ${session.streak}`;
+      document.getElementById("progressFill").style.width = `${(session.index / total) * 100}%`;
+
+      // Card animation reset
+      const card = document.getElementById("questionCard");
+      card.style.animation = "none";
+      void card.offsetWidth;
+      card.style.animation = "";
+
+      const unitBadge = document.getElementById("qUnitBadge");
+      unitBadge.textContent = `${q.deckShort} · Câu #${q.number}`;
+      unitBadge.classList.toggle("is-extra", q.source === "extra");
+      unitBadge.classList.toggle("is-challenge", q.source === "challenge");
+
+      const typeInfo = getQuestionTypeBadge(q);
+      const typeBadge = document.getElementById("qTypeBadge");
+      typeBadge.textContent = typeInfo.label;
+      typeBadge.className = `q-type-badge ${typeInfo.cls}`;
+
+      // Reading Passage
+      const passageBox = document.getElementById("qPassageBox");
+      if (q.passage) {
+        document.getElementById("qPassageText").textContent = q.passage;
+        passageBox.classList.remove("hidden");
+      } else {
+        passageBox.classList.add("hidden");
+      }
+
+      document.getElementById("qText").textContent = q.question;
+
+      // Image
+      const imgWrap = document.getElementById("qImageWrap");
+      const imgEl = document.getElementById("qImage");
+      if (q.images && q.images.length > 0) {
+        imgEl.src = q.images[0];
+        imgWrap.classList.remove("hidden");
+      } else {
+        imgWrap.classList.add("hidden");
+        imgEl.removeAttribute("src");
+      }
+
+      // Reset feedback
+      const fb = document.getElementById("feedbackBar");
+      fb.classList.add("hidden");
+      fb.classList.remove("correct", "wrong");
+      document.getElementById("feedbackExplain").classList.add("hidden");
+
+      // Render MCQ or FIB
+      const optBox = document.getElementById("optionsContainer");
+      const fibBox = document.getElementById("fibContainer");
+
+      if (q.type === "FILL_IN_THE_BLANK") {
+        optBox.classList.add("hidden");
+        fibBox.classList.remove("hidden");
+        const input = document.getElementById("fibInput");
+        const submitBtn = document.getElementById("fibSubmitBtn");
+        input.value = "";
+        input.disabled = false;
+        input.classList.remove("correct", "wrong");
+        submitBtn.disabled = false;
+        setTimeout(() => input.focus(), 50);
+      } else {
+        fibBox.classList.add("hidden");
+        optBox.classList.remove("hidden");
+        const shuffleA = document.getElementById("optShuffleA").checked;
+        const opts = shuffleA ? shuffleArray(q.options) : [...q.options];
+        session.currentOptions = opts;
+
+        optBox.classList.toggle("cols-3", opts.length === 3);
+        const letters = ["A", "B", "C", "D"];
+        optBox.innerHTML = opts.map((opt, i) => `
+          <button type="button" class="option-btn" data-index="${i}" data-color="${i % 4}">
+            <span class="opt-key">${letters[i] || (i + 1)}</span>
+            <span class="opt-label">${escapeHtml(opt)}</span>
+            <span class="opt-status"></span>
+          </button>
+        `).join("");
+
+        optBox.querySelectorAll(".option-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const idx = parseInt(btn.dataset.index, 10);
+            handleMcqAnswer(idx);
+          });
+        });
+      }
+
+      // Timer
+      const timerPill = document.getElementById("hudTimer");
+      if (session.timerSeconds > 0) {
+        session.timeLeft = session.timerSeconds;
+        timerPill.classList.remove("hidden", "urgent");
+        timerPill.textContent = `⏱ ${session.timeLeft}s`;
+        session.timerInterval = setInterval(() => {
+          session.timeLeft--;
+          timerPill.textContent = `⏱ ${session.timeLeft}s`;
+          if (session.timeLeft <= 5) timerPill.classList.add("urgent");
+          if (session.timeLeft <= 0) {
+            clearInterval(session.timerInterval);
+            handleTimeout();
+          }
+        }, 1000);
+      } else {
+        timerPill.classList.add("hidden");
+      }
+    }
+
+    function handleMcqAnswer(selectedIdx) {
+      if (session.answered) return;
+      session.answered = true;
+      clearTimers();
+
+      const q = session.questions[session.index];
+      const chosen = session.currentOptions[selectedIdx];
+      const isCorrect = chosen === q.correctAnswer;
+
+      const btns = document.querySelectorAll("#optionsContainer .option-btn");
+      btns.forEach((btn, idx) => {
+        btn.disabled = true;
+        const optText = session.currentOptions[idx];
+        const statusEl = btn.querySelector(".opt-status");
+        if (optText === q.correctAnswer) {
+          btn.classList.add("correct");
+          statusEl.textContent = "✓";
+        } else if (idx === selectedIdx) {
+          btn.classList.add("wrong");
+          statusEl.textContent = "✕";
+        } else {
+          btn.classList.add("dimmed");
+        }
+      });
+
+      finalizeAnswer(q, chosen, isCorrect);
+    }
+
+    function handleFibAnswer() {
+      if (session.answered) return;
+      const input = document.getElementById("fibInput");
+      const raw = input.value.trim();
+      if (!raw) {
+        input.focus();
+        return;
+      }
+
+      session.answered = true;
+      clearTimers();
+
+      const q = session.questions[session.index];
+      const normalized = raw.toLowerCase().replace(/\s+/g, " ");
+      const accepted = q.acceptedAnswers
+        ? q.acceptedAnswers.map(a => a.toLowerCase())
+        : [q.correctAnswer.toLowerCase()];
+      const isCorrect = accepted.includes(normalized);
+
+      input.disabled = true;
+      document.getElementById("fibSubmitBtn").disabled = true;
+      input.classList.add(isCorrect ? "correct" : "wrong");
+
+      finalizeAnswer(q, raw, isCorrect);
+    }
+
+    function handleTimeout() {
+      if (session.answered) return;
+      session.answered = true;
+      const q = session.questions[session.index];
+
+      if (q.type === "FILL_IN_THE_BLANK") {
+        const input = document.getElementById("fibInput");
+        input.disabled = true;
+        document.getElementById("fibSubmitBtn").disabled = true;
+        input.classList.add("wrong");
+      } else {
+        const btns = document.querySelectorAll("#optionsContainer .option-btn");
+        btns.forEach((btn, idx) => {
+          btn.disabled = true;
+          if (session.currentOptions[idx] === q.correctAnswer) {
+            btn.classList.add("correct");
+            btn.querySelector(".opt-status").textContent = "✓";
+          } else {
+            btn.classList.add("dimmed");
+          }
+        });
+      }
+
+      finalizeAnswer(q, "(Hết thời gian)", false, true);
+    }
+
+    function finalizeAnswer(q, userAnswer, isCorrect, isTimeout = false) {
+      let gained = 0;
+      if (isCorrect) {
+        session.streak++;
+        if (session.streak > session.maxStreak) session.maxStreak = session.streak;
+        const speedBonus = session.timerSeconds > 0
+          ? Math.round((session.timeLeft / session.timerSeconds) * 200)
+          : 0;
+        const streakBonus = Math.min(session.streak - 1, 5) * 100;
+        const levelBonus = q.source === "challenge" ? 200 : 0;
+        gained = 1000 + speedBonus + streakBonus + levelBonus;
+        session.score += gained;
+        playCorrectSound();
+      } else {
+        session.streak = 0;
+        playWrongSound();
+      }
+
+      session.history.push({
+        question: q,
+        userAnswer,
+        isCorrect
+      });
+
+      document.getElementById("hudScore").textContent = `⭐ ${session.score.toLocaleString("vi-VN")} điểm`;
+      document.getElementById("hudStreak").textContent = `🔥 Streak: ${session.streak}`;
+      document.getElementById("progressFill").style.width = `${((session.index + 1) / session.questions.length) * 100}%`;
+
+      const fb = document.getElementById("feedbackBar");
+      const fbTitle = document.getElementById("feedbackTitle");
+      const fbDetail = document.getElementById("feedbackDetail");
+      const fbExplain = document.getElementById("feedbackExplain");
+      const nextBtn = document.getElementById("nextQuestionBtn");
+
+      fb.classList.remove("hidden", "correct", "wrong");
+      fb.classList.add(isCorrect ? "correct" : "wrong");
+
+      if (isCorrect) {
+        fbTitle.textContent = `🎉 Chính xác! +${gained.toLocaleString("vi-VN")} điểm`;
+        fbDetail.textContent = session.streak >= 3
+          ? `Đỉnh quá! Chuỗi ${session.streak} câu đúng liên tiếp.`
+          : `Đáp án đúng: ${q.correctAnswer}`;
+      } else {
+        fbTitle.textContent = isTimeout ? "⏱ Hết thời gian!" : "❌ Chưa chính xác";
+        fbDetail.innerHTML = `Đáp án đúng là: <strong>${escapeHtml(q.correctAnswer)}</strong>`;
+      }
+
+      if (q.explanation) {
+        fbExplain.innerHTML = `💡 <strong>Giải thích:</strong> ${escapeHtml(q.explanation)}`;
+        fbExplain.classList.remove("hidden");
+      } else {
+        fbExplain.classList.add("hidden");
+      }
+
+      nextBtn.textContent = session.index === session.questions.length - 1
+        ? "Xem kết quả 🏆"
+        : "Câu tiếp theo →";
+
+      if (isCorrect && document.getElementById("optAutoNext").checked) {
+        session.autoNextTimeout = setTimeout(() => {
+          goNextQuestion();
+        }, 1800);
+      }
+    }
+
+    function goNextQuestion() {
+      clearTimers();
+      if (session.index < session.questions.length - 1) {
+        session.index++;
+        renderCurrentQuestion();
+      } else {
+        showResults();
+      }
+    }
+
+    // =========================================================
+    // RESULTS SCREEN
+    // =========================================================
+    function showResults() {
+      clearTimers();
+      playFinishSound();
+
+      const total = session.history.length;
+      const correctCount = session.history.filter(h => h.isCorrect).length;
+      const wrongCount = total - correctCount;
+      const accuracy = total > 0 ? Math.round((correctCount / total) * 100) : 0;
+      const elapsedSec = Math.max(1, Math.round((Date.now() - session.startTime) / 1000));
+
+      if (!session.isRetryWrong) {
+        const prev = bestScores[session.deckId] || 0;
+        if (accuracy >= prev) {
+          bestScores[session.deckId] = accuracy;
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(bestScores)); } catch (_) {}
+        }
+      }
+
+      document.getElementById("scoreRing").style.setProperty("--pct", accuracy);
+      document.getElementById("resAccuracy").textContent = `${accuracy}%`;
+      document.getElementById("resScore").textContent = session.score.toLocaleString("vi-VN");
+      document.getElementById("resCorrect").textContent = correctCount;
+      document.getElementById("resWrong").textContent = wrongCount;
+      document.getElementById("resStreak").textContent = session.maxStreak;
+      document.getElementById("resTime").textContent = formatTime(elapsedSec);
+
+      let headline = "Cố gắng thêm chút nữa nhé!";
+      if (accuracy === 100) headline = "🏆 Tuyệt đối 100%! Quá đỉnh!";
+      else if (accuracy >= 85) headline = "🎉 Xuất sắc! Bạn nắm bài rất chắc!";
+      else if (accuracy >= 70) headline = "👏 Khá tốt! Ôn lại vài câu sai là chuẩn!";
+      document.getElementById("resHeadline").textContent = headline;
+      document.getElementById("resSubline").textContent = `Bạn trả lời đúng ${correctCount}/${total} câu trong ${formatTime(elapsedSec)}.`;
+
+      const retryBtn = document.getElementById("retryWrongBtn");
+      if (wrongCount > 0) {
+        retryBtn.classList.remove("hidden");
+        retryBtn.textContent = `🔁 Làm lại ${wrongCount} câu sai`;
+      } else {
+        retryBtn.classList.add("hidden");
+      }
+
+      document.querySelectorAll("#resultFilterTabs .tab-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.filter === "all");
+      });
+      renderResultReview("all");
+
+      showScreen("resultScreen");
+      if (accuracy >= 70) launchConfetti();
+    }
+
+    function renderResultReview(filter) {
+      const container = document.getElementById("resultReviewList");
+      const items = session.history.filter(h => {
+        if (filter === "wrong") return !h.isCorrect;
+        if (filter === "correct") return h.isCorrect;
+        return true;
+      });
+
+      if (items.length === 0) {
+        container.innerHTML = `<div style="text-align:center; padding:24px; color:var(--text-muted); font-weight:600;">Không có câu hỏi nào trong mục này.</div>`;
+        return;
+      }
+
+      container.innerHTML = items.map(h => {
+        const q = h.question;
+        const typeInfo = getQuestionTypeBadge(q);
+        const explainHtml = q.explanation
+          ? `<div class="review-explain">💡 <strong>Giải thích:</strong> ${escapeHtml(q.explanation)}</div>`
+          : "";
+
+        return `
+          <div class="review-item ${h.isCorrect ? "is-correct" : "is-wrong"}">
+            <div class="review-head">
+              <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                <span class="q-unit-badge ${q.source === "challenge" ? "is-challenge" : (q.source === "extra" ? "is-extra" : "")}">${escapeHtml(q.deckShort)} · Câu #${q.number}</span>
+                <span class="q-type-badge ${typeInfo.cls}">${typeInfo.label}</span>
+              </div>
+              <span style="font-size:13px; font-weight:700; color:${h.isCorrect ? "var(--success)" : "var(--danger)"}">
+                ${h.isCorrect ? "✓ Chính xác" : "✕ Sai"}
+              </span>
+            </div>
+            <div class="review-q">${escapeHtml(q.question)}</div>
+            <div class="review-answers">
+              ${!h.isCorrect ? `<span class="ans-chip wrong-chip">Bạn chọn: ${escapeHtml(h.userAnswer)}</span>` : ""}
+              <span class="ans-chip correct-chip">Đáp án đúng: ${escapeHtml(q.correctAnswer)}</span>
+            </div>
+            ${explainHtml}
+          </div>
+        `;
+      }).join("");
+    }
+
+    // =========================================================
+    // STUDY / QUESTION BANK SCREEN
+    // =========================================================
+    function renderStudyList() {
+      const query = document.getElementById("studySearchInput").value.trim().toLowerCase();
+      const container = document.getElementById("studyList");
+
+      const filtered = ALL_QUESTIONS.filter(q => {
+        let matchFilter = true;
+        if (studyFilter === "source:original") matchFilter = q.source === "original";
+        else if (studyFilter === "source:extra") matchFilter = q.source === "extra";
+        else if (studyFilter === "source:challenge") matchFilter = q.source === "challenge";
+        else if (studyFilter.startsWith("unit:")) matchFilter = q.unit === parseInt(studyFilter.split(":")[1], 10);
+
+        const matchText = !query
+          || q.question.toLowerCase().includes(query)
+          || (q.passage && q.passage.toLowerCase().includes(query))
+          || q.correctAnswer.toLowerCase().includes(query)
+          || (q.explanation && q.explanation.toLowerCase().includes(query))
+          || q.options.some(o => o.toLowerCase().includes(query));
+        return matchFilter && matchText;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div style="text-align:center; padding:28px; color:var(--text-muted); font-weight:600;">Không tìm thấy câu hỏi phù hợp.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(q => {
+        const typeInfo = getQuestionTypeBadge(q);
+        const imgHtml = q.images && q.images.length > 0
+          ? `<div style="margin: 8px 0 12px;"><img src="${q.images[0]}" alt="Minh họa" style="max-height:160px; border-radius:10px; border:1px solid var(--border);" /></div>`
+          : "";
+
+        const optionsHtml = q.options.length > 0
+          ? q.options.map(opt => {
+              const isAns = opt === q.correctAnswer;
+              const cls = isAns
+                ? (studyBlurAnswers ? "ans-chip correct-chip blurred" : "ans-chip correct-chip")
+                : "ans-chip";
+              return `<span class="${cls}">${isAns ? "✓ " : ""}${escapeHtml(opt)}</span>`;
+            }).join("")
+          : `<span class="ans-chip correct-chip ${studyBlurAnswers ? "blurred" : ""}">Đáp án điền từ: ${escapeHtml(q.correctAnswer)}</span>`;
+
+        const explainHtml = q.explanation
+          ? `<div class="review-explain">💡 <strong>Giải thích:</strong> ${escapeHtml(q.explanation)}</div>`
+          : "";
+        const passageHtml = q.passage
+          ? `<div class="q-passage" style="margin: 6px 0 10px; padding: 12px 14px; font-size: 13.5px;">${escapeHtml(q.passage)}</div>`
+          : "";
+        const borderCol = q.source === "challenge" ? "var(--challenge)" : (q.source === "extra" ? "var(--teal)" : "var(--primary)");
+        const badgeMod = q.source === "challenge" ? "is-challenge" : (q.source === "extra" ? "is-extra" : "");
+
+        return `
+          <div class="review-item" style="border-left-color: ${borderCol};">
+            <div class="review-head">
+              <span class="q-unit-badge ${badgeMod}">${escapeHtml(q.deckShort)} · Câu #${q.number}</span>
+              <span class="q-type-badge ${typeInfo.cls}">${typeInfo.label}</span>
+            </div>
+            ${passageHtml}
+            <div class="review-q">${escapeHtml(q.question)}</div>
+            ${imgHtml}
+            <div class="review-answers">${optionsHtml}</div>
+            ${explainHtml}
+          </div>
+        `;
+      }).join("");
+    }
+
+    // =========================================================
+    // CONFETTI EFFECT
+    // =========================================================
+    function launchConfetti() {
+      const canvas = document.getElementById("confettiCanvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ["#4f46e5", "#10b981", "#f59e0b", "#ec4899", "#06b6d4"];
+      const pieces = Array.from({ length: 85 }, () => ({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * 180,
+        r: 4 + Math.random() * 6,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        vx: (Math.random() - 0.5) * 4,
+        vy: 2.5 + Math.random() * 4,
+        rot: Math.random() * 360,
+        vrot: (Math.random() - 0.5) * 10
+      }));
+
+      let frames = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vrot;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.r / 2, -p.r / 2, p.r, p.r * 1.4);
+          ctx.restore();
+        });
+        frames++;
+        if (frames < 130) {
+          requestAnimationFrame(draw);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+      draw();
+    }
+
+    // =========================================================
+    // EVENT LISTENERS
+    // =========================================================
+    document.querySelectorAll("#lobbySectionTabs .sec-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeLobbySection = btn.dataset.sec;
+        const defaultMap = {
+          challenge: "all_challenge",
+          extra: "all_extra",
+          original: "all_original",
+          mixed: "all_150"
+        };
+        selectedDeckId = defaultMap[activeLobbySection] || "all_challenge";
+        renderDeckGrid();
+      });
+    });
+
+    document.getElementById("brandHomeBtn").addEventListener("click", () => {
+      clearTimers();
+      renderDeckGrid();
+      showScreen("lobbyScreen");
+    });
+
+    document.getElementById("soundToggleBtn").addEventListener("click", (e) => {
+      soundEnabled = !soundEnabled;
+      e.currentTarget.textContent = soundEnabled ? "🔊 Âm thanh: Bật" : "🔇 Âm thanh: Tắt";
+      e.currentTarget.classList.toggle("active", soundEnabled);
+    });
+
+    document.getElementById("startQuizBtn").addEventListener("click", () => startQuiz());
+
+    document.getElementById("openStudyFromLobbyBtn").addEventListener("click", () => {
+      renderStudyList();
+      showScreen("studyScreen");
+    });
+
+    document.getElementById("navStudyBtn").addEventListener("click", () => {
+      clearTimers();
+      renderStudyList();
+      showScreen("studyScreen");
+    });
+
+    document.getElementById("studyBackBtn").addEventListener("click", () => {
+      renderDeckGrid();
+      showScreen("lobbyScreen");
+    });
+
+    document.getElementById("quitQuizBtn").addEventListener("click", () => {
+      clearTimers();
+      renderDeckGrid();
+      showScreen("lobbyScreen");
+    });
+
+    document.getElementById("nextQuestionBtn").addEventListener("click", goNextQuestion);
+    document.getElementById("fibSubmitBtn").addEventListener("click", handleFibAnswer);
+
+    document.getElementById("fibInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        if (!session.answered) handleFibAnswer();
+        else goNextQuestion();
+      }
+    });
+
+    document.getElementById("replayDeckBtn").addEventListener("click", () => {
+      startQuiz(null, session.deckId);
+    });
+
+    document.getElementById("retryWrongBtn").addEventListener("click", () => {
+      const wrongQs = session.history.filter(h => !h.isCorrect).map(h => h.question);
+      if (wrongQs.length > 0) startQuiz(wrongQs, session.deckId);
+    });
+
+    document.getElementById("backHomeBtn").addEventListener("click", () => {
+      renderDeckGrid();
+      showScreen("lobbyScreen");
+    });
+
+    document.querySelectorAll("#resultFilterTabs .tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#resultFilterTabs .tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderResultReview(btn.dataset.filter);
+      });
+    });
+
+    document.querySelectorAll("#studyUnitTabs .tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#studyUnitTabs .tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        studyFilter = btn.dataset.filter;
+        renderStudyList();
+      });
+    });
+
+    document.getElementById("studySearchInput").addEventListener("input", renderStudyList);
+
+    document.getElementById("toggleBlurBtn").addEventListener("click", (e) => {
+      studyBlurAnswers = !studyBlurAnswers;
+      e.currentTarget.textContent = studyBlurAnswers ? "👁 Đang ẩn đáp án (di chuột để xem)" : "👁 Ẩn đáp án để tự ôn";
+      e.currentTarget.classList.toggle("active", studyBlurAnswers);
+      renderStudyList();
+    });
+
+    // Keyboard shortcuts during quiz
+    document.addEventListener("keydown", (e) => {
+      if (document.getElementById("quizScreen").classList.contains("hidden")) return;
+      if (document.activeElement && document.activeElement.id === "fibInput") return;
+
+      const key = e.key.toLowerCase();
+      if (!session.answered) {
+        const map = { "1": 0, "a": 0, "2": 1, "b": 1, "3": 2, "c": 2, "4": 3, "d": 3 };
+        if (key in map && map[key] < session.currentOptions.length) {
+          const q = session.questions[session.index];
+          if (q.type !== "FILL_IN_THE_BLANK") {
+            handleMcqAnswer(map[key]);
+          }
+        }
+      } else if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        goNextQuestion();
+      }
+    });
+
+    // Init
+    renderDeckGrid();
+  </script>
+</body>
+</html>
