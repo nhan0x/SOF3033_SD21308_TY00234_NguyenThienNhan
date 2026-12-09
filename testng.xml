@@ -8,7 +8,7 @@
 -->
 <suite name="PolyCoffee UI Suite" verbose="1" parallel="none">
     <listeners>
-        <listener class-name="com.polycoffee.ui.listeners.ScreenshotListener"/>
+        <listener class-name="com.polycoffee.ui.setup.ScreenshotListener"/>
     </listeners>
 
     <!-- Một khối <test> duy nhất: -Dgroups=smoke ghi đè bộ lọc này, nên không có ca nào bị chạy hai lần -->

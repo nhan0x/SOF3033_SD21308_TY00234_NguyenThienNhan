@@ -12,7 +12,7 @@
 | Báo Cáo / Trình bày | JUnit (Unit / Controller) | TestNG (Suite & Data-Driven) | Selenium (UI Automation – POM) |
 | :--- | :--- | :--- | :--- |
 | **Testcase** | **[11]** **36 mã TC** trong `TEST_CASES.md` (*26 chỉ JUnit* + *10 dùng cả 3 công cụ*) + **1 ca bổ sung** (`Auth_DaoFailure`) → **68 lượt chạy** | **[12]** **16 mã TC** trong `TEST_CASES.md` (*6 TestNG+Selenium* + *10 dùng cả 3 công cụ*) + **2 ca bổ sung** (`updateEmployeeName`, `ScreenshotDemoTest`) → **18 lượt chạy** (`testng.xml`) + **1 demo fail** | **[13]** **16 mã TC giao diện** (*6 TestNG+Selenium* + *10 dùng cả 3 công cụ*) + **2 ca UI bổ sung** + **1 luồng E2E Tuần 3** (`Week3EmployeeUiTest`) |
-| **Các class đã code** | **[21]** **38 file Java**: 1 Base (`ControllerTestBase`) + **37 class** `TC_*_ControllerTest` (7 package: `auth`, `drink`, `category`, `staff`, `stats`, `bill`, `extra`) | **[22]** **2 file Suite XML** (`testng.xml`, `testng-demo-fail.xml`) + **2 class hạ tầng** (`BaseUiTest`, `ScreenshotListener`) + **4 class TestNG** (`HomeTest`, `LoginTest`, `EmployeeCrudTest`, `ScreenshotDemoTest`) | **[23]** **10 file POM & Core**: `base/` (`UiConfig`, `DriverManager`, `BaseUiTest`), `pages/` (**6 Page Objects**: `LoginPage`, `RegisterPage`, `CrudPage`, `HomePage`, `NavBar`, `ErrorPage`), `Week3EmployeeUiTest` |
+| **Các class đã code** | **[21]** **38 file Java**: 1 Base (`ControllerTestBase`) + **37 class** `TC_*_ControllerTest` (7 package: `auth`, `drink`, `category`, `staff`, `stats`, `bill`, `extra`) | **[22]** **2 file Suite XML** (`testng.xml`, `testng-demo-fail.xml`) + **2 class hạ tầng** (`BaseUiTest`, `ScreenshotListener`) + **4 class TestNG** (`HomeTest`, `LoginTest`, `EmployeeCrudTest`, `ScreenshotDemoTest`) | **[23]** **10 file POM & Core**: `setup/` (`UiConfig`, `DriverManager`, `BaseUiTest`), `pages/` (**6 Page Objects**: `LoginPage`, `RegisterPage`, `CrudPage`, `HomePage`, `NavBar`, `ErrorPage`), `tests/Week3EmployeeUiTest` |
 | **Kết Quả** | **[31]** **68 / 68 PASS** (`0 Fail`, `0 Error`, `1 Skipped` là `Week3EmployeeUiTest` khi chưa bật `-Dpolycoffee.ui=true`). Job `unit-test` trên GitHub Actions **Pass**. | **[32]** **18 / 18 PASS** (`6 smoke` + `12 regression`) ở cả Local & CI Headless; **1/1 Demo Fail** tự chụp ảnh lỗi vào `screenshots/`. Xuất HTML Report đầy đủ. | **[33]** **Chạy ổn định** trên Chrome local & Headless Ubuntu (Tomcat 11 + MySQL 8), 100% `WebDriverWait` (0 `Thread.sleep`), tự dọn dữ liệu test & lưu bằng chứng ảnh chụp. |
 
 ---
@@ -99,8 +99,8 @@ Thư mục gốc: `src/test/java/com/polycoffee/`
 | :--- | :--- | :--- |
 | **Suite chính** | [`testng.xml`](../testng.xml) | Điều phối chạy `smoke` + `regression` (`preserve-order="true"`), gắn `ScreenshotListener` |
 | **Suite demo lỗi** | [`testng-demo-fail.xml`](../testng-demo-fail.xml) | Chạy riêng `ScreenshotDemoTest` để minh họa chụp ảnh tự động khi FAIL |
-| **Base TestNG** | `ui/base/BaseUiTest.java` | `@BeforeClass` mở trình duyệt, `@AfterClass` đóng trình duyệt, hỗ trợ `startAsGuest()` |
-| **Listener** | `ui/listeners/ScreenshotListener.java` | Implement `ITestListener`, override `onTestFailure()` lưu ảnh PNG vào `screenshots/` |
+| **Base TestNG** | `ui/setup/BaseUiTest.java` | `@BeforeClass` mở trình duyệt, `@AfterClass` đóng trình duyệt, hỗ trợ `startAsGuest()` |
+| **Listener** | `ui/setup/ScreenshotListener.java` | Implement `ITestListener`, override `onTestFailure()` lưu ảnh PNG vào `screenshots/` |
 | **Test class** | `ui/tests/HomeTest.java` | 2 test method (`smoke` + `regression`) cho trang chủ |
 | **Test class** | `ui/tests/LoginTest.java` | 6 test method + `@DataProvider("loginAccounts")` (4 tài khoản) |
 | **Test class** | `ui/tests/EmployeeCrudTest.java` | 5 test method + `dependsOnMethods` (3 bước CRUD) + 2 `@DataProvider` + `@AfterClass cleanUp()` |
@@ -113,16 +113,16 @@ Thư mục gốc: `src/test/java/com/polycoffee/ui/`
 
 | Tầng POM | Class | Trách nhiệm |
 | :--- | :--- | :--- |
-| `ui/base/` | `UiConfig.java` | Đọc URL, tài khoản từ `-D` / biến môi trường; tự bật `--headless=new` khi chạy trên CI |
-| `ui/base/` | `DriverManager.java` | Khởi tạo `ChromeDriver`, quản lý an toàn theo luồng bằng `ThreadLocal<WebDriver>` |
-| `ui/base/` | `BaseUiTest.java` | Vòng đời mở/đóng WebDriver cho mọi UI test class |
+| `ui/setup/` | `UiConfig.java` | Đọc URL, tài khoản từ `-D` / biến môi trường; tự bật `--headless=new` khi chạy trên CI |
+| `ui/setup/` | `DriverManager.java` | Khởi tạo `ChromeDriver`, quản lý an toàn theo luồng bằng `ThreadLocal<WebDriver>` |
+| `ui/setup/` | `BaseUiTest.java` | Vòng đời mở/đóng WebDriver cho mọi UI test class |
 | `ui/pages/` | `LoginPage.java` | Locator & thao tác đăng nhập, đọc thông báo lỗi đăng nhập |
 | `ui/pages/` | `RegisterPage.java` | Locator & thao tác form thêm nhân viên mới, đọc lỗi validate |
 | `ui/pages/` | `CrudPage.java` | Tìm nhân viên theo email, sửa họ tên, xóa nhân viên, xử lý alert xác nhận |
 | `ui/pages/` | `HomePage.java` | Đọc danh sách tên đồ uống đang bán và đếm số lượng theo từng danh mục |
 | `ui/pages/` | `NavBar.java` | Kiểm tra hiển thị menu quản lý, đọc tên người dùng đang đăng nhập, đăng xuất |
 | `ui/pages/` | `ErrorPage.java` | Đọc mã lỗi HTTP (403/404) và nội dung thông báo lỗi phân quyền |
-| `ui/` | `Week3EmployeeUiTest.java` | Kịch bản E2E Tuần 3 (JUnit + Selenium): Tạo → Đọc → Sửa → Xóa nhân viên, tự dọn trong `finally` |
+| `ui/tests/` | `Week3EmployeeUiTest.java` | Kịch bản E2E Tuần 3 (JUnit + Selenium): Tạo → Đọc → Sửa → Xóa nhân viên, tự dọn trong `finally` |
 
 ---
 

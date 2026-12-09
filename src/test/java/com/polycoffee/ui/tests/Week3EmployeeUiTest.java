@@ -1,9 +1,9 @@
-package com.polycoffee.ui;
+package com.polycoffee.ui.tests;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 
-import com.polycoffee.ui.base.DriverManager;
+import com.polycoffee.ui.setup.DriverManager;
 import com.polycoffee.ui.pages.CrudPage;
 import com.polycoffee.ui.pages.LoginPage;
 import java.util.UUID;

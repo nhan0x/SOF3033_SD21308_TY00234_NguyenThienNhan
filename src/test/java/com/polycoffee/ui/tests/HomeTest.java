@@ -4,7 +4,7 @@ import static org.testng.Assert.assertEquals;
 import static org.testng.Assert.assertFalse;
 import static org.testng.Assert.assertTrue;
 
-import com.polycoffee.ui.base.BaseUiTest;
+import com.polycoffee.ui.setup.BaseUiTest;
 import com.polycoffee.ui.pages.HomePage;
 import java.util.List;
 import java.util.Map;

@@ -7,7 +7,7 @@
 -->
 <suite name="PolyCoffee Screenshot Demo" verbose="1">
     <listeners>
-        <listener class-name="com.polycoffee.ui.listeners.ScreenshotListener"/>
+        <listener class-name="com.polycoffee.ui.setup.ScreenshotListener"/>
     </listeners>
     <test name="Demo chụp ảnh khi fail">
         <classes>

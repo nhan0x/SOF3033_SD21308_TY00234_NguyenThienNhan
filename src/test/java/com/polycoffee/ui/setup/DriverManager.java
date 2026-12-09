@@ -1,4 +1,4 @@
-package com.polycoffee.ui.base;
+package com.polycoffee.ui.setup;
 
 import java.util.Map;
 import org.openqa.selenium.WebDriver;

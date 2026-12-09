@@ -1,4 +1,4 @@
-package com.polycoffee.ui.base;
+package com.polycoffee.ui.setup;
 
 /**
  * Cấu hình chung cho bộ Selenium. Không ghi cứng mật khẩu thật trong mã nguồn:

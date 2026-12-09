@@ -1,4 +1,4 @@
-package com.polycoffee.ui.base;
+package com.polycoffee.ui.setup;
 
 import org.openqa.selenium.WebDriver;
 import org.testng.annotations.AfterClass;

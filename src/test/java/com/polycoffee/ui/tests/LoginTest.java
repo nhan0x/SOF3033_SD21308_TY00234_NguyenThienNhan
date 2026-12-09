@@ -4,8 +4,8 @@ import static org.testng.Assert.assertEquals;
 import static org.testng.Assert.assertFalse;
 import static org.testng.Assert.assertTrue;
 
-import com.polycoffee.ui.base.BaseUiTest;
-import com.polycoffee.ui.base.UiConfig;
+import com.polycoffee.ui.setup.BaseUiTest;
+import com.polycoffee.ui.setup.UiConfig;
 import com.polycoffee.ui.pages.ErrorPage;
 import com.polycoffee.ui.pages.LoginPage;
 import com.polycoffee.ui.pages.NavBar;

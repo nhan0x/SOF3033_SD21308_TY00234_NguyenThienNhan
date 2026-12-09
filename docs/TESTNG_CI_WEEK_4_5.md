@@ -4,21 +4,20 @@
 
 ```text
 src/test/java/com/polycoffee/ui/
-├── base/
+├── setup/                     # Chuẩn bị: cấu hình, mở/đóng trình duyệt, chụp ảnh khi lỗi
 │   ├── UiConfig.java          # URL, tài khoản (đọc từ -D/biến môi trường), bật headless khi CI
 │   ├── DriverManager.java     # Tạo ChromeDriver, giữ driver theo luồng (ThreadLocal)
-│   └── BaseUiTest.java        # @BeforeClass mở Chrome, @AfterClass đóng Chrome
-├── listeners/
+│   ├── BaseUiTest.java        # @BeforeClass mở Chrome, @AfterClass đóng Chrome
 │   └── ScreenshotListener.java  # ITestListener: test FAIL → chụp ảnh vào screenshots/
 ├── pages/                     # Page Object: chỉ chứa locator + hành động
 │   ├── LoginPage.java  RegisterPage.java  CrudPage.java     (Tuần 3, đã mở rộng)
 │   └── HomePage.java   NavBar.java        ErrorPage.java    (Tuần 4)
-├── tests/                     # Kịch bản TestNG: chỉ chứa bước test + assert
-│   ├── HomeTest.java          # TC_HOME_01 (smoke), TC_HOME_02
-│   ├── LoginTest.java         # TC_AUTH_01/02/05/06 (DataProvider, smoke), 09, 11, 12, 15
-│   ├── EmployeeCrudTest.java  # TC_STF_01 → sửa → TC_STF_09 (dependsOnMethods), 02/04, 07/08
-│   └── ScreenshotDemoTest.java  # Ca cố ý FAIL để demo chụp ảnh (không nằm trong testng.xml)
-└── Week3EmployeeUiTest.java   # Bản JUnit của Tuần 3, giữ lại làm minh chứng
+└── tests/                     # Kịch bản test: chỉ chứa bước test + assert
+    ├── HomeTest.java          # TC_HOME_01 (smoke), TC_HOME_02
+    ├── LoginTest.java         # TC_AUTH_01/02/05/06 (DataProvider, smoke), 09, 11, 12, 15
+    ├── EmployeeCrudTest.java  # TC_STF_01 → sửa → TC_STF_09 (dependsOnMethods), 02/04, 07/08
+    ├── ScreenshotDemoTest.java  # Ca cố ý FAIL để demo chụp ảnh (không nằm trong testng.xml)
+    └── Week3EmployeeUiTest.java # Bản JUnit của Tuần 3, giữ lại làm minh chứng
 testng.xml                     # Suite chính: nhóm smoke + regression, có listener
 testng-demo-fail.xml           # Suite demo chụp ảnh lỗi
 ```

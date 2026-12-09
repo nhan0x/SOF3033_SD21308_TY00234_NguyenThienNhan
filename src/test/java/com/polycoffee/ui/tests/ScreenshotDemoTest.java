@@ -2,7 +2,7 @@ package com.polycoffee.ui.tests;
 
 import static org.testng.Assert.assertEquals;
 
-import com.polycoffee.ui.base.BaseUiTest;
+import com.polycoffee.ui.setup.BaseUiTest;
 import com.polycoffee.ui.pages.HomePage;
 import org.testng.annotations.Test;
 
